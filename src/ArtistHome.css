@@ -3,16 +3,16 @@
 .artist-home-title { display:flex; align-items:center; gap:9px; color:#4d6886; }
 .artist-home-title svg { width:18px; height:18px; }
 .artist-home-title h3 { margin:0; font-size:16px; font-weight:600; color:#22344a; text-transform:none; letter-spacing:-.2px; }
-.artist-home-empty { margin:0; font-size:13px; color:#7a8aa0; }
+.artist-home-empty { margin:0; font-size:13px; color:#59687d; }
 .artist-stay-when { display:flex; flex-wrap:wrap; gap:10px; }
 .artist-stay-when > div { flex:1 1 160px; display:grid; gap:3px; padding:11px 14px; border-radius:12px; background:#eef3f8; }
-.artist-stay-when small { font-size:12px; color:#6d8098; }
+.artist-stay-when small { font-size:12px; color:#59697e; }
 .artist-stay-when strong { font-size:16px; font-weight:600; color:#22344a; font-variant-numeric:tabular-nums; }
 .artist-stay-where { display:grid; gap:6px; }
 .artist-stay-where > strong { font-size:18px; font-weight:600; color:#22344a; }
 .artist-stay-where span { display:flex; align-items:center; gap:7px; font-size:14px; color:#4b5d73; }
-.artist-stay-where span svg { flex:none; width:15px; height:15px; color:#7b8da4; }
-.artist-stay-where p { margin:2px 0 0; font-size:13px; color:#6d8098; }
+.artist-stay-where span svg { flex:none; width:15px; height:15px; color:#57697f; }
+.artist-stay-where p { margin:2px 0 0; font-size:13px; color:#59697e; }
 .artist-stay-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
 .artist-stay-actions > * { display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 14px; font-size:13px; white-space:nowrap; }
 .artist-stay-actions .button { border:1px solid transparent; border-radius:12px; }
@@ -32,3 +32,20 @@
 .artist-fallback > svg { flex:none; width:22px; height:22px; color:#b8860b; }
 .artist-fallback:hover { background:#fff1cc; color:#4b3c0e; border-color:#e8c96a; }
 @media(max-width:850px) { .artist-home { grid-template-columns:1fr; } .artist-stay-actions > * { flex:1 1 auto; justify-content:center; } }
+/* manager contact: compact card with a clear call action */
+.artist-contact { align-content:start; }
+.artist-call { align-self:start; gap:14px; min-height:0; padding:14px 16px; background:#f6f9fc; color:#1f3550; border:1px solid #dce5ef; border-radius:12px; }
+.artist-call:hover { background:#eef4fa; color:#1f3550; border-color:#c9d7e6; }
+.artist-call small { color:#566b83; } .artist-call em { color:#3d536c; }
+.artist-call strong { color:#1f3550; }
+.artist-call-avatar { flex:none; display:grid !important; place-items:center; width:42px; height:42px; border-radius:50%; background:#3f5f82; color:#fff; font-size:14px; font-weight:650; letter-spacing:.02em; }
+.artist-call-btn { flex:none !important; display:inline-flex !important; align-items:center; gap:6px; padding:9px 14px; border-radius:999px; background:#3f5f82; color:#fff; font-size:13px; font-weight:600; }
+.artist-call-btn svg { width:15px; height:15px; }
+.artist-call:hover .artist-call-btn { background:#34526f; }
+.artist-call { flex:none; width:100%; height:auto; }
+.artist-call > .artist-call-avatar { flex:none; display:grid; width:42px; height:42px; }
+.artist-call > .artist-call-btn { flex:none; display:inline-flex; }
+.artist-call .artist-call-btn svg { color:#fff; }
+.artist-call em { white-space:nowrap; }
+.artist-call small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+@media (max-width:420px) { .artist-call { gap:10px; padding:12px; } .artist-call > .artist-call-avatar { width:36px; height:36px; font-size:12px; } }

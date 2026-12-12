@@ -74,3 +74,8 @@
 :root[data-theme=dark] .stage-set, :root[data-theme=dark] .stage-set:hover { background:#161b25; border-color:rgba(255,255,255,.08); box-shadow:0 4px 14px -6px rgba(0,0,0,.6); }
 :root[data-theme=dark] .stage-set strong { color:#e8eef6; } :root[data-theme=dark] .stage-set small { color:#97a8bc; }
 :root[data-theme=dark] .stage-lane > b { color:#a9b8ca; }
+:root[data-theme=dark] .artist-call { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.09); }
+:root[data-theme=dark] .artist-call:hover { background:rgba(255,255,255,.07); }
+:root[data-theme=dark] .artist-call strong { color:#eef3f9; } :root[data-theme=dark] .artist-call small, :root[data-theme=dark] .artist-call em { color:#a9b8ca; }
+:root[data-theme=dark] .artist-call-avatar, :root[data-theme=dark] .artist-call-btn { background:#4d78a3; color:#fff; }
+:root[data-theme=dark] .artist-call .artist-call-btn svg { color:#fff; }

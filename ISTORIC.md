@@ -6,6 +6,31 @@ Intrările noi se adaugă **sus**, cele mai recente primele.
 ## Format intrare
 
 ```
+## [2026-12-12] — Trecere de sistem vizual (audit design-taste-frontend)
+**Tip:** Design
+**Fișiere:** `src/App.css`, `src/ArtistHome.jsx`, `src/ArtistHome.css`, `src/Theme.css`, toate CSS-urile modulelor (culori text + mărimi), `src/Dark.css` (regenerat), `skills-lock.json`
+**Ce s-a făcut:**
+- **Contrast:** 183 de culori de text secundar (gri-albastru deschis) au fost închise la luminozitate 42%. Nuanța s-a păstrat.
+  - La organizator, la manager și în Riders: 0 texte sub 4,5:1, față de 15–78 înainte.
+  - În calendarul artistului, unealta de măsurare încă semnalează 31 de texte. Sunt alarme false: formatul de culoare `color(srgb …)` nu este citit corect.
+- **Mărimi:** 49 de declarații de text sub 11 px (9/10 px) au fost ridicate la 11 px.
+- **Butoane și colțuri:**
+  - controalele din pagină au minimum 36 px înălțime;
+  - cardurile și panourile au colțuri de 12 px;
+  - pastilele de telefon rămân rotunde.
+- **Cardul managerului (Artist):** înlocuiește blocul albastru înalt cu un card compact: inițiale, „Managerul tău · rol”, nume, telefon și pastila „Sună”. Are variantă dark și mobil.
+- **Titlul paginii:** e mai compact (56 px în loc de 84 px, 18 px în loc de 20 px).
+- **Linkuri demo (Manager):** adresa tehnică `localhost…` e ascunsă; rămân „Copiază” și „Simulează link”.
+- **Mobil:** linkurile din subsol au 44 px; spațiu jos pentru butonul de chat.
+- **Bara de unelte:** se rupe pe două rânduri sub 1200 px, deci nu mai apare scroll lateral la manager, la 1024 px.
+- **Iconițe:** iconițele din butoanele principale-link urmează culoarea textului (ex. „Deschide în Hărți”).
+- DAY 2.docx rămâne preîncărcat în Riders.
+**Verificat:**
+- Fără scroll lateral la 390 / 1024 / 1200 / 1280 px pe toate rolurile; ambele teme arată corect.
+- oxlint curat, build OK, 11/11 teste.
+**De ce:** Recomandările 1–4 din auditul cu skillul design-taste-frontend, plus 6–8, aprobate de utilizator.
+
+---
 ## [2026-12-12] — Fără contact alternativ la artist; carduri line-up compacte
 **Tip:** Design
 **Fișiere:** `src/ArtistHome.jsx`, `src/App.css`, `src/Theme.css`, `src/Dark.css` (regenerat)

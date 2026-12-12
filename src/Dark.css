@@ -51,7 +51,7 @@
     border-color: hsl(210 35% 34%)
 }
 :root[data-theme=dark] .flat {
-    color: hsl(212 16% 74%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] header {
     background: hsl(225 28% 7% / 0.67);
@@ -67,23 +67,23 @@
     border-radius: 0;
     background: none;
     box-shadow: none;
-    color: hsl(211 25% 71%);
+    color: hsl(211 25% 78%);
     fill: hsl(213 28% 12%);
     stroke-width: 1.5
 }
 :root[data-theme=dark] .icon-button {
     border: 0;
     background: transparent;
-    color: hsl(214 14% 67%)
+    color: hsl(215 14% 78%)
 }
 :root[data-theme=dark] .event-picker>svg {
     border: 1px solid hsl(0 0% 6%);
     border-radius: 12px;
     background: hsl(0 0% 6% / 0.42);
-    color: hsl(214 17% 68%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .event-picker label>span {
-    color: hsl(216 13% 60%)
+    color: hsl(216 13% 78%)
 }
 :root[data-theme=dark] .event-picker select {
     border: 0;
@@ -96,7 +96,7 @@
     border-radius: 14px
 }
 :root[data-theme=dark] .role-switch button {
-    color: hsl(215 15% 69%)
+    color: hsl(215 14% 78%)
 }
 :root[data-theme=dark] nav button[aria-pressed=true] {
     color: hsl(212 35% 85%);
@@ -111,16 +111,16 @@
     box-shadow: 0 12px 35px rgb(0 0 0 / 0.136),inset 0 1px 0 rgb(0 0 0 / 0.6)
 }
 :root[data-theme=dark] .eyebrow {
-    color: hsl(214 18% 63%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] h1 {
     color: hsl(215 29% 87%)
 }
 :root[data-theme=dark] .hero-copy p {
-    color: hsl(215 14% 67%)
+    color: hsl(217 14% 78%)
 }
 :root[data-theme=dark] .hero-meta {
-    color: hsl(216 14% 71%)
+    color: hsl(216 14% 78%)
 }
 :root[data-theme=dark] .meta-divider {
     background: hsl(212 21% 26%)
@@ -128,7 +128,7 @@
 :root[data-theme=dark] .tabs button {
     border: 0;
     border-radius: 10px;
-    color: hsl(215 16% 69%);
+    color: hsl(215 16% 78%);
     background: transparent
 }
 :root[data-theme=dark] .tabs button[aria-pressed=true] {
@@ -177,7 +177,7 @@
     color: hsl(213 25% 83%)
 }
 :root[data-theme=dark] .section-intro>span {
-    color: hsl(213 16% 62%)
+    color: hsl(214 16% 78%)
 }
 :root[data-theme=dark] .agenda-intro {
     border-top: 1px solid var(--stroke)
@@ -233,10 +233,10 @@
     box-shadow: 0 7px 24px rgb(0 0 0 / 0.122)
 }
 :root[data-theme=dark] .head>svg {
-    color: hsl(211 24% 61%)
+    color: hsl(212 24% 78%)
 }
 :root[data-theme=dark] .live {
-    color: hsl(212 18% 54%)
+    color: hsl(212 18% 78%)
 }
 :root[data-theme=dark] .compose {
     border-color: hsl(214 28% 16%);
@@ -249,13 +249,13 @@
 :root[data-theme=dark] #requests .chips button {
     background: hsl(0 0% 6% / 0.439);
     border: 1px solid hsl(215 28% 14%);
-    color: hsl(211 17% 70%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .chips svg {
-    color: hsl(212 20% 52%)
+    color: hsl(213 21% 78%)
 }
 :root[data-theme=dark] summary {
-    color: hsl(213 18% 64%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] summary:hover {
     color: hsl(214 35% 85%)
@@ -269,7 +269,7 @@
 }
 :root[data-theme=dark] .badge {
     border-radius: 6px;
-    color: hsl(214 22% 71%);
+    color: hsl(214 22% 78%);
     background: hsl(216 28% 12% / 0.702)
 }
 :root[data-theme=dark] .green {
@@ -277,25 +277,25 @@
     background: hsl(157 28% 13%)
 }
 :root[data-theme=dark] .amber {
-    color: hsl(216 23% 70%);
+    color: hsl(216 23% 78%);
     background: hsl(215 28% 11%)
 }
 :root[data-theme=dark] .red {
-    color: hsl(346 32% 72%);
+    color: hsl(346 32% 78%);
     background: hsl(337 28% 11%)
 }
 :root[data-theme=dark] .note {
     background: hsl(212 28% 10%);
-    color: hsl(213 19% 74%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] .note svg,:root[data-theme=dark] a svg {
     color: hsl(212 24% 66%)
 }
 :root[data-theme=dark] small,:root[data-theme=dark] summary,:root[data-theme=dark] label {
-    color: hsl(215 16% 69%)
+    color: hsl(215 16% 78%)
 }
 :root[data-theme=dark] h3 {
-    color: hsl(214 17% 69%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] progress {
     accent-color: hsl(210 26% 55%)
@@ -304,13 +304,13 @@
     border-color: hsl(213 28% 14%)
 }
 :root[data-theme=dark] .line button {
-    color: hsl(212 23% 75%)
+    color: hsl(211 23% 78%)
 }
 :root[data-theme=dark] .tools .row .period {
     color: hsl(212 24% 78%)
 }
 :root[data-theme=dark] .tools .row button {
-    color: hsl(213 17% 61%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .modes {
     background: hsl(214 28% 12% / 0.502);
@@ -318,7 +318,7 @@
     border-radius: 12px
 }
 :root[data-theme=dark] .modes button {
-    color: hsl(213 17% 75%);
+    color: hsl(213 18% 78%);
     border-radius: 9px
 }
 :root[data-theme=dark] .modes button[aria-pressed=true] {
@@ -327,7 +327,7 @@
     box-shadow: 0 2px 6px rgb(0 0 0 / 0.228)
 }
 :root[data-theme=dark] .filters button {
-    color: hsl(213 21% 73%);
+    color: hsl(213 21% 78%);
     border-radius: 10px
 }
 :root[data-theme=dark] .filters button[aria-pressed=true] {
@@ -341,12 +341,12 @@
     scrollbar-color: hsl(212 27% 25%) transparent
 }
 :root[data-theme=dark] .cap {
-    color: hsl(214 17% 67%);
+    color: hsl(214 17% 78%);
     background: hsl(213 28% 10%);
     border-bottom: 1px solid hsl(213 28% 13%)
 }
 :root[data-theme=dark] .hour {
-    color: hsl(214 19% 43%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] .empty {
     border-top: 1px solid hsl(214 28% 13%);
@@ -377,7 +377,7 @@
     box-shadow: 0 6px 16px rgb(0 0 0 / 0.44)
 }
 :root[data-theme=dark] .block small,:root[data-theme=dark] .agenda small,:root[data-theme=dark] .preview small {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .block:hover,:root[data-theme=dark] .agenda:hover {
     background: color-mix(in srgb,var(--tone) 20%,hsl(216 28% 8%))
@@ -389,21 +389,21 @@
     color: hsl(211 21% 77%)
 }
 :root[data-theme=dark] .split {
-    color: hsl(213 17% 56%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .split span {
-    color: hsl(212 18% 71%)
+    color: hsl(212 18% 78%)
 }
 :root[data-theme=dark] .stay {
-    color: hsl(256 12% 70%);
+    color: hsl(256 12% 78%);
     background: hsl(252 28% 11% / 0.502);
     border-color: hsl(253 28% 16%)
 }
 :root[data-theme=dark] .breakdown a {
-    color: hsl(211 23% 75%)
+    color: hsl(210 23% 78%)
 }
 :root[data-theme=dark] footer {
-    color: hsl(214 15% 54%)
+    color: hsl(214 15% 78%)
 }
 :root[data-theme=dark] dialog {
     color: hsl(212 30% 86%);
@@ -439,13 +439,13 @@
     box-shadow: 0 10px 40px rgb(0 0 0 / 0.32)
 }
 :root[data-theme=dark] aside b {
-    color: hsl(160 19% 74%)
+    color: hsl(161 19% 78%)
 }
 :root[data-theme=dark] .section-description {
-    color: hsl(213 16% 71%)
+    color: hsl(214 16% 78%)
 }
 :root[data-theme=dark] .empty-state {
-    color: hsl(213 16% 61%)
+    color: hsl(212 16% 78%)
 }
 :root[data-theme=dark] .badge,:root[data-theme=dark] .badge.green,:root[data-theme=dark] .badge.amber,:root[data-theme=dark] .badge.red {
     background: transparent;
@@ -457,7 +457,7 @@
     background: transparent;
     border: 0;
     box-shadow: none;
-    color: hsl(209 22% 71%)
+    color: hsl(209 21% 78%)
 }
 :root[data-theme=dark] button.status-label:hover {
     color: hsl(208 35% 84%)
@@ -474,22 +474,22 @@
     border: 1px solid hsl(0 0% 6%);
     border-radius: 13px;
     background: linear-gradient(135deg,hsl(0 0% 6%),hsl(213 28% 11%));
-    color: hsl(213 22% 68%)
+    color: hsl(213 21% 78%)
 }
 :root[data-theme=dark] .party-heading h3 {
     color: hsl(210 30% 83%)
 }
 :root[data-theme=dark] .party-total {
-    color: hsl(213 18% 61%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .touring-party {
     border-bottom: 1px solid var(--stroke)
 }
 :root[data-theme=dark] .touring-party>summary {
-    color: hsl(211 21% 73%)
+    color: hsl(211 21% 78%)
 }
 :root[data-theme=dark] .roster-empty {
-    color: hsl(212 18% 56%)
+    color: hsl(212 18% 78%)
 }
 @media (max-width:960px) {
     :root[data-theme=dark] .dock {
@@ -533,7 +533,7 @@
 :root[data-theme=dark] nav.top-dock button {
     border: 1px solid transparent;
     border-radius: 16px;
-    color: hsl(213 18% 68%);
+    color: hsl(213 19% 78%);
     background: transparent
 }
 :root[data-theme=dark] nav.top-dock button svg {
@@ -606,13 +606,13 @@
     border-radius: 22px
 }
 :root[data-theme=dark] .brand-sub {
-    color: hsl(214 18% 63%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark][data-theme=dark] .brand-sub {
-    color: hsl(215 19% 53%)
+    color: hsl(214 20% 78%)
 }
 :root[data-theme=dark] .guest-search > svg {
-    color: hsl(212 18% 60%)
+    color: hsl(212 19% 78%)
 }
 :root[data-theme=dark] .guest-search input {
     border-radius: 14px
@@ -621,10 +621,10 @@
     border: 0;
     background: transparent;
     box-shadow: none;
-    color: hsl(213 17% 63%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .guest-results {
-    color: hsl(213 16% 69%)
+    color: hsl(214 16% 78%)
 }
 :root[data-theme=dark] .line button.primary {
     color: hsl(0 0% 6%);
@@ -636,13 +636,13 @@
     box-shadow: 0 0 0 3px rgb(0 0 0 / 0.44)
 }
 :root[data-theme=dark] .brief-main small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .brief-main h3 {
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .brief-main p {
-    color: hsl(213 19% 75%)
+    color: hsl(214 19% 78%)
 }
 :root[data-theme=dark] .brief-grid button {
     border: 1px solid hsl(212 28% 14%);
@@ -655,13 +655,13 @@
     background: hsl(210 28% 7%)
 }
 :root[data-theme=dark] .brief-grid small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .brief-grid b {
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .brief-grid span {
-    color: hsl(212 17% 71%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .stage-board {
     border: 1px solid hsl(212 28% 14%);
@@ -669,7 +669,7 @@
     background: hsl(0 0% 6%)
 }
 :root[data-theme=dark] .stage-hours {
-    color: hsl(213 17% 58%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .stage-hours > span:not(:first-child) {
     border-left: 1px solid hsl(212 28% 12%)
@@ -692,7 +692,7 @@
     color: hsl(212 35% 87%)
 }
 :root[data-theme=dark] .stage-set small {
-    color: hsl(211 22% 74%)
+    color: hsl(212 22% 78%)
 }
 :root[data-theme=dark] .stage-set:hover {
     background: hsl(211 28% 12%)
@@ -709,7 +709,7 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .lineup-row small {
-    color: hsl(213 17% 68%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .lineup-contact {
     color: inherit
@@ -718,7 +718,7 @@
     color: hsl(210 30% 76%)
 }
 :root[data-theme=dark] .lineup-contact.muted {
-    color: hsl(213 16% 55%)
+    color: hsl(213 16% 78%)
 }
 :root[data-theme=dark] .manager-contact {
     border: 1px solid hsl(212 28% 14%);
@@ -738,10 +738,10 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .manager-contact a small {
-    color: hsl(213 17% 68%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .manager-contact > small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .team-flow {
     border-radius: 12px;
@@ -757,7 +757,7 @@
     border: 0;
     background: transparent;
     box-shadow: none;
-    color: hsl(211 18% 75%)
+    color: hsl(212 18% 78%)
 }
 :root[data-theme=dark] .access-tabs button[aria-pressed=true] {
     background: hsl(0 0% 6%);
@@ -776,7 +776,7 @@
     color: hsl(212 35% 88%)
 }
 :root[data-theme=dark] .access-text small {
-    color: hsl(213 17% 68%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .access-actions button.primary {
     color: hsl(0 0% 6%)
@@ -802,10 +802,10 @@
     border: 0;
     background: none;
     box-shadow: none;
-    color: hsl(210 25% 73%)
+    color: hsl(210 25% 78%)
 }
 :root[data-theme=dark] .lineup-pending {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .ros-state {
     border-radius: 999px;
@@ -831,7 +831,7 @@
     background: hsl(37 63% 65%)
 }
 :root[data-theme=dark] .ros-state.is-done {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .ros-state.is-done::before {
     background: hsl(213 20% 23%)
@@ -863,13 +863,13 @@
     outline-offset: -2px
 }
 :root[data-theme=dark] .world-pickers > .event-picker + .event-picker::before {
-    color: hsl(212 22% 41%)
+    color: hsl(213 22% 78%)
 }
 :root[data-theme=dark] .phantom-link-row {
     border-top: 1px solid hsl(212 28% 12%)
 }
 :root[data-theme=dark] .phantom-link-row small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .phantom-link-row code {
     color: hsl(211 22% 80%);
@@ -890,7 +890,7 @@
     background: hsl(0 0% 6%)
 }
 :root[data-theme=dark] .phantom-block p,:root[data-theme=dark] .phantom-block small {
-    color: hsl(213 19% 75%)
+    color: hsl(214 19% 78%)
 }
 :root[data-theme=dark] .phantom-block a {
     color: hsl(209 35% 79%)
@@ -909,7 +909,7 @@
     border-top: 1px solid hsl(210 28% 10%)
 }
 :root[data-theme=dark] .roster-head p {
-    color: hsl(211 17% 70%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .roster-event {
     border-top: 1px solid hsl(212 28% 12%)
@@ -921,7 +921,7 @@
     border-top: 0
 }
 :root[data-theme=dark] .support-row small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .support-call {
     color: hsl(211 32% 84%)
@@ -939,7 +939,7 @@
     color: hsl(211 32% 84%)
 }
 :root[data-theme=dark] .phantom-people small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .phantom-people a {
     color: hsl(209 35% 79%)
@@ -949,7 +949,7 @@
     border-radius: 14px
 }
 :root[data-theme=dark] .support-team p {
-    color: hsl(211 17% 70%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .support-team a,:root[data-theme=dark] .call-sheet-grid a {
     border-radius: 10px;
@@ -960,7 +960,7 @@
     color: hsl(209 35% 79%)
 }
 :root[data-theme=dark] .support-team a small {
-    color: hsl(211 17% 70%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .headcount {
     border: 1px solid hsl(212 28% 12%);
@@ -974,10 +974,10 @@
     color: hsl(211 35% 88%)
 }
 :root[data-theme=dark] .headcount span {
-    color: hsl(211 17% 70%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .call-sheet-grid small {
-    color: hsl(211 17% 70%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .call-sheet-grid b {
     color: hsl(209 35% 79%)
@@ -997,7 +997,7 @@
     color: hsl(211 35% 88%)
 }
 :root[data-theme=dark] .contact-who small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .contact-call {
     border-radius: 999px;
@@ -1018,7 +1018,7 @@
     color: hsl(209 35% 79%)
 }
 :root[data-theme=dark] .contact-stay small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .contact-book {
     border-top: 1px solid hsl(212 28% 12%)
@@ -1042,7 +1042,7 @@
     border-radius: 12px
 }
 :root[data-theme=dark] .support-coordinator small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .stage-lane > b {
     color: hsl(211 27% 80%)
@@ -1064,14 +1064,23 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .stage-set small {
-    color: hsl(213 19% 69%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] .stage-set:hover {
     background: hsl(0 0% 6%);
     box-shadow: 0 2px 4px rgb(0 0 0 / 0.224), 0 8px 18px -8px rgb(0 0 0 / 0.584)
 }
 :root[data-theme=dark] .stage-set.is-done strong,:root[data-theme=dark] .stage-set.is-done small {
-    color: hsl(213 19% 47%)
+    color: hsl(213 20% 78%)
+}
+:root[data-theme=dark] .phantom-link-row button {
+    border-radius: 8px
+}
+:root[data-theme=dark] .stat-grid > *,:root[data-theme=dark] .brief-grid button,:root[data-theme=dark] .lineup-list,:root[data-theme=dark] .stage-board,:root[data-theme=dark] .contact-book li.is-lead,:root[data-theme=dark] .support-team,:root[data-theme=dark] .rider-document,:root[data-theme=dark] .rider-upload {
+    border-radius: 12px
+}
+:root[data-theme=dark] a.primary svg,:root[data-theme=dark] a.button.primary svg {
+    color: currentColor
 }
 
 /* RunOfShow.css */
@@ -1085,31 +1094,31 @@
 :root[data-theme=dark] .ros-screen-tools button {
     border: 0;
     background: transparent;
-    color: hsl(212 17% 67%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .ros-screen-heading {
     border-bottom: 2px solid hsl(215 28% 20%)
 }
 :root[data-theme=dark] .ros-screen-eyebrow {
-    color: hsl(212 20% 70%)
+    color: hsl(211 20% 78%)
 }
 :root[data-theme=dark] .ros-screen-meta {
-    color: hsl(213 18% 70%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] .ros-screen-meta span+span::before {
-    color: hsl(213 21% 38%)
+    color: hsl(213 21% 78%)
 }
 :root[data-theme=dark] .ros-screen-heading p {
-    color: hsl(213 19% 74%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] .ros-screen-clock {
     border-left: 1px solid hsl(213 28% 15%)
 }
 :root[data-theme=dark] .ros-screen-clock small {
-    color: hsl(213 17% 64%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .ros-screen-showtime {
-    color: hsl(213 21% 73%)
+    color: hsl(213 21% 78%)
 }
 :root[data-theme=dark] .ros-screen-showtime b {
     color: hsl(213 35% 88%)
@@ -1133,7 +1142,7 @@
     border-collapse: collapse
 }
 :root[data-theme=dark] .ros-screen-table th {
-    color: hsl(214 17% 69%);
+    color: hsl(213 17% 78%);
     border-bottom: 1px solid hsl(212 28% 19%)
 }
 :root[data-theme=dark] .ros-screen-table td {
@@ -1156,13 +1165,13 @@
     border-left-color: hsl(48 70% 57%)
 }
 :root[data-theme=dark] .ros-screen-table td.ros-screen-number {
-    color: hsl(213 17% 70%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .ros-screen-time small {
-    color: hsl(213 18% 71%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .ros-screen-title small {
-    color: hsl(213 17% 68%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .ros-screen-notes p {
     color: hsl(212 24% 77%)
@@ -1176,7 +1185,7 @@
     color: hsl(153 35% 87%)
 }
 :root[data-theme=dark] .ros-screen-done .ros-screen-title {
-    color: hsl(213 15% 71%)
+    color: hsl(214 15% 78%)
 }
 :root[data-theme=dark] .ros-screen-duration>strong {
     color: hsl(153 35% 87%)
@@ -1188,20 +1197,20 @@
     color: hsl(345 50% 53%)
 }
 :root[data-theme=dark] .ros-screen-pages {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .ros-screen-pages button {
     border: 0;
     background: none
 }
 :root[data-theme=dark] .ros-screen-empty {
-    color: hsl(213 18% 64%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .ros-heading h2 {
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .ros-heading p {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .ros-summary {
     border: 1px solid hsl(212 28% 13%);
@@ -1215,13 +1224,13 @@
     border-right: 0
 }
 :root[data-theme=dark] .ros-summary small {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .ros-summary strong {
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .ros-summary strong span {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .ros-live-strip {
     border: 1px solid hsl(210 28% 16%);
@@ -1232,23 +1241,23 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .ros-live-caption {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .ros-next {
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .ros-next small {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .ros-overrun {
-    color: hsl(346 32% 72%)
+    color: hsl(346 32% 78%)
 }
 :root[data-theme=dark] .ros-warning {
-    color: hsl(345 30% 74%);
+    color: hsl(345 30% 78%);
     border-bottom: 1px solid hsl(335 28% 16%)
 }
 :root[data-theme=dark] .ros-legend {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .ros-table-scroll {
     border: 1px solid hsl(212 28% 13%);
@@ -1265,7 +1274,7 @@
 :root[data-theme=dark] .ros-table th {
     background: hsl(210 28% 9%);
     border-bottom: 1px solid hsl(213 28% 14%);
-    color: hsl(213 19% 67%)
+    color: hsl(213 20% 78%)
 }
 :root[data-theme=dark] .ros-table td {
     border-bottom: 1px solid hsl(214 28% 13%);
@@ -1279,39 +1288,39 @@
 }
 :root[data-theme=dark] .ros-table td.ros-number {
     border-left: 3px solid transparent;
-    color: hsl(213 19% 52%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] .ros-time-mode {
-    color: hsl(212 20% 53%)
+    color: hsl(213 20% 78%)
 }
 :root[data-theme=dark] .ros-table .ros-duration {
-    color: hsl(212 21% 72%)
+    color: hsl(211 21% 78%)
 }
 :root[data-theme=dark] .ros-title small {
-    color: hsl(213 18% 58%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .ros-title p {
-    color: hsl(213 16% 61%)
+    color: hsl(212 16% 78%)
 }
 :root[data-theme=dark] .ros-table .ros-department {
-    color: hsl(212 18% 69%)
+    color: hsl(212 18% 78%)
 }
 :root[data-theme=dark] .ros-table .ros-status {
-    color: hsl(212 21% 69%)
+    color: hsl(211 21% 78%)
 }
 :root[data-theme=dark] .ros-unassigned {
-    color: hsl(344 23% 68%)
+    color: hsl(344 22% 78%)
 }
 :root[data-theme=dark] .ros-table .ros-conflict {
-    color: hsl(344 32% 72%)
+    color: hsl(344 32% 78%)
 }
 :root[data-theme=dark] .ros-table .ros-gap {
-    color: hsl(170 10% 69%)
+    color: hsl(169 10% 78%)
 }
 :root[data-theme=dark] .ros-row-actions button {
     border: 0;
     background: transparent;
-    color: hsl(213 23% 50%)
+    color: hsl(214 22% 78%)
 }
 :root[data-theme=dark] .ros-table tr.ros-highlight td {
     background: hsl(49 28% 13%)
@@ -1363,17 +1372,17 @@
 }
 :root[data-theme=dark] .ros-badge.done {
     background: hsl(210 28% 12%);
-    color: hsl(212 17% 75%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .ros-table tr.ros-current td {
     background: hsl(162 25% 12%);
     box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.6),inset 0 -1px 0 rgb(0 0 0 / 0.6)
 }
 :root[data-theme=dark] .ros-helper {
-    color: hsl(212 18% 53%)
+    color: hsl(212 19% 78%)
 }
 :root[data-theme=dark] .ros-form-error {
-    color: hsl(346 32% 72%)
+    color: hsl(346 32% 78%)
 }
 @media (max-width:850px) {
     :root[data-theme=dark] .ros-summary > div {
@@ -1391,7 +1400,7 @@
     border-radius: 18px
 }
 :root[data-theme=dark] .sheet-toolbar>span {
-    color: hsl(211 17% 71%)
+    color: hsl(212 18% 78%)
 }
 :root[data-theme=dark] .rider-paper {
     background: hsl(0 0% 6%);
@@ -1401,7 +1410,7 @@
     color: hsl(213 30% 88%)
 }
 :root[data-theme=dark] .sheet-masthead {
-    color: hsl(214 11% 67%)
+    color: hsl(214 11% 78%)
 }
 :root[data-theme=dark] .sheet-masthead>span:first-child {
     color: hsl(211 26% 84%)
@@ -1410,16 +1419,16 @@
     color: hsl(212 35% 88%)
 }
 :root[data-theme=dark] .sheet-title p {
-    color: hsl(214 13% 71%)
+    color: hsl(216 13% 78%)
 }
 :root[data-theme=dark] .sheet-progress strong {
     color: hsl(209 35% 80%)
 }
 :root[data-theme=dark] .sheet-progress strong span {
-    color: hsl(214 12% 42%)
+    color: hsl(215 12% 78%)
 }
 :root[data-theme=dark] .sheet-progress small {
-    color: hsl(212 12% 62%)
+    color: hsl(212 12% 78%)
 }
 :root[data-theme=dark] .sheet-progress-track {
     background: hsl(210 26% 11%)
@@ -1428,7 +1437,7 @@
     background: hsl(159 16% 42%)
 }
 :root[data-theme=dark] .sheet-columns {
-    color: hsl(211 11% 48%)
+    color: hsl(210 11% 78%)
 }
 :root[data-theme=dark] .rider-paper input[type=checkbox] {
     accent-color: hsl(170 20% 78%)
@@ -1437,16 +1446,16 @@
     border-bottom: 1px solid hsl(210 25% 18%)
 }
 :root[data-theme=dark] .sheet-room-heading>span {
-    color: hsl(212 15% 54%)
+    color: hsl(212 15% 78%)
 }
 :root[data-theme=dark] .rider-paper .sheet-room-heading h3 {
     color: hsl(213 27% 85%)
 }
 :root[data-theme=dark] .sheet-room-heading small {
-    color: hsl(212 12% 51%)
+    color: hsl(212 12% 78%)
 }
 :root[data-theme=dark] .rider-paper .sheet-category h4 {
-    color: hsl(212 17% 69%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .sheet-entry {
     border-bottom: 1px solid hsl(214 24% 10%);
@@ -1491,22 +1500,22 @@
     border-radius: 0
 }
 :root[data-theme=dark] .sheet-item-title svg {
-    color: hsl(210 16% 36%)
+    color: hsl(210 16% 78%)
 }
 :root[data-theme=dark] .sheet-row-details small {
-    color: hsl(212 14% 55%)
+    color: hsl(212 14% 78%)
 }
 :root[data-theme=dark] .sheet-row-details p,:root[data-theme=dark] .sheet-row-details blockquote {
-    color: hsl(212 16% 72%)
+    color: hsl(212 16% 78%)
 }
 :root[data-theme=dark] .sheet-row-details blockquote {
     border-left: 2px solid hsl(207 28% 15%)
 }
 :root[data-theme=dark] .sheet-source-name {
-    color: hsl(209 16% 56%)
+    color: hsl(209 16% 78%)
 }
 :root[data-theme=dark] .sheet-empty {
-    color: hsl(210 18% 64%)
+    color: hsl(210 18% 78%)
 }
 :root[data-theme=dark] .sheet-bulk {
     border: 1px solid hsl(207 28% 19%);
@@ -1515,7 +1524,7 @@
     box-shadow: 0 14px 36px rgb(0 0 0 / 0.405)
 }
 :root[data-theme=dark] .sheet-masthead .sheet-venue {
-    color: hsl(215 15% 69%)
+    color: hsl(216 15% 78%)
 }
 :root[data-theme=dark] .rider-paper input[type=checkbox] {
     border: 1.5px solid hsl(211 24% 31%);
@@ -1558,13 +1567,13 @@
 }
 :root[data-theme=dark] .sheet-entry.is-ready .sheet-item-title span {
     text-decoration-color: hsl(212 21% 49%);
-    color: hsl(213 16% 55%)
+    color: hsl(213 16% 78%)
 }
 :root[data-theme=dark] .sheet-row > input[type=checkbox] {
     accent-color: hsl(156 32% 74%)
 }
 :root[data-theme=dark] .sheet-columns .sheet-delivered {
-    color: hsl(213 16% 69%)
+    color: hsl(214 16% 78%)
 }
 
 /* RiderDocuments.css */
@@ -1577,19 +1586,19 @@
     border: 1px solid hsl(210 28% 15%);
     border-radius: 12px;
     background: hsl(0 0% 6% / 0.69);
-    color: hsl(211 22% 67%)
+    color: hsl(212 22% 78%)
 }
 :root[data-theme=dark] .rider-upload p,:root[data-theme=dark] .rider-ai-note {
-    color: hsl(212 16% 66%)
+    color: hsl(212 16% 78%)
 }
 :root[data-theme=dark] .rider-document {
     border-bottom: 1px solid hsl(212 28% 13%)
 }
 :root[data-theme=dark] .rider-document>svg {
-    color: hsl(212 20% 48%)
+    color: hsl(211 20% 78%)
 }
 :root[data-theme=dark] .rider-document small {
-    color: hsl(213 16% 61%)
+    color: hsl(212 16% 78%)
 }
 :root[data-theme=dark] .rider-error {
     color: hsl(354 35% 74%)
@@ -1611,14 +1620,14 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .rider-review-body h3 small {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .rider-import-mapping {
     border-left: 1px solid hsl(212 28% 13%);
     background: hsl(210 28% 9%)
 }
 :root[data-theme=dark] .rider-import-mapping p {
-    color: hsl(212 17% 68%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .rider-import-mapping label {
     border: 1px solid hsl(212 28% 13%);
@@ -1629,7 +1638,7 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .rider-import-mapping label small {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 @media (max-width:860px) {
     :root[data-theme=dark] .rider-import-mapping {
@@ -1638,14 +1647,14 @@
     }
 }
 :root[data-theme=dark] .rider-item-context {
-    color: hsl(211 24% 71%)
+    color: hsl(211 23% 78%)
 }
 :root[data-theme=dark] .rider-review-items article {
     border-top: 1px solid hsl(212 28% 13%)
 }
 :root[data-theme=dark] .rider-review blockquote {
     border-left: 2px solid hsl(210 28% 21%);
-    color: hsl(212 17% 67%)
+    color: hsl(212 17% 78%)
 }
 :root[data-theme=dark] .rider-review-footer {
     border-top: 1px solid hsl(212 28% 13%)
@@ -1681,7 +1690,7 @@
 :root[data-theme=dark] .rider-import-hint {
     border-radius: 10px;
     background: hsl(214 28% 8%);
-    color: hsl(213 19% 75%)
+    color: hsl(214 19% 78%)
 }
 
 /* TeamList.css */
@@ -1689,7 +1698,7 @@
     border: 0
 }
 :root[data-theme=dark] .team-search svg {
-    color: hsl(213 18% 58%)
+    color: hsl(214 18% 78%)
 }
 :root[data-theme=dark] .team-search input {
     border: 1px solid hsl(214 19% 34% / 0.2)
@@ -1708,7 +1717,7 @@
     border-spacing: 0
 }
 :root[data-theme=dark] .team-table thead th {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .team-table tbody + tbody .team-artist th {
     border-top: 12px solid transparent
@@ -1726,7 +1735,7 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .team-artist-name small {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .team-link {
     border: 0;
@@ -1739,7 +1748,7 @@
     outline-offset: 2px
 }
 :root[data-theme=dark] .team-quota {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .team-add:hover:not(:disabled) {
     background: hsl(0 0% 6%);
@@ -1768,17 +1777,17 @@
     background: hsl(210 28% 8%)
 }
 :root[data-theme=dark] .team-note td {
-    color: hsl(215 15% 75%);
+    color: hsl(216 15% 78%);
     background: hsl(210 28% 7%)
 }
 :root[data-theme=dark] .team-code {
-    color: hsl(213 18% 76%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .team-person strong {
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .team-person small {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .team-zone {
     color: hsl(213 21% 82%)
@@ -1788,7 +1797,7 @@
     border-radius: 999px;
     background: transparent;
     box-shadow: none;
-    color: hsl(215 15% 75%)
+    color: hsl(216 15% 78%)
 }
 :root[data-theme=dark] button.team-status:hover {
     background: color-mix(in srgb,currentColor 10%,transparent)
@@ -1809,18 +1818,18 @@
     border: 0;
     background: transparent;
     box-shadow: none;
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .team-actions button:hover {
     background: hsl(212 28% 11%);
     color: hsl(208 35% 85%)
 }
 :root[data-theme=dark] .is-inactive .team-person strong,:root[data-theme=dark] .is-inactive .team-code {
-    color: hsl(213 18% 45%);
+    color: hsl(213 18% 78%);
     text-decoration-color: hsl(213 22% 23%)
 }
 :root[data-theme=dark] .team-empty td,:root[data-theme=dark] .team-none {
-    color: hsl(212 18% 56%)
+    color: hsl(212 18% 78%)
 }
 @media (max-width:760px) {
     :root[data-theme=dark] .team-table tbody + tbody .team-artist th {
@@ -1876,15 +1885,15 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .artist-picker-text small {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .artist-picker-count {
     border-radius: 999px;
     background: hsl(210 28% 9%);
-    color: hsl(213 19% 75%)
+    color: hsl(214 19% 78%)
 }
 :root[data-theme=dark] .artist-picker-chevron {
-    color: hsl(214 18% 63%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] .artist-picker-panel {
     border: 1px solid hsl(210 28% 15%);
@@ -1893,7 +1902,7 @@
     box-shadow: 0 14px 40px rgb(0 0 0 / 0.405)
 }
 :root[data-theme=dark] .artist-picker-search svg {
-    color: hsl(213 18% 58%)
+    color: hsl(214 18% 78%)
 }
 :root[data-theme=dark] .artist-picker-search input {
     border: 1px solid hsl(214 19% 34% / 0.22);
@@ -1911,7 +1920,7 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .artist-picker-panel li[role="option"] small {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .artist-picker-panel li.is-active {
     background: hsl(208 28% 10%)
@@ -1923,7 +1932,7 @@
     color: hsl(210 35% 79%)
 }
 :root[data-theme=dark] .artist-picker-empty {
-    color: hsl(212 18% 56%)
+    color: hsl(212 18% 78%)
 }
 
 /* Guide.css */
@@ -1938,7 +1947,7 @@
     color: hsl(213 35% 89%)
 }
 :root[data-theme=dark] .guide-hero p {
-    color: hsl(215 15% 75%)
+    color: hsl(216 15% 78%)
 }
 :root[data-theme=dark] .guide-steps li {
     border: 1px solid hsl(214 28% 13%);
@@ -1954,15 +1963,15 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .guide-number {
-    color: hsl(211 23% 47%)
+    color: hsl(211 23% 78%)
 }
 :root[data-theme=dark] .guide-steps p {
-    color: hsl(213 17% 75%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .guide-note {
     border-radius: 12px;
     background: hsl(210 28% 9%);
-    color: hsl(215 15% 75%)
+    color: hsl(216 15% 78%)
 }
 :root[data-theme=dark] .guide-note strong {
     color: hsl(212 30% 83%)
@@ -1979,10 +1988,10 @@
     color: hsl(152 32% 83%)
 }
 :root[data-theme=dark] .finance-muted {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .finance-kicker {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .finance-card {
     border: 1px solid hsl(213 28% 14%);
@@ -2013,7 +2022,7 @@
     border-radius: 9px;
     background: transparent;
     box-shadow: none;
-    color: hsl(213 17% 75%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .finance-tabs button[aria-pressed="true"] {
     background: hsl(0 0% 6% / 0.878);
@@ -2026,7 +2035,7 @@
     background: hsl(0 0% 6% / 0.651)
 }
 :root[data-theme=dark] .finance-stat small {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .finance-stat strong {
     color: hsl(213 35% 88%)
@@ -2038,7 +2047,7 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .expense-list small {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .expense-list b {
     color: hsl(213 35% 88%)
@@ -2047,7 +2056,7 @@
     border: 0;
     background: transparent;
     box-shadow: none;
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .icon-only:hover {
     background: hsl(212 28% 11%);
@@ -2106,7 +2115,7 @@
 :root[data-theme=dark] .pay-state {
     border: 1px solid currentColor;
     border-radius: 999px;
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .pay-state.pay-0 {
     color: hsl(208 35% 79%)
@@ -2121,13 +2130,13 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .earnings-show small {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .earnings-card dl div {
     border-top: 1px solid hsl(212 28% 11%)
 }
 :root[data-theme=dark] .earnings-card dt {
-    color: hsl(213 17% 75%)
+    color: hsl(213 18% 78%)
 }
 :root[data-theme=dark] .earnings-card dd {
     color: hsl(213 35% 88%)
@@ -2156,7 +2165,7 @@
     color: hsl(37 66% 48%)
 }
 :root[data-theme=dark] .finance-hint {
-    color: hsl(213 16% 55%)
+    color: hsl(213 16% 78%)
 }
 :root[data-theme=dark] .income-state {
     border-radius: 10px;
@@ -2164,20 +2173,20 @@
 }
 :root[data-theme=dark] .earnings-pay {
     border-top: 1px solid hsl(212 28% 12%);
-    color: hsl(213 19% 75%)
+    color: hsl(214 19% 78%)
 }
 :root[data-theme=dark] .ledger-row {
     border-top: 1px solid hsl(210 28% 10%)
 }
 :root[data-theme=dark] .ledger-head {
     border-top: 0;
-    color: hsl(213 16% 55%)
+    color: hsl(213 16% 78%)
 }
 :root[data-theme=dark] .ledger-row small {
-    color: hsl(213 17% 65%)
+    color: hsl(213 17% 78%)
 }
 :root[data-theme=dark] .ledger-note {
-    color: hsl(213 19% 75%)
+    color: hsl(214 19% 78%)
 }
 :root[data-theme=dark] .settle-state {
     border-radius: 999px;
@@ -2199,7 +2208,7 @@
     border-color: hsl(147 28% 20%)
 }
 :root[data-theme=dark] .settle-direct {
-    color: hsl(213 16% 55%)
+    color: hsl(213 16% 78%)
 }
 
 /* ArtistHome.css */
@@ -2215,14 +2224,14 @@
     color: hsl(213 35% 88%)
 }
 :root[data-theme=dark] .artist-home-empty {
-    color: hsl(215 17% 65%)
+    color: hsl(215 17% 78%)
 }
 :root[data-theme=dark] .artist-stay-when > div {
     border-radius: 12px;
     background: hsl(210 28% 9%)
 }
 :root[data-theme=dark] .artist-stay-when small {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .artist-stay-when strong {
     color: hsl(213 35% 88%)
@@ -2234,10 +2243,10 @@
     color: hsl(213 21% 82%)
 }
 :root[data-theme=dark] .artist-stay-where span svg {
-    color: hsl(214 18% 63%)
+    color: hsl(213 19% 78%)
 }
 :root[data-theme=dark] .artist-stay-where p {
-    color: hsl(213 17% 69%)
+    color: hsl(214 17% 78%)
 }
 :root[data-theme=dark] .artist-stay-actions .button {
     border: 1px solid transparent;
@@ -2280,4 +2289,40 @@
     background: hsl(44 28% 13%);
     color: hsl(45 35% 90%);
     border-color: hsl(45 70% 72%)
+}
+:root[data-theme=dark] .artist-call {
+    background: hsl(210 28% 8%);
+    color: hsl(213 35% 88%);
+    border: 1px solid hsl(212 28% 13%);
+    border-radius: 12px
+}
+:root[data-theme=dark] .artist-call:hover {
+    background: hsl(210 28% 9%);
+    color: hsl(213 35% 88%);
+    border-color: hsl(211 28% 18%)
+}
+:root[data-theme=dark] .artist-call small {
+    color: hsl(212 21% 77%)
+}
+:root[data-theme=dark] .artist-call em {
+    color: hsl(212 28% 85%)
+}
+:root[data-theme=dark] .artist-call strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .artist-call-avatar {
+    border-radius: 50%;
+    background: hsl(211 35% 42%);
+    color: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .artist-call-btn {
+    border-radius: 999px;
+    background: hsl(211 35% 42%);
+    color: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .artist-call:hover .artist-call-btn {
+    background: hsl(209 35% 42%)
+}
+:root[data-theme=dark] .artist-call .artist-call-btn svg {
+    color: hsl(0 0% 6%)
 }

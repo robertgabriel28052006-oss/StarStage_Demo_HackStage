@@ -69,7 +69,9 @@ export default function ArtistHome({ act, when }) {
     <section className="artist-contact" aria-label="Contact">
       <div className="artist-home-title"><Phone /><h3>Ai nevoie de ceva?</h3></div>
       {manager ? <a className="artist-call" href={dial(manager.phone)}>
-        <span><small>Vorbește cu managerul</small><strong>{manager.name}</strong><em>{manager.phone}</em></span><Phone />
+        <span className="artist-call-avatar" aria-hidden="true">{manager.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>
+        <span><small>Managerul tău{manager.role ? " · " + manager.role : ""}</small><strong>{manager.name}</strong><em>{manager.phone}</em></span>
+        <span className="artist-call-btn"><Phone />Sună</span>
       </a> : <p className="artist-home-empty">Niciun manager setat.</p>}
     </section>
   </div>;
