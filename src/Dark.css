@@ -1,0 +1,2251 @@
+/* Generat de scripts/dark-theme.cjs: nu edita manual; ajustările se fac în Theme.css. */
+
+/* App.css */
+:root[data-theme=dark] {
+    color-scheme: light;
+    --lime: hsl(210 35% 79%);
+    --muted: hsl(215 15% 75%);
+    --stroke: hsl(215 21% 73% / 0.16);
+    color: hsl(214 28% 88%);
+    background: hsl(218 28% 10%)
+}
+:root[data-theme=dark] body {
+    background: radial-gradient(ellipse at 82% 10%,hsl(224 28% 12%) 0,transparent 36%),radial-gradient(ellipse at 8% 35%,hsl(174 19% 13%) 0,transparent 42%),hsl(218 28% 10%);
+    background-attachment: fixed
+}
+:root[data-theme=dark] button,:root[data-theme=dark] input,:root[data-theme=dark] textarea,:root[data-theme=dark] select {
+    color: hsl(214 27% 86%);
+    border-color: hsl(214 19% 34% / 0.2);
+    background: hsl(0 0% 6% / 0.65);
+    border-radius: 12px
+}
+:root[data-theme=dark] button:hover,:root[data-theme=dark] a:hover,:root[data-theme=dark] select:hover {
+    color: hsl(210 48% 45%);
+    border-color: hsl(212 28% 34%);
+    background: hsl(0 0% 6% / 0.88)
+}
+:root[data-theme=dark] :focus-visible {
+    outline: 3px solid hsl(208 28% 59%);
+    outline-offset: 3px
+}
+:root[data-theme=dark] input,:root[data-theme=dark] textarea,:root[data-theme=dark] label select {
+    color: hsl(214 28% 88%);
+    background: hsl(0 0% 6% / 0.7)
+}
+:root[data-theme=dark] label input,:root[data-theme=dark] label select,:root[data-theme=dark] textarea {
+    color: hsl(214 28% 88%)
+}
+:root[data-theme=dark] select option {
+    color: hsl(214 28% 88%);
+    background: hsl(216 28% 8%)
+}
+:root[data-theme=dark] .primary {
+    background: hsl(210 33% 42%);
+    color: hsl(0 0% 6%);
+    box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.454),0 3px 8px rgb(0 0 0 / 0.249);
+    border: 1px solid hsl(210 32% 34%)
+}
+:root[data-theme=dark] .primary:hover {
+    color: hsl(0 0% 6%);
+    background: hsl(210 35% 42%);
+    border-color: hsl(210 35% 34%)
+}
+:root[data-theme=dark] .flat {
+    color: hsl(212 16% 74%)
+}
+:root[data-theme=dark] header {
+    background: hsl(225 28% 7% / 0.67);
+    border-bottom: 1px solid hsl(0 0% 6% / 0.745)
+}
+:root[data-theme=dark] a.brand {
+    border: 0;
+    color: hsl(214 32% 88%);
+    background: none
+}
+:root[data-theme=dark] .brand svg {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: hsl(211 25% 71%);
+    fill: hsl(213 28% 12%);
+    stroke-width: 1.5
+}
+:root[data-theme=dark] .icon-button {
+    border: 0;
+    background: transparent;
+    color: hsl(214 14% 67%)
+}
+:root[data-theme=dark] .event-picker>svg {
+    border: 1px solid hsl(0 0% 6%);
+    border-radius: 12px;
+    background: hsl(0 0% 6% / 0.42);
+    color: hsl(214 17% 68%)
+}
+:root[data-theme=dark] .event-picker label>span {
+    color: hsl(216 13% 60%)
+}
+:root[data-theme=dark] .event-picker select {
+    border: 0;
+    background: transparent;
+    color: hsl(216 26% 86%)
+}
+:root[data-theme=dark] nav.role-switch {
+    background: hsl(214 28% 13% / 0.4);
+    border: 1px solid hsl(0 0% 6% / 0.667);
+    border-radius: 14px
+}
+:root[data-theme=dark] .role-switch button {
+    color: hsl(215 15% 69%)
+}
+:root[data-theme=dark] nav button[aria-pressed=true] {
+    color: hsl(212 35% 85%);
+    background: hsl(0 0% 6% / 0.878);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.193)
+}
+:root[data-theme=dark] .hero-panel {
+    border: 1px solid hsl(0 0% 6% / 0.867);
+    border-radius: 26px;
+    background: linear-gradient(115deg,hsl(0 0% 6% / 0.878),hsl(220 28% 8% / 0.471) 56%,hsl(220 28% 13% / 0.471));
+    box-shadow: 0 12px 35px rgb(0 0 0 / 0.136),inset 0 1px 0 rgb(0 0 0 / 0.6)
+}
+:root[data-theme=dark] .eyebrow {
+    color: hsl(214 18% 63%)
+}
+:root[data-theme=dark] h1 {
+    color: hsl(215 29% 87%)
+}
+:root[data-theme=dark] .hero-copy p {
+    color: hsl(215 14% 67%)
+}
+:root[data-theme=dark] .hero-meta {
+    color: hsl(216 14% 71%)
+}
+:root[data-theme=dark] .meta-divider {
+    background: hsl(212 21% 26%)
+}
+:root[data-theme=dark] .tabs button {
+    border: 0;
+    border-radius: 10px;
+    color: hsl(215 16% 69%);
+    background: transparent
+}
+:root[data-theme=dark] .tabs button[aria-pressed=true] {
+    color: hsl(213 32% 83%);
+    background: hsl(0 0% 6% / 0.78);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.151)
+}
+:root[data-theme=dark] .content-panel {
+    background: hsl(0 0% 6% / 0.506);
+    border: 1px solid hsl(0 0% 6% / 0.89);
+    border-radius: 22px;
+    box-shadow: 0 7px 24px rgb(0 0 0 / 0.122)
+}
+:root[data-theme=dark] .content-heading {
+    border-bottom: 1px solid var(--stroke)
+}
+:root[data-theme=dark] .agenda-views {
+    border: 1px solid hsl(210 28% 13%);
+    border-radius: 12px;
+    background: hsl(210 28% 11% / 0.502)
+}
+:root[data-theme=dark] .agenda-views button {
+    border: 0;
+    background: transparent
+}
+:root[data-theme=dark] .agenda-views button[aria-pressed=true] {
+    background: hsl(0 0% 6%);
+    color: hsl(209 34% 82%);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.278)
+}
+:root[data-theme=dark] .ros-focused .content-panel {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none
+}
+:root[data-theme=dark] .rundown-layout #requests.open {
+    background: hsl(218 28% 8% / 0.961);
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.6)
+}
+:root[data-theme=dark] .talent-picker button {
+    background: transparent;
+    border: 0
+}
+:root[data-theme=dark] .section-intro h3 {
+    color: hsl(213 25% 83%)
+}
+:root[data-theme=dark] .section-intro>span {
+    color: hsl(213 16% 62%)
+}
+:root[data-theme=dark] .agenda-intro {
+    border-top: 1px solid var(--stroke)
+}
+:root[data-theme=dark] .act {
+    border: 1px solid hsl(214 28% 15% / 0.58);
+    border-radius: 14px;
+    background: hsl(0 0% 6% / 0.22)
+}
+:root[data-theme=dark] .act .artist-card-trigger,:root[data-theme=dark] .act .artist-card-trigger:hover {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none
+}
+:root[data-theme=dark] .act .artist-card-trigger::after {
+    border-radius: inherit
+}
+:root[data-theme=dark] .act .artist-card-trigger:focus-visible {
+    outline: none
+}
+:root[data-theme=dark] .act .artist-card-trigger:focus-visible::after {
+    outline: 3px solid hsl(208 28% 59%);
+    outline-offset: 3px
+}
+@media (hover:hover) {
+    :root[data-theme=dark] .act:has(.artist-card-trigger:hover) {
+        border-color: hsl(211 28% 34%);
+        background: hsl(213 28% 7% / 0.733)
+    }
+}
+:root[data-theme=dark] .act.selected {
+    border-color: hsl(212 28% 32%);
+    background: linear-gradient(120deg,hsl(210 28% 7% / 0.878),hsl(212 28% 10% / 0.541))
+}
+:root[data-theme=dark] .act button {
+    color: hsl(212 24% 79%)
+}
+:root[data-theme=dark] .act select {
+    border-radius: 7px;
+    background: hsl(0 0% 6% / 0.541)
+}
+:root[data-theme=dark] i {
+    background: hsl(213 23% 40%)
+}
+:root[data-theme=dark] .lit {
+    background: hsl(162 23% 42%);
+    box-shadow: 0 0 0 3px rgb(0 0 0 / 0.207)
+}
+:root[data-theme=dark] #requests {
+    border: 1px solid hsl(0 0% 6%);
+    border-radius: 22px;
+    background: hsl(0 0% 6% / 0.549);
+    box-shadow: 0 7px 24px rgb(0 0 0 / 0.122)
+}
+:root[data-theme=dark] .head>svg {
+    color: hsl(211 24% 61%)
+}
+:root[data-theme=dark] .live {
+    color: hsl(212 18% 54%)
+}
+:root[data-theme=dark] .compose {
+    border-color: hsl(214 28% 16%);
+    border-radius: 12px;
+    background: hsl(0 0% 6% / 0.659)
+}
+:root[data-theme=dark] .compose button {
+    border-radius: 9px
+}
+:root[data-theme=dark] #requests .chips button {
+    background: hsl(0 0% 6% / 0.439);
+    border: 1px solid hsl(215 28% 14%);
+    color: hsl(211 17% 70%)
+}
+:root[data-theme=dark] .chips svg {
+    color: hsl(212 20% 52%)
+}
+:root[data-theme=dark] summary {
+    color: hsl(213 18% 64%)
+}
+:root[data-theme=dark] summary:hover {
+    color: hsl(214 35% 85%)
+}
+:root[data-theme=dark] #requests .line strong {
+    color: hsl(213 23% 80%)
+}
+:root[data-theme=dark] #requests .line button {
+    border-radius: 8px;
+    background: hsl(0 0% 6% / 0.565)
+}
+:root[data-theme=dark] .badge {
+    border-radius: 6px;
+    color: hsl(214 22% 71%);
+    background: hsl(216 28% 12% / 0.702)
+}
+:root[data-theme=dark] .green {
+    color: hsl(162 30% 82%);
+    background: hsl(157 28% 13%)
+}
+:root[data-theme=dark] .amber {
+    color: hsl(216 23% 70%);
+    background: hsl(215 28% 11%)
+}
+:root[data-theme=dark] .red {
+    color: hsl(346 32% 72%);
+    background: hsl(337 28% 11%)
+}
+:root[data-theme=dark] .note {
+    background: hsl(212 28% 10%);
+    color: hsl(213 19% 74%)
+}
+:root[data-theme=dark] .note svg,:root[data-theme=dark] a svg {
+    color: hsl(212 24% 66%)
+}
+:root[data-theme=dark] small,:root[data-theme=dark] summary,:root[data-theme=dark] label {
+    color: hsl(215 16% 69%)
+}
+:root[data-theme=dark] h3 {
+    color: hsl(214 17% 69%)
+}
+:root[data-theme=dark] progress {
+    accent-color: hsl(210 26% 55%)
+}
+:root[data-theme=dark] .line {
+    border-color: hsl(213 28% 14%)
+}
+:root[data-theme=dark] .line button {
+    color: hsl(212 23% 75%)
+}
+:root[data-theme=dark] .tools .row .period {
+    color: hsl(212 24% 78%)
+}
+:root[data-theme=dark] .tools .row button {
+    color: hsl(213 17% 61%)
+}
+:root[data-theme=dark] .modes {
+    background: hsl(214 28% 12% / 0.502);
+    border: 1px solid hsl(0 0% 6% / 0.69);
+    border-radius: 12px
+}
+:root[data-theme=dark] .modes button {
+    color: hsl(213 17% 75%);
+    border-radius: 9px
+}
+:root[data-theme=dark] .modes button[aria-pressed=true] {
+    color: hsl(212 32% 82%);
+    background: hsl(0 0% 6% / 0.878);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.228)
+}
+:root[data-theme=dark] .filters button {
+    color: hsl(213 21% 73%);
+    border-radius: 10px
+}
+:root[data-theme=dark] .filters button[aria-pressed=true] {
+    color: hsl(209 30% 81%);
+    background: hsl(210 28% 12%)
+}
+:root[data-theme=dark] .canvas {
+    background: hsl(210 28% 7% / 0.502);
+    border: 1px solid hsl(213 28% 14%);
+    border-radius: 12px;
+    scrollbar-color: hsl(212 27% 25%) transparent
+}
+:root[data-theme=dark] .cap {
+    color: hsl(214 17% 67%);
+    background: hsl(213 28% 10%);
+    border-bottom: 1px solid hsl(213 28% 13%)
+}
+:root[data-theme=dark] .hour {
+    color: hsl(214 19% 43%)
+}
+:root[data-theme=dark] .empty {
+    border-top: 1px solid hsl(214 28% 13%);
+    border-left: 1px solid hsl(215 28% 11%);
+    background: linear-gradient(transparent 49.5%,hsl(215 28% 13% / 0.333) 50%,transparent 51%)
+}
+:root[data-theme=dark] button.empty:hover {
+    background: hsl(214 28% 12% / 0.467)
+}
+:root[data-theme=dark] .block,:root[data-theme=dark] .agenda {
+    background: color-mix(in srgb,var(--tone) 12%,hsl(216 28% 8%));
+    color: hsl(213 25% 83%);
+    border-color: hsl(216 28% 8%);
+    border-left-color: var(--tone)
+}
+:root[data-theme=dark] .calendar .block b {
+    color: hsl(213 25% 80%)
+}
+:root[data-theme=dark] .calendar .block.is-dragging {
+    background: color-mix(in srgb,var(--tone) 26%,hsl(216 28% 8%));
+    border-color: color-mix(in srgb,var(--tone) 55%,hsl(0 0% 6%));
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.475),0 2px 6px rgb(0 0 0 / 0.32)
+}
+:root[data-theme=dark] .calendar .block.is-dragging::after {
+    border-radius: 8px;
+    background: hsl(213 35% 42%);
+    color: hsl(0 0% 6%);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.44)
+}
+:root[data-theme=dark] .block small,:root[data-theme=dark] .agenda small,:root[data-theme=dark] .preview small {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .block:hover,:root[data-theme=dark] .agenda:hover {
+    background: color-mix(in srgb,var(--tone) 20%,hsl(216 28% 8%))
+}
+:root[data-theme=dark] .agenda {
+    border-radius: 10px
+}
+:root[data-theme=dark] .preview {
+    color: hsl(211 21% 77%)
+}
+:root[data-theme=dark] .split {
+    color: hsl(213 17% 56%)
+}
+:root[data-theme=dark] .split span {
+    color: hsl(212 18% 71%)
+}
+:root[data-theme=dark] .stay {
+    color: hsl(256 12% 70%);
+    background: hsl(252 28% 11% / 0.502);
+    border-color: hsl(253 28% 16%)
+}
+:root[data-theme=dark] .breakdown a {
+    color: hsl(211 23% 75%)
+}
+:root[data-theme=dark] footer {
+    color: hsl(214 15% 54%)
+}
+:root[data-theme=dark] dialog {
+    color: hsl(212 30% 86%);
+    background: hsl(214 28% 8% / 0.97);
+    border: 1px solid hsl(0 0% 6%);
+    border-radius: 22px;
+    box-shadow: 0 30px 100px rgb(0 0 0 / 0.44)
+}
+:root[data-theme=dark] dialog::backdrop {
+    background: hsl(211 22% 42% / 0.4)
+}
+:root[data-theme=dark] dialog > .row.head {
+    background: hsl(214 28% 8% / 0.98);
+    border-bottom: 1px solid hsl(212 28% 12%)
+}
+:root[data-theme=dark] dialog .modal-actions {
+    background: hsl(214 28% 8% / 0.98);
+    border-top: 1px solid hsl(212 28% 12%)
+}
+:root[data-theme=dark] .blockForm label:has(input[type=checkbox]) {
+    color: hsl(212 22% 79%)
+}
+:root[data-theme=dark] .pass,:root[data-theme=dark] .columns>.pass {
+    background: linear-gradient(145deg,hsl(0 0% 6% / 0.863),hsl(211 28% 13% / 0.71));
+    border: 1px solid hsl(0 0% 6%);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.264);
+    color: hsl(211 29% 84%)
+}
+:root[data-theme=dark] aside {
+    color: hsl(211 29% 84%);
+    background: hsl(150 28% 8% / 0.933);
+    border: 1px solid hsl(154 24% 20%);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 0.32)
+}
+:root[data-theme=dark] aside b {
+    color: hsl(160 19% 74%)
+}
+:root[data-theme=dark] .section-description {
+    color: hsl(213 16% 71%)
+}
+:root[data-theme=dark] .empty-state {
+    color: hsl(213 16% 61%)
+}
+:root[data-theme=dark] .badge,:root[data-theme=dark] .badge.green,:root[data-theme=dark] .badge.amber,:root[data-theme=dark] .badge.red {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none
+}
+:root[data-theme=dark] button.status-label,:root[data-theme=dark] #requests button.status-label {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: hsl(209 22% 71%)
+}
+:root[data-theme=dark] button.status-label:hover {
+    color: hsl(208 35% 84%)
+}
+:root[data-theme=dark] .artist-party-card {
+    border: 1px solid hsl(213 28% 15% / 0.62);
+    border-radius: 18px;
+    background: hsl(0 0% 6% / 0.302)
+}
+:root[data-theme=dark] .party-heading {
+    border-bottom: 1px solid var(--stroke)
+}
+:root[data-theme=dark] .artist-monogram {
+    border: 1px solid hsl(0 0% 6%);
+    border-radius: 13px;
+    background: linear-gradient(135deg,hsl(0 0% 6%),hsl(213 28% 11%));
+    color: hsl(213 22% 68%)
+}
+:root[data-theme=dark] .party-heading h3 {
+    color: hsl(210 30% 83%)
+}
+:root[data-theme=dark] .party-total {
+    color: hsl(213 18% 61%)
+}
+:root[data-theme=dark] .touring-party {
+    border-bottom: 1px solid var(--stroke)
+}
+:root[data-theme=dark] .touring-party>summary {
+    color: hsl(211 21% 73%)
+}
+:root[data-theme=dark] .roster-empty {
+    color: hsl(212 18% 56%)
+}
+@media (max-width:960px) {
+    :root[data-theme=dark] .dock {
+        box-shadow: 0 5px 22px rgb(0 0 0 / 0.44)
+    }
+}
+@media (max-width:960px) {
+    :root[data-theme=dark] #requests.open {
+        border-radius: 22px;
+        background: hsl(218 28% 8% / 0.961);
+        box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.6)
+    }
+}
+@media (max-width:700px) {
+    :root[data-theme=dark] .hero-panel {
+        border-radius: 22px
+    }
+}
+@media (max-width:700px) {
+    :root[data-theme=dark] .content-panel {
+        border-radius: 18px
+    }
+}
+@media (max-width:700px) {
+    :root[data-theme=dark] .canvas:has(.agenda) {
+        border: 0;
+        background: transparent
+    }
+}
+@media (max-width:700px) {
+    :root[data-theme=dark] .dock {
+        border-radius: 15px
+    }
+}
+:root[data-theme=dark] nav.top-dock {
+    border: 1px solid hsl(0 0% 6% / 0.937);
+    border-radius: 23px;
+    background: linear-gradient(130deg,hsl(0 0% 6% / 0.722),hsl(210 28% 10% / 0.678));
+    box-shadow: 0 8px 26px rgb(0 0 0 / 0.214),inset 0 1px 0 rgb(0 0 0 / 0.6),inset 0 -1px 0 rgb(0 0 0 / 0.56)
+}
+:root[data-theme=dark] nav.top-dock button {
+    border: 1px solid transparent;
+    border-radius: 16px;
+    color: hsl(213 18% 68%);
+    background: transparent
+}
+:root[data-theme=dark] nav.top-dock button svg {
+    stroke-width: 1.6
+}
+:root[data-theme=dark] nav.top-dock button:hover {
+    color: hsl(211 35% 86%);
+    background: hsl(0 0% 6% / 0.651)
+}
+:root[data-theme=dark] nav.top-dock button[aria-pressed=true] {
+    color: hsl(211 35% 88%);
+    border-color: hsl(212 28% 13%);
+    background: hsl(0 0% 6%);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.207),0 4px 12px rgb(0 0 0 / 0.186)
+}
+@media (max-width:700px) {
+    :root[data-theme=dark] nav.top-dock {
+        border-radius: 20px
+    }
+}
+@media (prefers-reduced-transparency:reduce) {
+    :root[data-theme=dark] header,:root[data-theme=dark] .hero-panel,:root[data-theme=dark] .content-panel,:root[data-theme=dark] #requests,:root[data-theme=dark] nav.top-dock {
+        background: hsl(220 28% 8%)
+    }
+}
+:root[data-theme=dark] .requests-fab {
+    border-radius: 50%;
+    border: 1px solid hsl(0 0% 6% / 0.69);
+    background: hsl(211 33% 42%);
+    color: hsl(0 0% 6%);
+    box-shadow: 0 6px 22px rgb(0 0 0 / 0.419),inset 0 1px 1px rgb(0 0 0 / 0.454)
+}
+:root[data-theme=dark] .requests-fab:hover {
+    background: hsl(210 35% 42%);
+    color: hsl(0 0% 6%);
+    box-shadow: 0 8px 26px rgb(0 0 0 / 0.532)
+}
+:root[data-theme=dark] .requests-fab:active {
+    background: hsl(210 35% 42%)
+}
+:root[data-theme=dark] .requests-fab>svg {
+    stroke-width: 1.7
+}
+:root[data-theme=dark] .requests-fab-count {
+    border: 2px solid hsl(214 28% 8%);
+    border-radius: 12px;
+    background: hsl(207 28% 13%);
+    color: hsl(209 34% 82%)
+}
+:root[data-theme=dark] #requests[popover] {
+    border: 1px solid hsl(210 28% 13%);
+    border-radius: 24px;
+    background: hsl(216 28% 8% / 0.961);
+    box-shadow: 0 16px 55px rgb(0 0 0 / 0.348),0 3px 12px rgb(0 0 0 / 0.207)
+}
+:root[data-theme=dark] #requests[popover]::backdrop {
+    background: transparent
+}
+:root[data-theme=dark] #requests[popover] .dismiss {
+    border: 0;
+    background: transparent;
+    border-radius: 50%
+}
+@media (prefers-reduced-transparency:reduce) {
+    :root[data-theme=dark] #requests[popover] {
+        background: hsl(216 28% 8%)
+    }
+}
+:root[data-theme=dark] .hero-panel {
+    border-radius: 22px
+}
+:root[data-theme=dark] .brand-sub {
+    color: hsl(214 18% 63%)
+}
+:root[data-theme=dark][data-theme=dark] .brand-sub {
+    color: hsl(215 19% 53%)
+}
+:root[data-theme=dark] .guest-search > svg {
+    color: hsl(212 18% 60%)
+}
+:root[data-theme=dark] .guest-search input {
+    border-radius: 14px
+}
+:root[data-theme=dark] .guest-search button {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: hsl(213 17% 63%)
+}
+:root[data-theme=dark] .guest-results {
+    color: hsl(213 16% 69%)
+}
+:root[data-theme=dark] .line button.primary {
+    color: hsl(0 0% 6%);
+    background: var(--primary,hsl(210 33% 42%))
+}
+:root[data-theme=dark] input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible,:root[data-theme=dark] textarea:focus-visible,:root[data-theme=dark] select:focus-visible {
+    outline: none;
+    border-color: hsl(208 28% 34%);
+    box-shadow: 0 0 0 3px rgb(0 0 0 / 0.44)
+}
+:root[data-theme=dark] .brief-main small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .brief-main h3 {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .brief-main p {
+    color: hsl(213 19% 75%)
+}
+:root[data-theme=dark] .brief-grid button {
+    border: 1px solid hsl(212 28% 14%);
+    border-radius: 14px;
+    background: hsl(0 0% 6%);
+    box-shadow: none
+}
+:root[data-theme=dark] .brief-grid button:hover {
+    border-color: hsl(211 28% 24%);
+    background: hsl(210 28% 7%)
+}
+:root[data-theme=dark] .brief-grid small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .brief-grid b {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .brief-grid span {
+    color: hsl(212 17% 71%)
+}
+:root[data-theme=dark] .stage-board {
+    border: 1px solid hsl(212 28% 14%);
+    border-radius: 14px;
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .stage-hours {
+    color: hsl(213 17% 58%)
+}
+:root[data-theme=dark] .stage-hours > span:not(:first-child) {
+    border-left: 1px solid hsl(212 28% 12%)
+}
+:root[data-theme=dark] .stage-lane > b {
+    color: hsl(211 35% 85%)
+}
+:root[data-theme=dark] .stage-track {
+    border-radius: 10px;
+    background: repeating-linear-gradient(90deg,hsl(214 28% 8%) 0 1px,transparent 1px calc(100% / var(--hours)));
+    background-color: hsl(210 28% 7%)
+}
+:root[data-theme=dark] .stage-set {
+    border: 1px solid hsl(211 28% 34%);
+    border-radius: 9px;
+    background: hsl(212 28% 10%);
+    box-shadow: none
+}
+:root[data-theme=dark] .stage-set strong {
+    color: hsl(212 35% 87%)
+}
+:root[data-theme=dark] .stage-set small {
+    color: hsl(211 22% 74%)
+}
+:root[data-theme=dark] .stage-set:hover {
+    background: hsl(211 28% 12%)
+}
+:root[data-theme=dark] .lineup-list {
+    border: 1px solid hsl(212 28% 14%);
+    border-radius: 14px;
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .lineup-row + .lineup-row {
+    border-top: 1px solid hsl(213 28% 11%)
+}
+:root[data-theme=dark] .lineup-row strong,:root[data-theme=dark] .lineup-row b {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .lineup-row small {
+    color: hsl(213 17% 68%)
+}
+:root[data-theme=dark] .lineup-contact {
+    color: inherit
+}
+:root[data-theme=dark] .lineup-contact svg {
+    color: hsl(210 30% 76%)
+}
+:root[data-theme=dark] .lineup-contact.muted {
+    color: hsl(213 16% 55%)
+}
+:root[data-theme=dark] .manager-contact {
+    border: 1px solid hsl(212 28% 14%);
+    border-radius: 14px;
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .manager-contact h3 {
+    color: hsl(211 35% 85%)
+}
+:root[data-theme=dark] .manager-contact a {
+    color: inherit
+}
+:root[data-theme=dark] .manager-contact a svg {
+    color: hsl(210 30% 76%)
+}
+:root[data-theme=dark] .manager-contact b {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .manager-contact a small {
+    color: hsl(213 17% 68%)
+}
+:root[data-theme=dark] .manager-contact > small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .team-flow {
+    border-radius: 12px;
+    background: hsl(210 28% 9%);
+    color: hsl(211 28% 81%)
+}
+:root[data-theme=dark] .access-tabs {
+    border: 1px solid hsl(212 28% 13%);
+    border-radius: 12px;
+    background: hsl(214 28% 8%)
+}
+:root[data-theme=dark] .access-tabs button {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: hsl(211 18% 75%)
+}
+:root[data-theme=dark] .access-tabs button[aria-pressed=true] {
+    background: hsl(0 0% 6%);
+    color: hsl(213 35% 88%);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.221)
+}
+:root[data-theme=dark] .access-request {
+    border: 1px solid hsl(212 28% 14%);
+    border-radius: 14px;
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .access-text p {
+    color: hsl(212 28% 85%)
+}
+:root[data-theme=dark] .access-text b {
+    color: hsl(212 35% 88%)
+}
+:root[data-theme=dark] .access-text small {
+    color: hsl(213 17% 68%)
+}
+:root[data-theme=dark] .access-actions button.primary {
+    color: hsl(0 0% 6%)
+}
+:root[data-theme=dark] nav.top-dock button:focus-visible {
+    outline: 2px solid hsl(208 28% 59%);
+    outline-offset: 1px
+}
+:root[data-theme=dark] .lineup-status {
+    color: hsl(211 22% 80%)
+}
+:root[data-theme=dark] .status-dot {
+    border-radius: 50%;
+    background: hsl(212 21% 27%)
+}
+:root[data-theme=dark] .status-dot.is-on {
+    background: hsl(156 32% 42%)
+}
+:root[data-theme=dark] .status-dot.is-way {
+    background: hsl(38 56% 64%)
+}
+:root[data-theme=dark] button.lineup-contact.muted {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: hsl(210 25% 73%)
+}
+:root[data-theme=dark] .lineup-pending {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .ros-state {
+    border-radius: 999px;
+    background: hsl(213 28% 10%);
+    color: hsl(211 22% 80%)
+}
+:root[data-theme=dark] .ros-state::before {
+    border-radius: 50%;
+    background: hsl(212 21% 42%)
+}
+:root[data-theme=dark] .ros-state.is-live {
+    background: hsl(148 28% 11%);
+    color: hsl(155 35% 86%)
+}
+:root[data-theme=dark] .ros-state.is-live::before {
+    background: hsl(154 35% 42%)
+}
+:root[data-theme=dark] .ros-state.is-late {
+    background: hsl(37 28% 11%);
+    color: hsl(36 70% 43%)
+}
+:root[data-theme=dark] .ros-state.is-late::before {
+    background: hsl(37 63% 65%)
+}
+:root[data-theme=dark] .ros-state.is-done {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .ros-state.is-done::before {
+    background: hsl(213 20% 23%)
+}
+:root[data-theme=dark] .stage-set.is-live {
+    border-color: hsl(150 28% 34%);
+    background: hsl(146 28% 12%)
+}
+:root[data-theme=dark] .stage-set.is-late {
+    border-color: hsl(38 66% 72%);
+    background: hsl(37 28% 11%)
+}
+:root[data-theme=dark] .stage-board {
+    border: 0;
+    border-radius: 0;
+    background: none
+}
+:root[data-theme=dark] .lineup-list {
+    border: 0;
+    border-top: 1px solid hsl(212 28% 12%);
+    border-radius: 0;
+    background: none
+}
+:root[data-theme=dark] .lineup-row + .lineup-row {
+    border-top-color: hsl(213 28% 11%)
+}
+:root[data-theme=dark] nav.top-dock button:focus-visible {
+    outline: 2px solid hsl(210 28% 38%);
+    outline-offset: -2px
+}
+:root[data-theme=dark] .world-pickers > .event-picker + .event-picker::before {
+    color: hsl(212 22% 41%)
+}
+:root[data-theme=dark] .phantom-link-row {
+    border-top: 1px solid hsl(212 28% 12%)
+}
+:root[data-theme=dark] .phantom-link-row small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .phantom-link-row code {
+    color: hsl(211 22% 80%);
+    background: hsl(214 28% 9%);
+    border-radius: 8px
+}
+:root[data-theme=dark] .phantom-bar {
+    border: 1px dashed hsl(211 28% 25%);
+    border-radius: 12px;
+    background: hsl(210 28% 8%)
+}
+:root[data-theme=dark] .phantom-badge {
+    color: hsl(211 32% 84%)
+}
+:root[data-theme=dark] .phantom-block {
+    border: 1px solid hsl(212 28% 12%);
+    border-radius: 14px;
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .phantom-block p,:root[data-theme=dark] .phantom-block small {
+    color: hsl(213 19% 75%)
+}
+:root[data-theme=dark] .phantom-block a {
+    color: hsl(209 35% 79%)
+}
+:root[data-theme=dark] .phantom-call {
+    border-radius: 12px;
+    background: hsl(210 28% 9%)
+}
+:root[data-theme=dark] .phantom-call.is-backup {
+    background: hsl(216 28% 8%)
+}
+:root[data-theme=dark] .phantom-call strong {
+    color: hsl(211 35% 88%)
+}
+:root[data-theme=dark] .phantom-schedule li {
+    border-top: 1px solid hsl(210 28% 10%)
+}
+:root[data-theme=dark] .roster-head p {
+    color: hsl(211 17% 70%)
+}
+:root[data-theme=dark] .roster-event {
+    border-top: 1px solid hsl(212 28% 12%)
+}
+:root[data-theme=dark] .support-row {
+    border-top: 1px solid hsl(210 28% 10%)
+}
+:root[data-theme=dark] .support-row:first-child {
+    border-top: 0
+}
+:root[data-theme=dark] .support-row small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .support-call {
+    color: hsl(211 32% 84%)
+}
+:root[data-theme=dark] .support-row a {
+    color: hsl(209 35% 79%)
+}
+:root[data-theme=dark] .phantom-people li {
+    border-top: 1px solid hsl(210 28% 10%)
+}
+:root[data-theme=dark] .phantom-people li:first-child {
+    border-top: 0
+}
+:root[data-theme=dark] .phantom-people b {
+    color: hsl(211 32% 84%)
+}
+:root[data-theme=dark] .phantom-people small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .phantom-people a {
+    color: hsl(209 35% 79%)
+}
+:root[data-theme=dark] .support-team {
+    border: 1px solid hsl(212 28% 12%);
+    border-radius: 14px
+}
+:root[data-theme=dark] .support-team p {
+    color: hsl(211 17% 70%)
+}
+:root[data-theme=dark] .support-team a,:root[data-theme=dark] .call-sheet-grid a {
+    border-radius: 10px;
+    background: hsl(210 28% 9%);
+    color: hsl(211 35% 88%)
+}
+:root[data-theme=dark] .support-team a svg,:root[data-theme=dark] .call-sheet-grid a svg {
+    color: hsl(209 35% 79%)
+}
+:root[data-theme=dark] .support-team a small {
+    color: hsl(211 17% 70%)
+}
+:root[data-theme=dark] .headcount {
+    border: 1px solid hsl(212 28% 12%);
+    border-radius: 14px;
+    background: hsl(212 28% 12%)
+}
+:root[data-theme=dark] .headcount div {
+    background: hsl(210 28% 7%)
+}
+:root[data-theme=dark] .headcount strong {
+    color: hsl(211 35% 88%)
+}
+:root[data-theme=dark] .headcount span {
+    color: hsl(211 17% 70%)
+}
+:root[data-theme=dark] .call-sheet-grid small {
+    color: hsl(211 17% 70%)
+}
+:root[data-theme=dark] .call-sheet-grid b {
+    color: hsl(209 35% 79%)
+}
+:root[data-theme=dark] .contact-book li {
+    border-top: 1px solid hsl(210 28% 10%)
+}
+:root[data-theme=dark] .contact-book li:first-child {
+    border-top: 0
+}
+:root[data-theme=dark] .contact-book li.is-lead {
+    border-radius: 12px;
+    border-top: 0;
+    background: hsl(210 28% 9%)
+}
+:root[data-theme=dark] .contact-who b {
+    color: hsl(211 35% 88%)
+}
+:root[data-theme=dark] .contact-who small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .contact-call {
+    border-radius: 999px;
+    border: 1px solid hsl(211 28% 14%);
+    background: hsl(0 0% 6%);
+    color: hsl(208 35% 85%)
+}
+:root[data-theme=dark] .contact-call:hover {
+    border-color: hsl(209 28% 32%);
+    background: hsl(210 28% 8%)
+}
+:root[data-theme=dark] .contact-stay {
+    border-radius: 12px;
+    background: hsl(216 28% 8%);
+    color: hsl(211 35% 88%)
+}
+:root[data-theme=dark] .contact-stay svg {
+    color: hsl(209 35% 79%)
+}
+:root[data-theme=dark] .contact-stay small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .contact-book {
+    border-top: 1px solid hsl(212 28% 12%)
+}
+:root[data-theme=dark] .contact-book li:first-child,:root[data-theme=dark] .contact-book li {
+    border-top: 1px solid hsl(210 28% 10%)
+}
+:root[data-theme=dark] .contact-book li.is-lead {
+    border-top: 0
+}
+:root[data-theme=dark] .contact-book li,:root[data-theme=dark] .contact-book li.is-lead {
+    border-radius: 12px
+}
+:root[data-theme=dark] .contact-book li {
+    border-top: 0;
+    border-bottom: 1px solid hsl(210 28% 10%);
+    border-radius: 0
+}
+:root[data-theme=dark] .contact-book li.is-lead {
+    border-bottom-color: transparent;
+    border-radius: 12px
+}
+
+/* RunOfShow.css */
+:root[data-theme=dark] .ros {
+    color: hsl(211 26% 84%)
+}
+:root[data-theme=dark] .ros-screen {
+    background: hsl(216 28% 8%);
+    color: hsl(212 34% 88%)
+}
+:root[data-theme=dark] .ros-screen-tools button {
+    border: 0;
+    background: transparent;
+    color: hsl(212 17% 67%)
+}
+:root[data-theme=dark] .ros-screen-heading {
+    border-bottom: 2px solid hsl(215 28% 20%)
+}
+:root[data-theme=dark] .ros-screen-eyebrow {
+    color: hsl(212 20% 70%)
+}
+:root[data-theme=dark] .ros-screen-meta {
+    color: hsl(213 18% 70%)
+}
+:root[data-theme=dark] .ros-screen-meta span+span::before {
+    color: hsl(213 21% 38%)
+}
+:root[data-theme=dark] .ros-screen-heading p {
+    color: hsl(213 19% 74%)
+}
+:root[data-theme=dark] .ros-screen-clock {
+    border-left: 1px solid hsl(213 28% 15%)
+}
+:root[data-theme=dark] .ros-screen-clock small {
+    color: hsl(213 17% 64%)
+}
+:root[data-theme=dark] .ros-screen-showtime {
+    color: hsl(213 21% 73%)
+}
+:root[data-theme=dark] .ros-screen-showtime b {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .ros-screen-showtime em {
+    border-radius: 20px
+}
+:root[data-theme=dark] .ros-screen-showtime .on-time {
+    background: hsl(153 28% 11%);
+    color: hsl(152 32% 83%)
+}
+:root[data-theme=dark] .ros-screen-showtime .late {
+    background: hsl(0 28% 10%);
+    color: hsl(0 35% 74%)
+}
+:root[data-theme=dark] .ros-screen-showtime .early {
+    background: hsl(213 28% 11%);
+    color: hsl(209 34% 82%)
+}
+:root[data-theme=dark] .ros-screen-table {
+    border-collapse: collapse
+}
+:root[data-theme=dark] .ros-screen-table th {
+    color: hsl(214 17% 69%);
+    border-bottom: 1px solid hsl(212 28% 19%)
+}
+:root[data-theme=dark] .ros-screen-table td {
+    border-bottom: 1px solid hsl(212 28% 18%)
+}
+:root[data-theme=dark] .ros-screen-table tbody tr {
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .ros-screen-table tbody tr:nth-child(even) {
+    background: hsl(210 28% 10%)
+}
+:root[data-theme=dark] .ros-screen-table td:first-child {
+    border-left: 5px solid transparent
+}
+:root[data-theme=dark] .ros-screen-table tr.ros-screen-highlight td {
+    background: hsl(49 28% 15%);
+    color: hsl(48 35% 90%)
+}
+:root[data-theme=dark] .ros-screen-table tr.ros-screen-highlight td:first-child {
+    border-left-color: hsl(48 70% 57%)
+}
+:root[data-theme=dark] .ros-screen-table td.ros-screen-number {
+    color: hsl(213 17% 70%)
+}
+:root[data-theme=dark] .ros-screen-time small {
+    color: hsl(213 18% 71%)
+}
+:root[data-theme=dark] .ros-screen-title small {
+    color: hsl(213 17% 68%)
+}
+:root[data-theme=dark] .ros-screen-notes p {
+    color: hsl(212 24% 77%)
+}
+:root[data-theme=dark] .ros-screen-active td {
+    background: hsl(150 28% 15%);
+    color: hsl(154 35% 88%);
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.6),inset 0 -2px 0 rgb(0 0 0 / 0.6)
+}
+:root[data-theme=dark] .ros-screen-active .ros-screen-title small {
+    color: hsl(153 35% 87%)
+}
+:root[data-theme=dark] .ros-screen-done .ros-screen-title {
+    color: hsl(213 15% 71%)
+}
+:root[data-theme=dark] .ros-screen-duration>strong {
+    color: hsl(153 35% 87%)
+}
+:root[data-theme=dark] .ros-screen-duration>strong small {
+    color: inherit
+}
+:root[data-theme=dark] .ros-screen-duration>strong.ros-screen-over {
+    color: hsl(345 50% 53%)
+}
+:root[data-theme=dark] .ros-screen-pages {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .ros-screen-pages button {
+    border: 0;
+    background: none
+}
+:root[data-theme=dark] .ros-screen-empty {
+    color: hsl(213 18% 64%)
+}
+:root[data-theme=dark] .ros-heading h2 {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .ros-heading p {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .ros-summary {
+    border: 1px solid hsl(212 28% 13%);
+    border-radius: 12px;
+    background: hsl(0 0% 6% / 0.549)
+}
+:root[data-theme=dark] .ros-summary > div {
+    border-right: 1px solid hsl(212 28% 12%)
+}
+:root[data-theme=dark] .ros-summary > div:last-child {
+    border-right: 0
+}
+:root[data-theme=dark] .ros-summary small {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .ros-summary strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .ros-summary strong span {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .ros-live-strip {
+    border: 1px solid hsl(210 28% 16%);
+    border-radius: 12px;
+    background: linear-gradient(120deg,hsl(208 28% 9% / 0.831),hsl(0 0% 6% / 0.702))
+}
+:root[data-theme=dark] .ros-now strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .ros-live-caption {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .ros-next {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .ros-next small {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .ros-overrun {
+    color: hsl(346 32% 72%)
+}
+:root[data-theme=dark] .ros-warning {
+    color: hsl(345 30% 74%);
+    border-bottom: 1px solid hsl(335 28% 16%)
+}
+:root[data-theme=dark] .ros-legend {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .ros-table-scroll {
+    border: 1px solid hsl(212 28% 13%);
+    border-radius: 14px;
+    scrollbar-color: hsl(212 28% 25%) transparent
+}
+:root[data-theme=dark] .ros-table {
+    border-collapse: separate;
+    border-spacing: 0
+}
+:root[data-theme=dark] .ros-table caption,:root[data-theme=dark] .sr-only {
+    border: 0
+}
+:root[data-theme=dark] .ros-table th {
+    background: hsl(210 28% 9%);
+    border-bottom: 1px solid hsl(213 28% 14%);
+    color: hsl(213 19% 67%)
+}
+:root[data-theme=dark] .ros-table td {
+    border-bottom: 1px solid hsl(214 28% 13%);
+    background: hsl(210 28% 7% / 0.459)
+}
+:root[data-theme=dark] .ros-table tr:last-child td {
+    border-bottom: 0
+}
+:root[data-theme=dark] .ros-table tr:hover td {
+    background: hsl(213 28% 8%)
+}
+:root[data-theme=dark] .ros-table td.ros-number {
+    border-left: 3px solid transparent;
+    color: hsl(213 19% 52%)
+}
+:root[data-theme=dark] .ros-time-mode {
+    color: hsl(212 20% 53%)
+}
+:root[data-theme=dark] .ros-table .ros-duration {
+    color: hsl(212 21% 72%)
+}
+:root[data-theme=dark] .ros-title small {
+    color: hsl(213 18% 58%)
+}
+:root[data-theme=dark] .ros-title p {
+    color: hsl(213 16% 61%)
+}
+:root[data-theme=dark] .ros-table .ros-department {
+    color: hsl(212 18% 69%)
+}
+:root[data-theme=dark] .ros-table .ros-status {
+    color: hsl(212 21% 69%)
+}
+:root[data-theme=dark] .ros-unassigned {
+    color: hsl(344 23% 68%)
+}
+:root[data-theme=dark] .ros-table .ros-conflict {
+    color: hsl(344 32% 72%)
+}
+:root[data-theme=dark] .ros-table .ros-gap {
+    color: hsl(170 10% 69%)
+}
+:root[data-theme=dark] .ros-row-actions button {
+    border: 0;
+    background: transparent;
+    color: hsl(213 23% 50%)
+}
+:root[data-theme=dark] .ros-table tr.ros-highlight td {
+    background: hsl(49 28% 13%)
+}
+:root[data-theme=dark] .ros-table tr.ros-highlight:hover td {
+    background: hsl(48 28% 16%)
+}
+:root[data-theme=dark] .ros-table tr.ros-highlight td.ros-number {
+    border-left-color: hsl(48 70% 57%);
+    color: hsl(47 35% 86%)
+}
+:root[data-theme=dark] .ros-highlight-toggle[aria-pressed=true] {
+    background: hsl(49 28% 27%);
+    border-color: hsl(48 70% 57%);
+    color: hsl(48 35% 88%)
+}
+:root[data-theme=dark] .ros-highlight-toggle[aria-pressed=true]:hover {
+    background: hsl(47 28% 34%);
+    color: hsl(47 35% 89%)
+}
+:root[data-theme=dark] .ros-shift {
+    border: 1px solid hsl(210 28% 13%);
+    border-radius: 11px;
+    background: hsl(0 0% 6% / 0.651)
+}
+:root[data-theme=dark] .ros-live-strip .ros-shift button {
+    border: 0;
+    background: transparent;
+    color: hsl(36 70% 43%)
+}
+:root[data-theme=dark] .ros-live-strip .ros-shift button:hover {
+    background: hsl(44 28% 13%);
+    color: hsl(38 35% 88%)
+}
+:root[data-theme=dark] .ros-status .ros-badge {
+    border-radius: 20px
+}
+:root[data-theme=dark] .ros-badge.live {
+    background: hsl(0 67% 67%);
+    color: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .ros-badge.next {
+    background: hsl(210 28% 13%);
+    color: hsl(209 35% 85%)
+}
+:root[data-theme=dark] .ros-badge.delayed {
+    background: hsl(41 28% 17%);
+    color: hsl(37 35% 87%)
+}
+:root[data-theme=dark] .ros-badge.done {
+    background: hsl(210 28% 12%);
+    color: hsl(212 17% 75%)
+}
+:root[data-theme=dark] .ros-table tr.ros-current td {
+    background: hsl(162 25% 12%);
+    box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.6),inset 0 -1px 0 rgb(0 0 0 / 0.6)
+}
+:root[data-theme=dark] .ros-helper {
+    color: hsl(212 18% 53%)
+}
+:root[data-theme=dark] .ros-form-error {
+    color: hsl(346 32% 72%)
+}
+@media (max-width:850px) {
+    :root[data-theme=dark] .ros-summary > div {
+        border-bottom: 1px solid hsl(212 28% 12%)
+    }
+}
+:root[data-theme=dark] .ros-table tbody tr > td:first-child {
+    box-shadow: inset 4px 0 0 var(--cue,rgb(0 0 0 / 0.6))
+}
+
+/* RiderSheet.css */
+:root[data-theme=dark] .rider-sheet-workspace {
+    background: hsl(213 26% 11% / 0.502);
+    border: 1px solid hsl(214 28% 13%);
+    border-radius: 18px
+}
+:root[data-theme=dark] .sheet-toolbar>span {
+    color: hsl(211 17% 71%)
+}
+:root[data-theme=dark] .rider-paper {
+    background: hsl(0 0% 6%);
+    border: 1px solid hsl(215 23% 13%);
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgb(0 0 0 / 0.193),0 2px 4px rgb(0 0 0 / 0.136);
+    color: hsl(213 30% 88%)
+}
+:root[data-theme=dark] .sheet-masthead {
+    color: hsl(214 11% 67%)
+}
+:root[data-theme=dark] .sheet-masthead>span:first-child {
+    color: hsl(211 26% 84%)
+}
+:root[data-theme=dark] .rider-paper .sheet-title h2 {
+    color: hsl(212 35% 88%)
+}
+:root[data-theme=dark] .sheet-title p {
+    color: hsl(214 13% 71%)
+}
+:root[data-theme=dark] .sheet-progress strong {
+    color: hsl(209 35% 80%)
+}
+:root[data-theme=dark] .sheet-progress strong span {
+    color: hsl(214 12% 42%)
+}
+:root[data-theme=dark] .sheet-progress small {
+    color: hsl(212 12% 62%)
+}
+:root[data-theme=dark] .sheet-progress-track {
+    background: hsl(210 26% 11%)
+}
+:root[data-theme=dark] .sheet-progress-track i {
+    background: hsl(159 16% 42%)
+}
+:root[data-theme=dark] .sheet-columns {
+    color: hsl(211 11% 48%)
+}
+:root[data-theme=dark] .rider-paper input[type=checkbox] {
+    accent-color: hsl(170 20% 78%)
+}
+:root[data-theme=dark] .sheet-room-heading {
+    border-bottom: 1px solid hsl(210 25% 18%)
+}
+:root[data-theme=dark] .sheet-room-heading>span {
+    color: hsl(212 15% 54%)
+}
+:root[data-theme=dark] .rider-paper .sheet-room-heading h3 {
+    color: hsl(213 27% 85%)
+}
+:root[data-theme=dark] .sheet-room-heading small {
+    color: hsl(212 12% 51%)
+}
+:root[data-theme=dark] .rider-paper .sheet-category h4 {
+    color: hsl(212 17% 69%)
+}
+:root[data-theme=dark] .sheet-entry {
+    border-bottom: 1px solid hsl(214 24% 10%);
+    border-radius: 10px
+}
+:root[data-theme=dark] .sheet-entry.is-selected {
+    background: hsl(208 28% 10%);
+    border-bottom-color: transparent
+}
+@media (hover:hover) {
+    :root[data-theme=dark] .sheet-entry:hover {
+        border-bottom-color: transparent
+    }
+}
+:root[data-theme=dark] .sheet-entry:focus-within {
+    outline: none
+}
+:root[data-theme=dark] .sheet-entry.is-selected .sheet-item-title {
+    color: hsl(208 35% 85%)
+}
+@media (hover:hover) {
+    :root[data-theme=dark] .sheet-entry:hover {
+        background: hsl(216 28% 8%)
+    }
+}
+@media (hover:hover) {
+    :root[data-theme=dark] .sheet-entry.is-selected:hover {
+        background: hsl(207 28% 11%)
+    }
+}
+@media (hover:hover) {
+    :root[data-theme=dark] .rider-paper .sheet-item-title:hover {
+        background: transparent;
+        color: hsl(208 35% 84%)
+    }
+}
+:root[data-theme=dark] .rider-paper .sheet-item-title {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: hsl(215 25% 86%);
+    border-radius: 0
+}
+:root[data-theme=dark] .sheet-item-title svg {
+    color: hsl(210 16% 36%)
+}
+:root[data-theme=dark] .sheet-row-details small {
+    color: hsl(212 14% 55%)
+}
+:root[data-theme=dark] .sheet-row-details p,:root[data-theme=dark] .sheet-row-details blockquote {
+    color: hsl(212 16% 72%)
+}
+:root[data-theme=dark] .sheet-row-details blockquote {
+    border-left: 2px solid hsl(207 28% 15%)
+}
+:root[data-theme=dark] .sheet-source-name {
+    color: hsl(209 16% 56%)
+}
+:root[data-theme=dark] .sheet-empty {
+    color: hsl(210 18% 64%)
+}
+:root[data-theme=dark] .sheet-bulk {
+    border: 1px solid hsl(207 28% 19%);
+    border-radius: 14px;
+    background: hsl(200 28% 8% / 0.949);
+    box-shadow: 0 14px 36px rgb(0 0 0 / 0.405)
+}
+:root[data-theme=dark] .sheet-masthead .sheet-venue {
+    color: hsl(215 15% 69%)
+}
+:root[data-theme=dark] .rider-paper input[type=checkbox] {
+    border: 1.5px solid hsl(211 24% 31%);
+    border-radius: 5px;
+    background: hsl(0 0% 6%);
+    box-shadow: none
+}
+:root[data-theme=dark] .rider-paper input[type=checkbox]:checked,:root[data-theme=dark] .rider-paper input[type=checkbox]:indeterminate {
+    background-color: hsl(208 28% 42%);
+    border-color: hsl(208 28% 34%);
+    background-position: center;
+    background-repeat: no-repeat
+}
+:root[data-theme=dark] .rider-paper input[type=checkbox]:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8 3 3 6-6' fill='none' stroke='hsl(0 0% 6%)' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+:root[data-theme=dark] .rider-paper input[type=checkbox]:indeterminate {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='hsl(0 0% 6%)' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+@media (hover:hover) {
+    :root[data-theme=dark] .rider-paper input[type=checkbox]:hover {
+        border-color: hsl(208 28% 34%);
+        background-color: hsl(207 28% 9%)
+    }
+}
+@media (hover:hover) {
+    :root[data-theme=dark] .rider-paper input[type=checkbox]:checked:hover,:root[data-theme=dark] .rider-paper input[type=checkbox]:indeterminate:hover {
+        background-color: hsl(207 33% 42%);
+        border-color: hsl(207 33% 34%)
+    }
+}
+:root[data-theme=dark] .rider-paper input[type=checkbox]:focus-visible {
+    outline: 2px solid hsl(207 28% 38%);
+    outline-offset: 3px
+}
+@media (max-width:700px) {
+    :root[data-theme=dark] .rider-sheet-workspace {
+        border-radius: 12px
+    }
+}
+:root[data-theme=dark] .sheet-entry.is-ready .sheet-item-title span {
+    text-decoration-color: hsl(212 21% 49%);
+    color: hsl(213 16% 55%)
+}
+:root[data-theme=dark] .sheet-row > input[type=checkbox] {
+    accent-color: hsl(156 32% 74%)
+}
+:root[data-theme=dark] .sheet-columns .sheet-delivered {
+    color: hsl(213 16% 69%)
+}
+
+/* RiderDocuments.css */
+:root[data-theme=dark] .rider-upload {
+    border: 1px dashed hsl(212 28% 23%);
+    border-radius: 18px;
+    background: linear-gradient(120deg,hsl(210 28% 8% / 0.667),hsl(210 28% 10% / 0.4))
+}
+:root[data-theme=dark] .rider-upload-icon {
+    border: 1px solid hsl(210 28% 15%);
+    border-radius: 12px;
+    background: hsl(0 0% 6% / 0.69);
+    color: hsl(211 22% 67%)
+}
+:root[data-theme=dark] .rider-upload p,:root[data-theme=dark] .rider-ai-note {
+    color: hsl(212 16% 66%)
+}
+:root[data-theme=dark] .rider-document {
+    border-bottom: 1px solid hsl(212 28% 13%)
+}
+:root[data-theme=dark] .rider-document>svg {
+    color: hsl(212 20% 48%)
+}
+:root[data-theme=dark] .rider-document small {
+    color: hsl(213 16% 61%)
+}
+:root[data-theme=dark] .rider-error {
+    color: hsl(354 35% 74%)
+}
+:root[data-theme=dark] .rider-review {
+    border: 1px solid hsl(213 28% 14%);
+    border-radius: 22px;
+    background: hsl(216 28% 8%);
+    color: hsl(211 26% 84%);
+    box-shadow: 0 24px 90px rgb(0 0 0 / 0.532)
+}
+:root[data-theme=dark] .rider-review::backdrop {
+    background: hsl(214 35% 42% / 0.376)
+}
+:root[data-theme=dark] .rider-review-body {
+    border-top: 1px solid hsl(212 28% 13%)
+}
+:root[data-theme=dark] .rider-review-body h3 {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .rider-review-body h3 small {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .rider-import-mapping {
+    border-left: 1px solid hsl(212 28% 13%);
+    background: hsl(210 28% 9%)
+}
+:root[data-theme=dark] .rider-import-mapping p {
+    color: hsl(212 17% 68%)
+}
+:root[data-theme=dark] .rider-import-mapping label {
+    border: 1px solid hsl(212 28% 13%);
+    border-radius: 12px;
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .rider-import-mapping label strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .rider-import-mapping label small {
+    color: hsl(215 17% 65%)
+}
+@media (max-width:860px) {
+    :root[data-theme=dark] .rider-import-mapping {
+        border-left: 0;
+        border-bottom: 1px solid hsl(212 28% 13%)
+    }
+}
+:root[data-theme=dark] .rider-item-context {
+    color: hsl(211 24% 71%)
+}
+:root[data-theme=dark] .rider-review-items article {
+    border-top: 1px solid hsl(212 28% 13%)
+}
+:root[data-theme=dark] .rider-review blockquote {
+    border-left: 2px solid hsl(210 28% 21%);
+    color: hsl(212 17% 67%)
+}
+:root[data-theme=dark] .rider-review-footer {
+    border-top: 1px solid hsl(212 28% 13%)
+}
+@supports (-moz-appearance:none) {
+    :root[data-theme=dark] .rider-review-items,:root[data-theme=dark] .rider-import-mapping {
+        scrollbar-color: hsl(211 28% 25%) transparent
+    }
+}
+:root[data-theme=dark] .rider-review-items::-webkit-scrollbar-track,:root[data-theme=dark] .rider-import-mapping::-webkit-scrollbar-track {
+    background: transparent
+}
+:root[data-theme=dark] .rider-review-items::-webkit-scrollbar-thumb,:root[data-theme=dark] .rider-import-mapping::-webkit-scrollbar-thumb {
+    background: hsl(211 28% 25%);
+    border-radius: 6px
+}
+:root[data-theme=dark] .rider-review-items::-webkit-scrollbar-thumb:hover,:root[data-theme=dark] .rider-import-mapping::-webkit-scrollbar-thumb:hover {
+    background: hsl(211 27% 42%)
+}
+@supports (-moz-appearance:none) {
+    :root[data-theme=dark][data-theme=dark] .rider-review-items,:root[data-theme=dark][data-theme=dark] .rider-import-mapping {
+        scrollbar-color: hsl(220 28% 86%) transparent
+    }
+}
+:root[data-theme=dark][data-theme=dark] .rider-review-items::-webkit-scrollbar-thumb,:root[data-theme=dark][data-theme=dark] .rider-import-mapping::-webkit-scrollbar-thumb {
+    background: hsl(220 28% 42%)
+}
+:root[data-theme=dark] .rider-demo-badge {
+    border-radius: 999px;
+    background: hsl(208 28% 10%);
+    color: hsl(208 35% 85%)
+}
+:root[data-theme=dark] .rider-import-hint {
+    border-radius: 10px;
+    background: hsl(214 28% 8%);
+    color: hsl(213 19% 75%)
+}
+
+/* TeamList.css */
+:root[data-theme=dark] .team-list .sr-only {
+    border: 0
+}
+:root[data-theme=dark] .team-search svg {
+    color: hsl(213 18% 58%)
+}
+:root[data-theme=dark] .team-search input {
+    border: 1px solid hsl(214 19% 34% / 0.2)
+}
+:root[data-theme=dark] .team-search input:focus-visible,:root[data-theme=dark] .team-tools select:focus-visible {
+    outline: 2px solid hsl(208 28% 59%);
+    outline-offset: 1px
+}
+:root[data-theme=dark] .team-tools select {
+    border: 1px solid hsl(214 19% 34% / 0.2);
+    background-color: hsl(0 0% 6% / 0.7);
+    color: hsl(214 27% 86%)
+}
+:root[data-theme=dark] .team-table {
+    border-collapse: separate;
+    border-spacing: 0
+}
+:root[data-theme=dark] .team-table thead th {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .team-table tbody + tbody .team-artist th {
+    border-top: 12px solid transparent
+}
+:root[data-theme=dark] .team-artist-row {
+    border: 1px solid hsl(213 28% 14%);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: hsl(214 28% 8%)
+}
+:root[data-theme=dark] .team-artist-name > svg {
+    color: hsl(210 35% 79%)
+}
+:root[data-theme=dark] .team-artist-name strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .team-artist-name small {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .team-link {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: hsl(210 35% 79%)
+}
+:root[data-theme=dark] .team-link:focus-visible,:root[data-theme=dark] .team-add:focus-visible,:root[data-theme=dark] .team-status:focus-visible,:root[data-theme=dark] .team-actions button:focus-visible {
+    outline: 2px solid hsl(208 28% 59%);
+    outline-offset: 2px
+}
+:root[data-theme=dark] .team-quota {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .team-add:hover:not(:disabled) {
+    background: hsl(0 0% 6%);
+    color: hsl(208 35% 85%)
+}
+:root[data-theme=dark] .team-table td {
+    border-bottom: 1px solid hsl(212 28% 11%);
+    background: hsl(0 0% 6% / 0.549)
+}
+:root[data-theme=dark] .team-table tbody td:first-child {
+    border-left: 1px solid hsl(213 28% 14%)
+}
+:root[data-theme=dark] .team-table tbody td:last-child {
+    border-right: 1px solid hsl(213 28% 14%)
+}
+:root[data-theme=dark] .team-table tbody tr:last-child td {
+    border-bottom-color: hsl(213 28% 14%)
+}
+:root[data-theme=dark] .team-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 12px
+}
+:root[data-theme=dark] .team-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 12px
+}
+:root[data-theme=dark] .team-table tbody tr:not(.team-note):not(.team-empty):hover td {
+    background: hsl(210 28% 8%)
+}
+:root[data-theme=dark] .team-note td {
+    color: hsl(215 15% 75%);
+    background: hsl(210 28% 7%)
+}
+:root[data-theme=dark] .team-code {
+    color: hsl(213 18% 76%)
+}
+:root[data-theme=dark] .team-person strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .team-person small {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .team-zone {
+    color: hsl(213 21% 82%)
+}
+:root[data-theme=dark] .team-status {
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    color: hsl(215 15% 75%)
+}
+:root[data-theme=dark] button.team-status:hover {
+    background: color-mix(in srgb,currentColor 10%,transparent)
+}
+:root[data-theme=dark] .team-status.green {
+    color: hsl(152 32% 83%)
+}
+:root[data-theme=dark] .team-status.blue {
+    color: hsl(208 35% 79%)
+}
+:root[data-theme=dark] .team-status.amber {
+    color: hsl(37 66% 48%)
+}
+:root[data-theme=dark] .team-status.red {
+    color: hsl(0 35% 74%)
+}
+:root[data-theme=dark] .team-actions button {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .team-actions button:hover {
+    background: hsl(212 28% 11%);
+    color: hsl(208 35% 85%)
+}
+:root[data-theme=dark] .is-inactive .team-person strong,:root[data-theme=dark] .is-inactive .team-code {
+    color: hsl(213 18% 45%);
+    text-decoration-color: hsl(213 22% 23%)
+}
+:root[data-theme=dark] .team-empty td,:root[data-theme=dark] .team-none {
+    color: hsl(212 18% 56%)
+}
+@media (max-width:760px) {
+    :root[data-theme=dark] .team-table tbody + tbody .team-artist th {
+        border-top: 0
+    }
+}
+@media (max-width:760px) {
+    :root[data-theme=dark] .team-table tbody tr:not(.team-artist):not(.team-note):not(.team-empty) {
+        border: 1px solid hsl(213 28% 14%);
+        border-top: 0;
+        background: hsl(0 0% 6% / 0.549)
+    }
+}
+@media (max-width:760px) {
+    :root[data-theme=dark] .team-table tbody tr:not(.team-artist):not(.team-note):not(.team-empty) td {
+        border: 0;
+        background: none;
+        border-radius: 0
+    }
+}
+@media (max-width:760px) {
+    :root[data-theme=dark] .team-table tbody tr:last-child:not(.team-artist):not(.team-note) {
+        border-radius: 0 0 12px 12px
+    }
+}
+
+/* ArtistPicker.css */
+:root[data-theme=dark] .artist-picker-card {
+    border: 1px solid hsl(214 19% 34% / 0.22);
+    border-radius: 14px;
+    background: hsl(0 0% 6% / 0.75);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.221)
+}
+:root[data-theme=dark] .artist-picker-card:hover {
+    background: hsl(0 0% 6%);
+    border-color: hsl(214 19% 34% / 0.38);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.299)
+}
+:root[data-theme=dark] .artist-picker-card:focus-visible {
+    outline: 2px solid hsl(208 28% 59%);
+    outline-offset: 2px
+}
+:root[data-theme=dark] .artist-picker-card[aria-expanded="true"] {
+    border-color: hsl(208 28% 34%);
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .artist-picker-icon {
+    border-radius: 10px;
+    background: hsl(210 28% 11%);
+    color: hsl(210 35% 79%)
+}
+:root[data-theme=dark] .artist-picker-text strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .artist-picker-text small {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .artist-picker-count {
+    border-radius: 999px;
+    background: hsl(210 28% 9%);
+    color: hsl(213 19% 75%)
+}
+:root[data-theme=dark] .artist-picker-chevron {
+    color: hsl(214 18% 63%)
+}
+:root[data-theme=dark] .artist-picker-panel {
+    border: 1px solid hsl(210 28% 15%);
+    border-radius: 14px;
+    background: hsl(220 28% 7%);
+    box-shadow: 0 14px 40px rgb(0 0 0 / 0.405)
+}
+:root[data-theme=dark] .artist-picker-search svg {
+    color: hsl(213 18% 58%)
+}
+:root[data-theme=dark] .artist-picker-search input {
+    border: 1px solid hsl(214 19% 34% / 0.22);
+    border-radius: 10px;
+    background: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .artist-picker-search input:focus-visible {
+    outline: 2px solid hsl(208 28% 59%);
+    outline-offset: 0
+}
+:root[data-theme=dark] .artist-picker-panel li[role="option"] {
+    border-radius: 9px
+}
+:root[data-theme=dark] .artist-picker-panel li[role="option"] strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .artist-picker-panel li[role="option"] small {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .artist-picker-panel li.is-active {
+    background: hsl(208 28% 10%)
+}
+:root[data-theme=dark] .artist-picker-panel li[aria-selected="true"] strong {
+    color: hsl(208 35% 85%)
+}
+:root[data-theme=dark] .artist-picker-panel li svg {
+    color: hsl(210 35% 79%)
+}
+:root[data-theme=dark] .artist-picker-empty {
+    color: hsl(212 18% 56%)
+}
+
+/* Guide.css */
+:root[data-theme=dark] .guide-mark {
+    border-radius: 18px;
+    background: linear-gradient(145deg,hsl(0 0% 6%),hsl(212 28% 12%));
+    border: 1px solid hsl(210 28% 15%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.299),inset 0 1px 0 rgb(0 0 0 / 0.6);
+    color: hsl(210 35% 79%)
+}
+:root[data-theme=dark] .guide-hero h2 {
+    color: hsl(213 35% 89%)
+}
+:root[data-theme=dark] .guide-hero p {
+    color: hsl(215 15% 75%)
+}
+:root[data-theme=dark] .guide-steps li {
+    border: 1px solid hsl(214 28% 13%);
+    border-radius: 14px;
+    background: hsl(0 0% 6% / 0.651)
+}
+:root[data-theme=dark] .guide-icon {
+    border-radius: 10px;
+    background: hsl(210 28% 10%);
+    color: hsl(210 35% 79%)
+}
+:root[data-theme=dark] .guide-steps h3 {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .guide-number {
+    color: hsl(211 23% 47%)
+}
+:root[data-theme=dark] .guide-steps p {
+    color: hsl(213 17% 75%)
+}
+:root[data-theme=dark] .guide-note {
+    border-radius: 12px;
+    background: hsl(210 28% 9%);
+    color: hsl(215 15% 75%)
+}
+:root[data-theme=dark] .guide-note strong {
+    color: hsl(212 30% 83%)
+}
+
+/* Finance.css */
+:root[data-theme=dark] .finance h3 {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .finance .is-negative {
+    color: hsl(0 35% 74%)
+}
+:root[data-theme=dark] .finance .is-positive {
+    color: hsl(152 32% 83%)
+}
+:root[data-theme=dark] .finance-muted {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .finance-kicker {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .finance-card {
+    border: 1px solid hsl(213 28% 14%);
+    border-radius: 14px;
+    background: hsl(0 0% 6% / 0.549)
+}
+:root[data-theme=dark] .finance-actions button[aria-pressed="true"] {
+    background: hsl(0 0% 6%);
+    color: hsl(208 35% 85%);
+    border-color: hsl(208 28% 34%)
+}
+:root[data-theme=dark] .finance button:focus-visible,:root[data-theme=dark] .finance input:focus-visible,:root[data-theme=dark] .finance select:focus-visible {
+    outline: 2px solid hsl(208 28% 59%);
+    outline-offset: 2px
+}
+:root[data-theme=dark] .finance-alert {
+    border-radius: 10px;
+    background: hsl(0 28% 10%);
+    color: hsl(0 35% 79%)
+}
+:root[data-theme=dark] .finance-tabs {
+    border: 1px solid hsl(0 0% 6% / 0.69);
+    border-radius: 12px;
+    background: hsl(214 28% 12% / 0.502)
+}
+:root[data-theme=dark] .finance-tabs button {
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    box-shadow: none;
+    color: hsl(213 17% 75%)
+}
+:root[data-theme=dark] .finance-tabs button[aria-pressed="true"] {
+    background: hsl(0 0% 6% / 0.878);
+    color: hsl(212 32% 82%);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.228)
+}
+:root[data-theme=dark] .finance-stat {
+    border: 1px solid hsl(213 28% 14%);
+    border-radius: 14px;
+    background: hsl(0 0% 6% / 0.651)
+}
+:root[data-theme=dark] .finance-stat small {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .finance-stat strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .expense-list li {
+    border-top: 1px solid hsl(212 28% 11%)
+}
+:root[data-theme=dark] .expense-list strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .expense-list small {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .expense-list b {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .icon-only {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .icon-only:hover {
+    background: hsl(212 28% 11%);
+    color: hsl(208 35% 85%)
+}
+:root[data-theme=dark] .pl-row {
+    color: hsl(213 21% 82%)
+}
+:root[data-theme=dark] .pl-row strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .cost-track {
+    border-radius: 999px;
+    background: hsl(212 28% 11%)
+}
+:root[data-theme=dark] .cost-track i {
+    border-radius: inherit
+}
+:root[data-theme=dark] .pl-total {
+    border-top: 1px solid hsl(212 28% 11%)
+}
+:root[data-theme=dark] .pl-balance {
+    border-radius: 12px
+}
+:root[data-theme=dark] .pl-balance.gain {
+    background: hsl(153 28% 11%);
+    color: hsl(152 32% 83%)
+}
+:root[data-theme=dark] .pl-balance.loss {
+    background: hsl(0 28% 10%);
+    color: hsl(0 35% 74%)
+}
+:root[data-theme=dark] .settlement-form label {
+    color: hsl(213 21% 82%)
+}
+:root[data-theme=dark] .settlement-form input,:root[data-theme=dark] .settlement-form select {
+    border: 1px solid hsl(214 19% 34% / 0.22);
+    border-radius: 10px;
+    background: hsl(0 0% 6%);
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .quick-net {
+    border-radius: 10px;
+    background: hsl(210 28% 9%);
+    color: hsl(213 21% 82%)
+}
+:root[data-theme=dark] .quick-net strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .earnings-card {
+    border: 1px solid hsl(213 28% 14%);
+    border-radius: 16px;
+    background: linear-gradient(160deg,hsl(0 0% 6%),hsl(213 28% 9%));
+    box-shadow: 0 8px 26px rgb(0 0 0 / 0.221)
+}
+:root[data-theme=dark] .pay-state {
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .pay-state.pay-0 {
+    color: hsl(208 35% 79%)
+}
+:root[data-theme=dark] .pay-state.pay-1 {
+    color: hsl(37 66% 48%)
+}
+:root[data-theme=dark] .pay-state.pay-2 {
+    color: hsl(152 32% 83%)
+}
+:root[data-theme=dark] .earnings-show strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .earnings-show small {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .earnings-card dl div {
+    border-top: 1px solid hsl(212 28% 11%)
+}
+:root[data-theme=dark] .earnings-card dt {
+    color: hsl(213 17% 75%)
+}
+:root[data-theme=dark] .earnings-card dd {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .earnings-net {
+    border-radius: 12px;
+    background: hsl(213 35% 42%);
+    color: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .earnings-net small {
+    color: hsl(211 28% 20%)
+}
+:root[data-theme=dark] .earnings-net strong.is-negative {
+    color: hsl(0 28% 17%)
+}
+:root[data-theme=dark] .pay-0 {
+    color: hsl(36 70% 43%)
+}
+:root[data-theme=dark] .pay-1 {
+    color: hsl(208 35% 79%)
+}
+:root[data-theme=dark] .pay-2 {
+    color: hsl(152 32% 83%)
+}
+:root[data-theme=dark] .is-warn {
+    color: hsl(37 66% 48%)
+}
+:root[data-theme=dark] .finance-hint {
+    color: hsl(213 16% 55%)
+}
+:root[data-theme=dark] .income-state {
+    border-radius: 10px;
+    background: hsl(214 28% 8%)
+}
+:root[data-theme=dark] .earnings-pay {
+    border-top: 1px solid hsl(212 28% 12%);
+    color: hsl(213 19% 75%)
+}
+:root[data-theme=dark] .ledger-row {
+    border-top: 1px solid hsl(210 28% 10%)
+}
+:root[data-theme=dark] .ledger-head {
+    border-top: 0;
+    color: hsl(213 16% 55%)
+}
+:root[data-theme=dark] .ledger-row small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .ledger-note {
+    color: hsl(213 19% 75%)
+}
+:root[data-theme=dark] .settle-state {
+    border-radius: 999px;
+    border: 1px solid transparent
+}
+:root[data-theme=dark] .settle-0 {
+    background: hsl(37 28% 11%);
+    color: hsl(36 70% 43%);
+    border-color: hsl(39 28% 22%)
+}
+:root[data-theme=dark] .settle-1 {
+    background: hsl(208 28% 10%);
+    color: hsl(208 35% 85%);
+    border-color: hsl(208 28% 15%)
+}
+:root[data-theme=dark] .settle-2 {
+    background: hsl(148 28% 11%);
+    color: hsl(155 35% 86%);
+    border-color: hsl(147 28% 20%)
+}
+:root[data-theme=dark] .settle-direct {
+    color: hsl(213 16% 55%)
+}
+
+/* ArtistHome.css */
+:root[data-theme=dark] .artist-home section {
+    border: 1px solid hsl(212 28% 13%);
+    border-radius: 16px;
+    background: hsl(0 0% 6% / 0.651)
+}
+:root[data-theme=dark] .artist-home-title {
+    color: hsl(212 27% 78%)
+}
+:root[data-theme=dark] .artist-home-title h3 {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .artist-home-empty {
+    color: hsl(215 17% 65%)
+}
+:root[data-theme=dark] .artist-stay-when > div {
+    border-radius: 12px;
+    background: hsl(210 28% 9%)
+}
+:root[data-theme=dark] .artist-stay-when small {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .artist-stay-when strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .artist-stay-where > strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .artist-stay-where span {
+    color: hsl(213 21% 82%)
+}
+:root[data-theme=dark] .artist-stay-where span svg {
+    color: hsl(214 18% 63%)
+}
+:root[data-theme=dark] .artist-stay-where p {
+    color: hsl(213 17% 69%)
+}
+:root[data-theme=dark] .artist-stay-actions .button {
+    border: 1px solid transparent;
+    border-radius: 12px
+}
+:root[data-theme=dark] .artist-call,:root[data-theme=dark] .artist-fallback {
+    border-radius: 14px
+}
+:root[data-theme=dark] .artist-call {
+    background: hsl(211 35% 42%);
+    color: hsl(0 0% 6%);
+    border: 1px solid hsl(211 35% 34%)
+}
+:root[data-theme=dark] .artist-call small,:root[data-theme=dark] .artist-call em {
+    color: hsl(210 28% 14%)
+}
+:root[data-theme=dark] .artist-call > svg {
+    color: hsl(0 0% 6%)
+}
+:root[data-theme=dark] .artist-call:hover {
+    background: hsl(209 35% 42%);
+    color: hsl(0 0% 6%);
+    border-color: hsl(209 35% 34%)
+}
+:root[data-theme=dark] .artist-fallback {
+    background: hsl(43 28% 10%);
+    color: hsl(45 35% 88%);
+    border: 1px solid hsl(45 28% 28%)
+}
+:root[data-theme=dark] .artist-fallback small {
+    color: hsl(44 68% 44%)
+}
+:root[data-theme=dark] .artist-fallback em {
+    color: hsl(45 58% 42%)
+}
+:root[data-theme=dark] .artist-fallback > svg {
+    color: hsl(43 70% 50%)
+}
+:root[data-theme=dark] .artist-fallback:hover {
+    background: hsl(44 28% 13%);
+    color: hsl(45 35% 90%);
+    border-color: hsl(45 70% 72%)
+}

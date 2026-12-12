@@ -1,0 +1,72 @@
+:root[data-theme=dark] { color-scheme:dark; --surface:#11141d; --surface-2:#161a25; --line:#232a38; color:#d7dfea; background:#0b0d12; }
+:root[data-theme=dark] body { background:radial-gradient(ellipse at 82% 8%,#141a2b 0,transparent 38%),radial-gradient(ellipse at 6% 38%,#0f1a1c 0,transparent 44%),#0b0d12; }
+:root[data-theme=dark] :focus-visible { outline-color:#7fa8d4; }
+:root[data-theme=dark] header { background:rgba(10,12,18,.78); border-bottom-color:var(--line); }
+:root[data-theme=dark] .hero-panel { background:linear-gradient(115deg,#141927,#10131c 56%,#151c2b); border-color:var(--line); box-shadow:0 16px 40px rgba(0,0,0,.45); }
+:root[data-theme=dark] .content-panel,:root[data-theme=dark] #requests { background:rgba(17,20,29,.92); border-color:var(--line); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+:root[data-theme=dark] nav.top-dock { background:linear-gradient(130deg,rgba(22,26,37,.92),rgba(14,17,25,.92)); border-color:var(--line); box-shadow:0 10px 30px rgba(0,0,0,.4); }
+:root[data-theme=dark] nav.role-switch { background:rgba(17,20,29,.8); border-color:var(--line); }
+:root[data-theme=dark] nav button[aria-pressed=true] { background:#222a3a; color:#e6edf7; box-shadow:none; }
+:root[data-theme=dark] h1,:root[data-theme=dark] h2,:root[data-theme=dark] h3 { color:#e8edf5; }
+:root[data-theme=dark] .primary { background:#4c78a6; color:#fff; border-color:#4c78a6; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+:root[data-theme=dark] .primary:hover { background:#5b88b8; color:#fff; border-color:#5b88b8; }
+:root[data-theme=dark] button:hover,:root[data-theme=dark] a:hover,:root[data-theme=dark] select:hover { color:#e6edf7; background:rgba(255,255,255,.06); border-color:#33405a; }
+:root[data-theme=dark] dialog { background:#11141d; border-color:var(--line); box-shadow:0 30px 100px rgba(0,0,0,.6); }
+:root[data-theme=dark] dialog::backdrop { background:rgba(4,5,8,.7); }
+:root[data-theme=dark] dialog > .row.head,:root[data-theme=dark] dialog .modal-actions { background:#11141d; border-color:var(--line); }
+:root[data-theme=dark] .artist-call { background:#4c78a6; border-color:#4c78a6; }
+:root[data-theme=dark] .artist-fallback { background:#2a2410; border-color:#5a4a17; color:#f3e3b0; }
+:root[data-theme=dark] .artist-fallback small,:root[data-theme=dark] .artist-fallback em { color:#e6c66a; }
+:root[data-theme=dark] .ros-table tr.ros-highlight td,:root[data-theme=dark] .ros-screen-table tr.ros-screen-highlight td { background:#3a3112; color:#f6e7b3; }
+:root[data-theme=dark] .ros-highlight-toggle[aria-pressed=true] { background:#5c4b12; border-color:#c9a227; color:#ffe58a; }
+:root[data-theme=dark] .ros-badge.live { background:#d93f3f; color:#fff; }
+:root[data-theme=dark] .icon-button { color:#9aa8bb; }
+:root[data-theme=dark] .brand svg { fill:#1c2333; }
+.theme-toggle svg { transition:transform .3s var(--ease-out,ease); }
+.theme-toggle:hover svg { transform:rotate(-18deg); }
+:root[data-theme=dark] .line button.primary { color:#fff; background:#4c78a6; }
+:root[data-theme=dark] input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible,:root[data-theme=dark] textarea:focus-visible,:root[data-theme=dark] select:focus-visible { border-color:#7fa8d4; box-shadow:0 0 0 3px #7fa8d433; }
+:root[data-theme=dark] nav.top-dock button:hover { color:#dce6f2; background:rgba(255,255,255,.035); border-color:transparent; box-shadow:none; } :root[data-theme=dark] nav.top-dock button[aria-pressed=true],:root[data-theme=dark] nav.top-dock button[aria-pressed=true]:hover { color:#fff; background:#2b3750; border-color:rgba(255,255,255,.08); box-shadow:0 2px 10px rgba(0,0,0,.35); }
+:root[data-theme=dark] .ros-state { background:rgba(255,255,255,.06); color:#c5d1e0; }
+:root[data-theme=dark] .ros-state.is-live { background:rgba(63,154,114,.18); color:#9fdcbf; }
+:root[data-theme=dark] .ros-state.is-late { background:rgba(211,154,60,.18); color:#f0c77f; }
+:root[data-theme=dark] .lineup-list,:root[data-theme=dark] .lineup-row + .lineup-row { border-color:rgba(255,255,255,.08); }
+:root[data-theme=dark] .phantom-block { background:#121620; border-color:rgba(255,255,255,.08); }
+:root[data-theme=dark] .phantom-bar { background:#121620; border-color:rgba(255,255,255,.16); }
+:root[data-theme=dark] .phantom-badge, :root[data-theme=dark] .phantom-call strong { color:#e6edf7; }
+:root[data-theme=dark] .phantom-call { background:rgba(111,152,188,.14); } :root[data-theme=dark] .phantom-call.is-backup { background:rgba(255,255,255,.05); }
+:root[data-theme=dark] .phantom-link-row, :root[data-theme=dark] .phantom-schedule li { border-color:rgba(255,255,255,.08); }
+:root[data-theme=dark] .phantom-link-row code { background:rgba(255,255,255,.05); color:#c5d1e0; }
+:root[data-theme=dark] .phantom-block a { color:#9cc3e6; }
+:root[data-theme=dark] .roster-event, :root[data-theme=dark] .support-row, :root[data-theme=dark] .phantom-people li { border-color:rgba(255,255,255,.08); }
+:root[data-theme=dark] .support-call, :root[data-theme=dark] .phantom-people b { color:#c9d8ea; }
+:root[data-theme=dark] .support-row a, :root[data-theme=dark] .phantom-people a { color:#9cc3e6; }
+:root[data-theme=dark] .phantom-block a.phantom-call { background:rgba(111,152,188,.14); color:#dce6f2; }
+:root[data-theme=dark] .phantom-block a.phantom-call.is-backup { background:rgba(255,255,255,.05); }
+:root[data-theme=dark] .phantom-block a.phantom-call strong { color:#f1f5fb; }
+:root[data-theme=dark] .phantom-block a.phantom-call small { color:#9fb0c4; }
+:root[data-theme=dark] .phantom-bar button { background:#1a2030; color:#e6edf7; border-color:rgba(255,255,255,.12); }
+:root[data-theme=dark] .support-team { border-color:rgba(255,255,255,.08); background:#121620; }
+:root[data-theme=dark] .support-team a, :root[data-theme=dark] .call-sheet-grid a { background:rgba(111,152,188,.12); color:#e6edf7; }
+:root[data-theme=dark] .support-team a svg, :root[data-theme=dark] .call-sheet-grid a svg, :root[data-theme=dark] .call-sheet-grid b { color:#9cc3e6; }
+:root[data-theme=dark] .support-team p, :root[data-theme=dark] .support-team a small, :root[data-theme=dark] .call-sheet-grid small, :root[data-theme=dark] .headcount span { color:#9fb0c4; }
+:root[data-theme=dark] .headcount { border-color:rgba(255,255,255,.08); background:rgba(255,255,255,.08); }
+:root[data-theme=dark] .headcount div { background:#121620; }
+:root[data-theme=dark] .headcount strong { color:#f1f5fb; }
+:root[data-theme=dark] .pay-0, :root[data-theme=dark] .is-warn { color:#f0c77f; } :root[data-theme=dark] .pay-1 { color:#9cc3e6; } :root[data-theme=dark] .pay-2 { color:#9fdcbf; }
+:root[data-theme=dark] .income-state { background:rgba(255,255,255,.05); }
+:root[data-theme=dark] .earnings-pay, :root[data-theme=dark] .ledger-row { border-color:rgba(255,255,255,.08); }
+:root[data-theme=dark] .earnings-pay, :root[data-theme=dark] .ledger-note { color:#a9b8ca; }
+:root[data-theme=dark] .settle-0 { background:rgba(211,154,60,.16); color:#f0c77f; border-color:rgba(211,154,60,.3); }
+:root[data-theme=dark] .settle-1 { background:rgba(111,152,188,.16); color:#b9d6f0; border-color:rgba(111,152,188,.3); }
+:root[data-theme=dark] .settle-2 { background:rgba(63,154,114,.16); color:#9fdcbf; border-color:rgba(63,154,114,.3); }
+:root[data-theme=dark] .contact-book li { border-color:rgba(255,255,255,.07); }
+:root[data-theme=dark] .contact-book li.is-lead { background:rgba(111,152,188,.12); }
+:root[data-theme=dark] .contact-who b { color:#eef3fa; } :root[data-theme=dark] .contact-who small, :root[data-theme=dark] .contact-stay small { color:#9fb0c4; }
+:root[data-theme=dark] .contact-call { background:#161b27; border-color:rgba(255,255,255,.12); color:#b9d6f0; }
+:root[data-theme=dark] .contact-call:hover { background:#1c2333; border-color:rgba(156,195,230,.4); }
+:root[data-theme=dark] .contact-stay { background:rgba(255,255,255,.05); color:#e6edf7; }
+:root[data-theme=dark] .contact-book { border-color:rgba(255,255,255,.08); }
+:root[data-theme=dark] .contact-book li { border-bottom-color:rgba(255,255,255,.07); }
+:root[data-theme=dark] .rider-demo-badge { background:rgba(111,152,188,.16); color:#b9d6f0; }
+:root[data-theme=dark] .rider-import-hint { background:rgba(255,255,255,.05); color:#a9b8ca; }

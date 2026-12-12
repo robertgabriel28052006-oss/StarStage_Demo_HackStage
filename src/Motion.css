@@ -1,0 +1,18 @@
+:root { --ease-out:cubic-bezier(.22,1,.36,1); --ease-soft:cubic-bezier(.4,0,.2,1); }
+
+button,a,select,input,textarea { transition:color .2s var(--ease-soft),background-color .2s var(--ease-soft),border-color .2s var(--ease-soft),box-shadow .25s var(--ease-soft),opacity .2s var(--ease-soft); }
+
+.sub { animation:content-in .2s var(--ease-soft) both; }
+@keyframes content-in { from { opacity:0; } to { opacity:1; } }
+
+.finance-stat,.artist-picker-card { transition:box-shadow .25s var(--ease-soft),background-color .2s var(--ease-soft),border-color .2s var(--ease-soft); }
+@media(hover:hover) {
+  .finance-stat:hover,.artist-picker-card:hover { box-shadow:0 10px 26px #3a557416; }
+}
+
+dialog[open] { animation:dialog-in .22s var(--ease-out); }
+dialog[open]::backdrop { animation:backdrop-in .22s var(--ease-soft); }
+@keyframes dialog-in { from { opacity:0; transform:scale(.985); } to { opacity:1; transform:none; } }
+@keyframes backdrop-in { from { opacity:0; } to { opacity:1; } }
+
+.cost-track i,.sheet-progress-track i { transition:width .5s var(--ease-out); }
