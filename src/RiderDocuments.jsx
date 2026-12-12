@@ -19,7 +19,8 @@ function demoRider(id) {
 }
 
 export default function RiderDocuments({ artists, documents, eventName, focusId, onAttach, onImport }) {
-  const [configured, setConfigured] = useState(null);
+  // Static hosting (GitHub Pages) has no rider API: DOCX is read locally, AI stays off.
+  const [configured, setConfigured] = useState(import.meta.env.VITE_STATIC_HOSTING ? false : null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [review, setReview] = useState(null);
@@ -30,7 +31,7 @@ export default function RiderDocuments({ artists, documents, eventName, focusId,
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
-    fetch("/api/rider/status").then((r) => r.json()).then((data) => { if (alive.current) setConfigured(data.configured === true); }).catch(() => { if (alive.current) setConfigured(false); });
+    if (!import.meta.env.VITE_STATIC_HOSTING) fetch("/api/rider/status").then((r) => r.json()).then((data) => { if (alive.current) setConfigured(data.configured === true); }).catch(() => { if (alive.current) setConfigured(false); });
     return () => { alive.current = false; controller.current?.abort(); };
   }, []);
   useEffect(() => { if (review) dialog.current?.showModal(); }, [review]);

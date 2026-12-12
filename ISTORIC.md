@@ -6,6 +6,24 @@ Intrările noi se adaugă **sus**, cele mai recente primele.
 ## Format intrare
 
 ```
+## [2026-12-12] — GitHub Pages: ecran alb reparat
+**Tip:** Reparație / Infrastructură
+**Fișiere:** `.github/workflows/pages.yml` (nou), `vite.config.js`, `src/RiderDocuments.jsx`
+**Ce s-a făcut:**
+- **Cauza:** GitHub Pages servea `index.html` brut din depozit. Acesta încărca `/src/main.jsx` (sursă necompilată), care dădea 404, iar pagina rămânea albă.
+- Am adăugat un workflow GitHub Actions care, la fiecare push pe `main`, rulează `npm ci` + `vite build` și publică `dist` pe Pages.
+  - Folosește `BASE_PATH=/<repo>/`; `404.html` e o copie a lui `index.html`.
+- `vite.config.js` primește `base: process.env.BASE_PATH || "/"`; local rămâne `/`.
+- Pe hosting static (`VITE_STATIC_HOSTING`), aplicația nu mai apelează `/api/rider/status`.
+  - Starea „AI neconectat” e setată direct în `useState`, deci consola rămâne curată.
+  - DOCX se citește local.
+**Note:** În GitHub, la Settings → Pages → Source trebuie aleasă opțiunea „GitHub Actions”.
+**Verificat:**
+- Build cu subcalea `/StarStage_Demo_HackStage/`, servit local: aplicația se încarcă și rămâne afișată după reîncărcare.
+- DAY 2.docx → „Importă 67 cerințe”; 0 erori în consolă.
+- Build-ul local normal trece, iar oxlint e curat.
+
+---
 ## [2026-12-12] — Proiectul publicat pe GitHub
 **Tip:** Infrastructură
 **Fișiere:** `.gitignore`
