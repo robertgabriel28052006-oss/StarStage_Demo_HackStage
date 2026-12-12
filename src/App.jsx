@@ -1513,6 +1513,9 @@ export default function App() {
     setDrawer(false);
     setRole(r);
     if (r !== role) setPage(0);
+    // Artists that exist only from an imported rider have no manager / artist view: fall back to a real line-up artist.
+    const target = events[idx]?.acts.find((x) => x.id === id);
+    if (r !== 3 && target?.fromDocument) id = events[idx].acts.find((x) => !x.fromDocument)?.id || id;
     setAid(id);
     setIndex(idx);
     setMember("");
@@ -1894,15 +1897,16 @@ export default function App() {
   const lead = managerOf(a);
   const stay = a.calls.filter((c) => c.category === "Cazare").toSorted((x, y) => x.at - y.at)[0];
   const contactBook = <section className="contact-book" aria-label={"Contacte " + a.name}>
-    <div className="contact-book-head"><h3>Contacte rapide · {a.name}</h3>{staff && <button type="button" onClick={() => contact()}><Plus />Contact</button>}</div>
+    <div className="contact-book-head"><h3>{crew ? "Contactul tău · managerul" : "Contacte rapide · " + a.name}</h3>{staff && <button type="button" onClick={() => contact()}><Plus />Contact</button>}</div>
     {crew && stay && <a className="contact-stay" href={stay.map || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([stay.place, stay.address].filter(Boolean).join(", "))} target="_blank" rel="noreferrer"><Pin /><span><b>{stay.place || stay.name}</b><small>{stay.address || "Cazare"} · Deschide în Maps</small></span></a>}
     <ul>
-      {[...(lead ? [lead] : []), ...a.contacts.filter((p) => p !== lead)].map((p, i) => <li key={p.id} className={p === lead ? "is-lead" : ""}>
+      {/* The artist team talks only to its manager: crew sees one number. */}
+      {[...(lead ? [lead] : []), ...(crew ? [] : a.contacts.filter((p) => p !== lead))].map((p, i) => <li key={p.id} className={p === lead ? "is-lead" : ""}>
         <span className="contact-who"><b>{p.name}</b><small>{p === lead ? (crew ? "Managerul tău · " : "Manager · ") + p.role : i === 1 && crew ? "Rezervă · " + p.role : p.role}</small></span>
         <a className="contact-call" href={tel(p.phone)} aria-label={"Sună " + p.name}><Phone /><span>{p.phone}</span></a>
         {staff ? <Edit onClick={() => contact(p)} /> : <span />}
       </li>)}
-      {(a.support || []).map((t) => <li key={t.id}>
+      {!crew && (a.support || []).map((t) => <li key={t.id}>
         <span className="contact-who"><b>{t.coordinator}</b><small>Coordonator · {t.name}</small></span>
         <a className="contact-call" href={tel(t.phone)} aria-label={"Sună " + t.coordinator}><Phone /><span>{t.phone}</span></a>
         <span />
@@ -2123,9 +2127,12 @@ export default function App() {
   }
   const riders = (
     <>
-      {ops && <Suspense fallback={null}><RiderDocuments key={event.name} eventName={event.name} artists={event.acts} focusId={a.id} documents={[...new Map([...(event.documents || []), ...event.acts.flatMap((act) => act.documents || [])].map((doc) => [doc.id, doc])).values()]} onAttach={(doc) => commit(`Document adăugat: ${doc.name}`, (_artist, ev) => { ev.documents = [...(ev.documents || []), doc]; })} onImport={(items, doc) => commit(`Import document: ${doc.name} · ${items.length} cerințe`, (_artist, ev) => {
+      {ops && <Suspense fallback={null}><RiderDocuments key={event.name} eventName={event.name} artists={event.acts} documents={[...new Map([...(event.documents || []), ...event.acts.flatMap((act) => act.documents || [])].map((doc) => [doc.id, doc])).values()]} onAttach={(doc) => commit(`Document adăugat: ${doc.name}`, (_artist, ev) => { ev.documents = [...(ev.documents || []), doc]; })} onImport={(items, doc) => commit(`Import document: ${doc.name} · ${items.length} cerințe`, (_artist, ev) => {
         for (const { target, ...item } of items) {
-          const destination = ev.acts.find((act) => act.id === target);
+          // "new:NAME" = artist found only in the document: gets its own rider in this event, never the manager portfolio.
+          const docName = target.startsWith("new:") ? target.slice(4) : "";
+          let destination = docName ? ev.acts.find((act) => act.name.toLowerCase() === docName.toLowerCase()) : ev.acts.find((act) => act.id === target);
+          if (!destination && docName) { destination = { ...talent(docName, "Din rider"), fromDocument: true }; ev.acts.push(destination); }
           if (!destination) continue;
           if (!destination.documents?.some((existing) => existing.id === doc.id)) destination.documents = [...(destination.documents || []), doc];
           if (!destination.riders.some((r) => r.sourceDocumentId === doc.id && r.sourceItem === item.sourceItem)) destination.riders.push({ ...item, id: uid(), status: steps[0], sourceDocumentId: doc.id, sourceName: doc.name });
@@ -2136,7 +2143,7 @@ export default function App() {
     })} />
     </>
   );
-  const portfolio = [...new Set(events.flatMap((ev) => ev.acts.map((x) => x.name)))];
+  const portfolio = [...new Set(events.flatMap((ev) => ev.acts.filter((x) => !x.fromDocument).map((x) => x.name)))];
   const artistEvents = events.map((ev, i) => (ev.acts.some((x) => x.name === a.name) ? i : -1)).filter((i) => i >= 0);
   function pickArtist(name) {
     const i = events[index].acts.some((x) => x.name === name) ? index : events.findIndex((ev) => ev.acts.some((x) => x.name === name));
@@ -2247,7 +2254,7 @@ export default function App() {
     {(a.support || []).length ? <div className="support-teams">{(a.support || []).map((t) => <div className="support-team" key={t.id}>
       <div className="support-team-head"><strong>{t.name}</strong>{ops && <Edit onClick={() => editSupport(t)} />}</div>
       <p>{t.purpose}</p>
-      <a href={tel(t.phone)}><Phone /><span><b>{t.coordinator}</b><small>Coordonator · {t.phone}</small></span></a>
+      {crew ? <span className="support-coordinator"><b>{t.coordinator}</b><small>Coordonator · prin managerul tău</small></span> : <a href={tel(t.phone)}><Phone /><span><b>{t.coordinator}</b><small>Coordonator · {t.phone}</small></span></a>}
     </div>)}</div> : <p className="muted">Organizatorul nu a alocat încă echipe pentru {a.name}.</p>}
   </section>;
   const phantomUrl = (kind) => window.location.origin + window.location.pathname + "?demo=" + kind + "&ev=" + index + "&artist=" + encodeURIComponent(a.name);

@@ -6,6 +6,26 @@ Intrările noi se adaugă **sus**, cele mai recente primele.
 ## Format intrare
 
 ```
+## [2026-12-12] — Rider pe fiecare artist din document; Echipa vede doar managerul
+**Tip:** Reparație
+**Fișiere:** `src/RiderDocuments.jsx`, `src/App.jsx`, `src/App.css`
+**Ce s-a făcut:**
+- **Extragere pe artiști:** fiecare artist detectat în document își primește propriul rider; înainte, totul ajungea la MIRA.
+  - Artiștii existenți în line-up se potrivesc după nume.
+  - Restul primesc implicit „Rider propriu · NUME”: în eveniment se creează un artist cu `fromDocument: true`.
+  - Organizatorul îl vede în selectorul din Riders.
+  - Artiștii din document **nu** intră în portofoliul managerului, iar la schimbarea rolului se revine la un artist real.
+  - DAY 2.docx: DON TOLIVER 67, GUCCI MANE 17, RICH AMIRI 9, ANITTA 35, TRIPPY RED 23, LIL TJAY 50, SMILEY 11, ALINA EREMIA 10; MIRA rămâne cu 14.
+- **Rolul Echipă:** la contacte vede doar managerul („Contactul tău · managerul”).
+  - Fără telefoane de rezervă sau ale coordonatorilor.
+  - În lista echipelor evenimentului apare „Coordonator · prin managerul tău”, fără număr.
+**Verificat:**
+- În browser: portofoliul managerului are tot [MIRA, Matei Radu].
+- Echipa vede un singur contact (Irina Stan).
+- oxlint curat, build OK.
+**De ce:** Cererea utilizatorului: extragerea pentru fiecare artist; echipa artistului comunică doar cu managerul.
+
+---
 ## [2026-12-12] — GitHub Pages: ecran alb reparat
 **Tip:** Reparație / Infrastructură
 **Fișiere:** `.github/workflows/pages.yml` (nou), `vite.config.js`, `src/RiderDocuments.jsx`

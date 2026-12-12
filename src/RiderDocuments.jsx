@@ -18,7 +18,7 @@ function demoRider(id) {
   return [...tech.map((n, i) => row(n, true, i)), ...hosp.map((n, i) => row(n, false, i + 10))];
 }
 
-export default function RiderDocuments({ artists, documents, eventName, focusId, onAttach, onImport }) {
+export default function RiderDocuments({ artists, documents, eventName, onAttach, onImport }) {
   // Static hosting (GitHub Pages) has no rider API: DOCX is read locally, AI stays off.
   const [configured, setConfigured] = useState(import.meta.env.VITE_STATIC_HOSTING ? false : null);
   const [busy, setBusy] = useState("");
@@ -84,13 +84,11 @@ export default function RiderDocuments({ artists, documents, eventName, focusId,
         if (!response.ok) throw new Error(data.error || "Analiza nu a reușit.");
       }
       if (!data.items?.length) throw new Error("Nu s-au găsit cerințe clare. Verifică Documentul sau încearcă un document mai scurt.");
-      // Demo document: the first artist found in it goes to the artist currently open in the app; the rest stay unmapped.
-      const demoSource = doc.demo ? data.items.find((item) => item.sourceArtist)?.sourceArtist || "" : "";
       if (alive.current) setReview({ doc, local, items: data.items.map((item, index) => {
         const sourceItem = item.sourceItem || `${item.sourceArtist || ''}:${item.location || ''}:${item.page}:${item.quote.trim().toLowerCase()}`;
         const imported = artists.some((a) => a.riders.some((r) => r.sourceDocumentId === doc.id && r.sourceItem === sourceItem));
         const sourceArtist = item.sourceArtist || '';
-        const target = doc.artistId || (doc.demo ? (sourceArtist === demoSource && artists.some((a) => a.id === focusId) ? focusId : "") : sourceArtist ? artists.find((a) => a.name.toLowerCase() === sourceArtist.toLowerCase())?.id || '' : String(item.sourceItem || '').startsWith('demo:') ? artists[0]?.id || '' : '');
+        const target = doc.artistId || (sourceArtist ? artists.find((a) => a.name.toLowerCase() === sourceArtist.toLowerCase())?.id || `new:${sourceArtist}` : String(item.sourceItem || '').startsWith('demo:') ? artists[0]?.id || '' : '');
         return { ...item, sourceArtist, location: item.location || '', sourceItem, target, key: index, selected: !imported, imported };
       }) });
     } catch (e) { if (alive.current && e.name !== "AbortError") setError(e.message || "Analiza nu a reușit."); }
@@ -137,9 +135,9 @@ export default function RiderDocuments({ artists, documents, eventName, focusId,
             <div className="rider-import-mapping" aria-label="Artiști detectați">  
             <h3>Artiști detectați</h3>  
             {[...new Set(review.items.map((item) => item.sourceArtist))].map((name) => <label key={name}><span><strong>{name || "Artist nespecificat"}</strong><small>{review.items.filter((item) => item.sourceArtist === name).length} cerințe</small></span><select aria-label={`Destinație ${name || 'document'}`} value={review.items.find((item) => item.sourceArtist === name)?.target} onChange={(e) => setReview((current) => ({ ...current, items: current.items.map((item) => item.sourceArtist === name ? { ...item, target: e.target.value } : item) }))}>  
-              <option value="">Nu importa · nu e în line-up</option>{artists.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}  
+              <option value="">Nu importa</option>{name && !artists.some((a) => a.name.toLowerCase() === name.toLowerCase()) && <option value={`new:${name}`}>Rider propriu · {name}</option>}{artists.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}  
             </select></label>)}
-            {!selected.length && <p className="rider-import-hint">Artiștii din document nu se adaugă în line-up. Alege mai sus artistul din line-up căruia îi adaugi cerințele dorite.</p>}  
+            {!selected.length && <p className="rider-import-hint">Alege pentru fiecare artist din document unde merg cerințele: riderul lui propriu sau un artist existent.</p>}  
           </div>  
           </div>
         <div className="rider-review-footer"><button type="button" onClick={() => download(review.doc)}><Download />Document original</button><button className="primary" disabled={!selected.length || selected.some((item) => !item.name.trim())}>Importă {selected.length} cerințe</button></div>
