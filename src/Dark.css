@@ -1041,6 +1041,38 @@
     border-bottom-color: transparent;
     border-radius: 12px
 }
+:root[data-theme=dark] .support-coordinator small {
+    color: hsl(213 17% 65%)
+}
+:root[data-theme=dark] .stage-lane > b {
+    color: hsl(211 27% 80%)
+}
+:root[data-theme=dark] .stage-track {
+    border-radius: 8px;
+    background-color: hsl(210 28% 7%)
+}
+:root[data-theme=dark] .stage-set {
+    border: 1px solid hsl(212 28% 13%);
+    border-radius: 8px;
+    background: hsl(0 0% 6%);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.188), 0 4px 12px -6px rgb(0 0 0 / 0.404)
+}
+:root[data-theme=dark] .stage-set::before {
+    background: var(--accent)
+}
+:root[data-theme=dark] .stage-set strong {
+    color: hsl(213 35% 88%)
+}
+:root[data-theme=dark] .stage-set small {
+    color: hsl(213 19% 69%)
+}
+:root[data-theme=dark] .stage-set:hover {
+    background: hsl(0 0% 6%);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.224), 0 8px 18px -8px rgb(0 0 0 / 0.584)
+}
+:root[data-theme=dark] .stage-set.is-done strong,:root[data-theme=dark] .stage-set.is-done small {
+    color: hsl(213 19% 47%)
+}
 
 /* RunOfShow.css */
 :root[data-theme=dark] .ros {

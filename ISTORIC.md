@@ -6,6 +6,23 @@ Intrările noi se adaugă **sus**, cele mai recente primele.
 ## Format intrare
 
 ```
+## [2026-12-12] — Fără contact alternativ la artist; carduri line-up compacte
+**Tip:** Design
+**Fișiere:** `src/ArtistHome.jsx`, `src/App.css`, `src/Theme.css`, `src/Dark.css` (regenerat)
+**Ce s-a făcut:**
+- **Rolul Artist:** am scos cardul „Managerul nu răspunde? Contact alternativ”. Artistul vede doar managerul.
+- **Organizator, Privire de ansamblu:** blocurile de pe scene (ex. Matei Radu 19:45–20:30, MIRA 21:30–22:30) sunt mai compacte.
+  - Pistele au acum 46 px.
+  - Card alb cu umbră fină și bară colorată în stânga după status: albastru programat, verde pe scenă, portocaliu întârziat, gri încheiat.
+  - Numele și ora sunt aliniate la stânga, pe două rânduri.
+  - Efect de ridicare la hover; variantă dark dedicată.
+**Verificat:**
+- Ambele teme arată corect; numele nu mai sunt trunchiate.
+- La rolul Artist nu mai apare „Contact alternativ”.
+- oxlint curat, build OK.
+**De ce:** Cererea utilizatorului: un singur contact pentru artist și carduri mai estetice la organizator.
+
+---
 ## [2026-12-12] — Rider pe fiecare artist din document; Echipa vede doar managerul
 **Tip:** Reparație
 **Fișiere:** `src/RiderDocuments.jsx`, `src/App.jsx`, `src/App.css`

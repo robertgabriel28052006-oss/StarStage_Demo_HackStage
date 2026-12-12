@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BedDouble, CalendarPlus, Check, Copy, KeyRound, LifeBuoy, MapPin, Navigation, Phone } from "lucide-react";
+import { BedDouble, CalendarPlus, Check, Copy, KeyRound, MapPin, Navigation, Phone } from "lucide-react";
 import "./ArtistHome.css";
 
 const dial = (phone) => "tel:" + phone.replace(/[^+0-9]/g, "");
@@ -27,7 +27,6 @@ export default function ArtistHome({ act, when }) {
   const checkIn = stays.find((c) => /check-?in/i.test(c.name)) || stays[0];
   const checkOut = stays.find((c) => c.at > (checkIn?.at ?? 0) && /check-?out/i.test(c.name));
   const manager = act.contacts.find((p) => /tour manager|manager artist/i.test(p.role)) || act.contacts.find((p) => /manager/i.test(p.role));
-  const backup = act.contacts.find((p) => p !== manager && /production|stage/i.test(p.role)) || act.contacts.find((p) => p !== manager);
   const address = checkIn ? [checkIn.place, checkIn.address].filter(Boolean).join(", ") : "";
   const maps = checkIn?.map || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address);
 
@@ -72,10 +71,6 @@ export default function ArtistHome({ act, when }) {
       {manager ? <a className="artist-call" href={dial(manager.phone)}>
         <span><small>Vorbește cu managerul</small><strong>{manager.name}</strong><em>{manager.phone}</em></span><Phone />
       </a> : <p className="artist-home-empty">Niciun manager setat.</p>}
-      {backup && <a className="artist-fallback" href={dial(backup.phone)}>
-        <LifeBuoy />
-        <span><small>Managerul nu răspunde? Contact alternativ</small><strong>{backup.name} · {backup.role}</strong><em>{backup.phone}</em></span>
-      </a>}
     </section>
   </div>;
 }
