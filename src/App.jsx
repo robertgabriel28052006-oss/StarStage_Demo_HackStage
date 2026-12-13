@@ -1491,7 +1491,7 @@ export default function App() {
     : crew
     ? [{ id: "agenda", label: "Agenda mea", icon: CalendarDays }, { id: "pass", label: "Acreditarea mea", icon: QrCode }]
     : [
-        { id: "overview", label: "Privire de ansamblu", icon: LayoutDashboard },
+        { id: "overview", label: "Dashboard", icon: LayoutDashboard },
         ...(ops ? [{ id: "talent", label: "Lineup & Buget", icon: Music }, { id: "ros", label: "Run of Show", icon: CalendarDays }] : []),
         { id: "team", label: "Team", icon: Users },
         { id: "riders", label: "Riders", icon: ListChecks },
