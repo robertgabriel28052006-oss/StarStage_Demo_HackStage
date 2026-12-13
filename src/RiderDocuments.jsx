@@ -5,6 +5,8 @@ import { documentAccept, documentFormat } from "./document-format";
 import { detectRiderTargets, readRiderDocument, sectionCounts } from "./rider-synth";
 import "./RiderDocuments.css";
 
+const MAX_UPLOAD = 10 * 1024 * 1024; // matches the 10 MB promised in the upload hint
+
 const size = (bytes) => (bytes < 1024 * 1024 ? Math.max(1, Math.round(bytes / 1024)) + " KB" : (bytes / 1024 / 1024).toFixed(1) + " MB");
 const day = (iso) => (iso ? new Intl.DateTimeFormat("ro-RO", { dateStyle: "medium" }).format(new Date(iso)) : "");
 
@@ -100,6 +102,7 @@ export default function RiderDocuments({ artists, target, onTarget, onImport, on
     setChoice(null);
     setBusy("upload");
     try {
+      if (file.size > MAX_UPLOAD) throw new Error("Fișierul depășește 10 MB. Încarcă un document mai mic.");
       const bytes = new Uint8Array(await file.arrayBuffer());
       const { mime } = documentFormat(file.name, bytes);
       const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (n) => n.toString(16).padStart(2, "0")).join("");

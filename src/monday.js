@@ -96,7 +96,8 @@ export function syncBoard(ev) {
 
 // CSV in the column layout of the monday.com board (Name, Group, Type, Category, Amount, Status, Note, ID).
 const header = ["Name", "Grup", "Tip", "Categorie", "Sumă EUR", "Status", "Notă", "ID StarStage"];
-const cell = (v) => { const s = String(v ?? ""); return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+// Spreadsheet apps run cells starting with = + - @ (or tab/CR) as formulas: prefix them with ' so they stay text.
+const cell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 export function toCsv(ev) {
   const rows = [];
   rows.push(["Buget alocat artiști", "Buget Artiști", "Buget alocat", "Eveniment", ev.ledger?.artistBudget ?? 0, "Setat în Finanțe", "", "budget:artists"]);
@@ -138,7 +139,8 @@ export function parseCsv(text) {
   const index = (name) => head.findIndex((h) => h.trim().toLowerCase() === name.toLowerCase());
   const col = Object.fromEntries(header.map((h) => [h, index(h)]));
   if (col["ID StarStage"] < 0 || col["Sumă EUR"] < 0) throw new Error("Fișierul nu are coloanele board-ului monday.com (ID StarStage, Sumă EUR).");
-  return body.map((r) => Object.fromEntries(header.map((h) => [h, (r[col[h]] ?? "").trim()])));
+  // Undo the export's formula guard ('=…, '+…) so values round-trip unchanged.
+  return body.map((r) => Object.fromEntries(header.map((h) => [h, (r[col[h]] ?? "").trim().replace(/^'(?=[=+\-@\t\r])/, "")])));
 }
 
 // "1.234,50" (ro-RO) and "1234.5" both read as 1234.5.

@@ -45,9 +45,23 @@ export function upgradeRiderRow(row) {
 }
 
 // ---------- readers ----------
-async function inflate(bytes, format) {
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+// Decompresses incrementally and stops once the output passes `limit`: the size a ZIP/PDF header
+// declares is not trusted, so a small crafted file cannot expand into gigabytes (decompression bomb).
+async function inflate(bytes, format, limit = MAX_XML) {
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format)).getReader();
+  const parts = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > limit) { await reader.cancel(); throw new Error("Documentul este prea mare pentru citire."); }
+    parts.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const part of parts) { out.set(part, at); at += part.length; }
+  return out;
 }
 
 async function zipEntry(buffer, name) {
@@ -98,12 +112,17 @@ function pdfString(raw) {
 async function pdfLines(bytes) {
   const latin = new TextDecoder("latin1").decode(bytes);
   const chunks = [];
+  let budget = MAX_XML * 2; // all PDF text streams together
   for (const m of latin.matchAll(/<<([^]*?)>>\s*stream\r?\n/g)) {
     const start = m.index + m[0].length, stop = latin.indexOf("endstream", start);
     if (stop < 0) continue;
     const data = bytes.subarray(start, stop);
     if (/\/Subtype\s*\/Image|\/Type\s*\/XObject/.test(m[1])) continue;
-    try { chunks.push(new TextDecoder("latin1").decode(/FlateDecode/.test(m[1]) ? await inflate(data, "deflate") : data)); } catch { /* not a text stream */ }
+    if (budget <= 0) throw new Error("Documentul PDF este prea mare pentru citire.");
+    let text;
+    try { text = /FlateDecode/.test(m[1]) ? await inflate(data, "deflate", budget) : data; } catch (e) { if (/prea mare/.test(e.message)) throw e; continue; /* not a text stream */ }
+    budget -= text.length;
+    chunks.push(new TextDecoder("latin1").decode(text));
   }
   const lines = [];
   let line = "";
