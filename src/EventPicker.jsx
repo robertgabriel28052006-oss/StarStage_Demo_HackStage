@@ -1,5 +1,5 @@
 import { useState, useEffect, useId, useRef } from 'react';
-import { CalendarDays, Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import './EventPicker.css';
 
 const fold = (text) =>
@@ -143,7 +143,6 @@ function EventPicker({ events = [], selectedIndex = 0, onChange, artistName, vis
 
   return (
     <div className={`event-picker${isOpen ? ' is-open' : ''}`} ref={rootRef}>
-      <CalendarDays className="event-picker-icon" aria-hidden="true" />
       <div className="event-picker-content">
         <span id={labelId} className="event-picker-label">
           {label}

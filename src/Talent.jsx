@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Lock, Pencil, Plus, Trash2 } from "lucide-react";
 import { budgetOf, clock, clockInput, contractOptions, defaultStages, eur, lineupIssues, overlaps, parseClock, resolveLineup, tiers, writeSlot } from "./lineup";
 import "./Talent.css";
@@ -7,6 +7,23 @@ import "./Talent.css";
 export default function Talent({ event, onApply }) {
   const [error, setError] = useState("");
   const [nonce, setNonce] = useState(0);
+  const newArtistId = useRef(null);
+  const [artistAdded, setArtistAdded] = useState(false);
+  useEffect(() => {
+    if (!artistAdded) return;
+    const timer = setTimeout(() => setArtistAdded(false), 4000);
+    return () => clearTimeout(timer);
+  }, [artistAdded]);
+  useEffect(() => {
+    if (!newArtistId.current) return;
+    const input = document.getElementById(`talent-name-${newArtistId.current}`);
+    if (input) {
+      input.scrollIntoView({ block: "center", behavior: "smooth" });
+      input.focus({ preventScroll: true });
+      input.select();
+    }
+    newArtistId.current = null;
+  }, [event]);
   const locked = Boolean(event.scheduleLocked);
   const rows = resolveLineup(event.talent, event.acts);
   const issues = lineupIssues(rows);
@@ -39,7 +56,10 @@ export default function Talent({ event, onApply }) {
     apply(`Slot ${row.name} · ${slot.stage} ${clock(slot.at)}–${clock(slot.at + slot.length)}`, (ev) => writeSlot(ev, row.id, slot));
   }
   function addAct() {
-    apply("Lineup · artist nou adăugat", (ev) => { ev.talent.lineup.push({ id: "talent-" + crypto.randomUUID().slice(0, 8), name: "Artist nou", tier: "Local", fee: 0, contractMaxMinutes: 45, stage: "", at: null, length: null, riders: [] }); });
+    const id = "talent-" + crypto.randomUUID().slice(0, 8);
+    apply("Lineup · artist nou adăugat", (ev) => { ev.talent.lineup.push({ id, name: "Artist nou", tier: "Local", fee: 0, contractMaxMinutes: 45, stage: "", at: null, length: null, riders: [] }); });
+    newArtistId.current = id;
+    setArtistAdded(true);
   }
   function removeAct(row) {
     if (!confirm(`Elimini ${row.name} din lineup?`)) return;
@@ -77,11 +97,12 @@ export default function Talent({ event, onApply }) {
 
     <div className="talent-block">
       <div className="talent-block-head"><h4>Lineup contractat <small>{rows.length} artiști</small></h4>{!locked && <button type="button" onClick={addAct}><Plus aria-hidden="true" />Adaugă artist</button>}</div>
+      {artistAdded && <p className="talent-added" role="status">Artist adăugat. Completează numele în rândul nou.</p>}
       <div className="talent-scroll">
         <table className="talent-table">
           <thead><tr><th scope="col">Artist</th><th scope="col">Tip</th><th scope="col" className="num">Onorariu</th><th scope="col">Durată max. contract</th><th scope="col">Slot</th>{!locked && <th scope="col"><span className="sr-only">Acțiuni</span></th>}</tr></thead>
           <tbody>{rows.map((row) => <tr key={row.id}>
-            <td>{locked || row.linked ? <strong className={locked ? "" : "is-inset"}>{row.name}{row.linked && <small>Portofoliu StarStage</small>}</strong> : <input key={"name" + nonce + row.name} aria-label={`Nume artist ${row.name}`} defaultValue={row.name} onBlur={(e) => { const v = e.target.value.trim(); if (v) setField(row, "name", v); else reject("Numele artistului nu poate fi gol."); }} />}</td>
+            <td>{locked || row.linked ? <strong className={locked ? "" : "is-inset"}>{row.name}{row.linked && <small>Portofoliu StarStage</small>}</strong> : <input id={`talent-name-${row.id}`} key={"name" + nonce + row.name} aria-label={`Nume artist ${row.name}`} defaultValue={row.name} onBlur={(e) => { const v = e.target.value.trim(); if (v) setField(row, "name", v); else reject("Numele artistului nu poate fi gol."); }} />}</td>
             <td>{locked ? row.tier : <select aria-label={`Tip ${row.name}`} value={row.tier} onChange={(e) => setField(row, "tier", e.target.value)}>{tiers.map((t) => <option key={t}>{t}</option>)}</select>}</td>
             <td className="num">{locked ? eur(row.fee) : <label className="talent-money"><input key={"fee" + nonce + row.fee} type="number" min="0" step="500" aria-label={`Onorariu ${row.name}`} defaultValue={row.fee} onBlur={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n >= 0) setField(row, "fee", n); else reject("Onorariul trebuie să fie un număr pozitiv."); }} /><span>€</span></label>}</td>
             <td>{locked ? row.contractMaxMinutes + " min" : <select aria-label={`Durată maximă contract ${row.name}`} value={row.contractMaxMinutes} onChange={(e) => setField(row, "contractMaxMinutes", Number(e.target.value))}>{[...new Set([...contractOptions, row.contractMaxMinutes])].toSorted((x, y) => x - y).map((n) => <option key={n} value={n}>{n} min</option>)}</select>}</td>

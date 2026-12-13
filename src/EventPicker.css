@@ -29,12 +29,18 @@ html:not(#star) .event-picker-content {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  width: fit-content;
+  max-width: 100%;
   min-width: 0;
-  flex: 1;
+  flex: 0 1 auto;
 }
 
 html:not(#star) .event-picker-label {
   display: block;
+  width: fit-content;
+  max-width: 100%;
+  align-self: center;
+  text-align: center;
   color: var(--secondary);
   font: 600 10px/1.35 var(--manifest-font);
   letter-spacing: .075em;

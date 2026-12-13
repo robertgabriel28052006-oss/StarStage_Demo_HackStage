@@ -34,6 +34,7 @@ html:not(#star) .talent-block-head { display: flex; flex-wrap: wrap; align-items
 html:not(#star) .talent-block-head h4 { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--ink); font-size: 14px; font-weight: 650; }
 html:not(#star) .talent-block-head h4 small { color: var(--secondary); font-size: 12px; font-weight: 500; }
 html:not(#star) .talent-block-head button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; font-size: 12px; }
+html:not(#star) .talent-added { margin: 0; color: var(--ink); font-size: 13px; }
 html:not(#star) .talent-locked { display: inline-flex; align-items: center; gap: 6px; color: var(--secondary); font-size: 12px; }
 html:not(#star) .talent-locked svg { width: 14px; height: 14px; color: var(--star); }
 
