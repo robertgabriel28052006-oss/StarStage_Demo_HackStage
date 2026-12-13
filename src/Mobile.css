@@ -1,0 +1,25 @@
+﻿/* Phones only (< 768px). Desktop and laptop are untouched: every rule below lives inside this one query.
+   Schedule screens (Artist, Echipă, Manager) lead with what is next and the one-tap call to the manager. */
+@media (max-width: 767px) {
+  /* What is next + call the manager come before the full day list. */
+  html:not(#star) .calendar .planner { display: flex; flex-direction: column; gap: 18px; }
+  html:not(#star) .calendar .planner .breakdown { order: -1; display: grid; gap: 8px; }
+  html:not(#star) .calendar .breakdown h3 { margin: 0; }
+  html:not(#star) .calendar .breakdown .preview { min-height: 52px; }
+  html:not(#star) .breakdown .manager-call a {
+    min-height: 56px; padding: 10px 14px; border: 1px solid var(--field-line, var(--rule)); border-radius: 8px;
+    transition: border-color 200ms var(--ease-out, ease), background-color 200ms var(--ease-out, ease);
+  }
+  html:not(#star) .breakdown .manager-call a:active { background: var(--star-tint); border-color: var(--star); }
+
+  /* Day and List are the phone views; 3-day and week grids do not fit 390px. */
+  html:not(#star) .calendar .modes button:is([data-view="3 days"], [data-view="Week"]) { display: none; }
+
+  /* Category filters: one swipeable row instead of three wrapped rows. */
+  html:not(#star) .calendar .filters {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px;
+  }
+  html:not(#star) .calendar .filters::-webkit-scrollbar { display: none; }
+  html:not(#star) .calendar .filters button { flex: none; min-height: 40px; }
+}

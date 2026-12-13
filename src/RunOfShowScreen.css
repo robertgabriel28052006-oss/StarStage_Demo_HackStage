@@ -1,0 +1,98 @@
+/* Run of Show TV display: dense, grid-aligned control surface. Color is reserved for operational state. */
+html:not(#star) .ros-screen {
+  --tv-late: #a3303f; --tv-live: #c8323c; --tv-row-live: color-mix(in srgb, #c8323c 6%, var(--paper, #fff));
+  min-height: 100dvh; padding: 14px 28px 20px; background: var(--paper, #fff); color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme=dark]:not(#star) .ros-screen { --tv-late: #f0a3b0; --tv-live: #ef5a63; --tv-row-live: color-mix(in srgb, #ef5a63 11%, var(--paper)); }
+html:not(#star) .ros-screen:fullscreen { width: 100%; height: 100%; overflow: auto; }
+
+/* Operator tools; hidden on the wall */
+html:not(#star) .ros-screen-tools { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+html:not(#star) .ros-screen-tools > div { display: flex; gap: 4px; }
+html:not(#star) .ros-screen-tools button { gap: 6px; min-height: 30px; padding: 0 8px; border: 0; background: transparent; box-shadow: none; font-size: 12px; font-weight: 500; color: var(--secondary); }
+html:not(#star) .ros-screen-tools button:hover { color: var(--ink); }
+html:not(#star) .ros-screen-tools svg { width: 14px; height: 14px; }
+html:not(#star) .ros-screen:fullscreen .ros-screen-tools { display: none; }
+
+/* Header: event left, state and clock right, one row */
+html:not(#star) .ros-tv-head { display: flex; align-items: center; gap: 24px; padding: 4px 0 12px; border-bottom: 1.5px solid var(--ink); }
+html:not(#star) .ros-tv-event { flex: 1; min-width: 0; }
+html:not(#star) .ros-tv-event h1 { margin: 0; max-width: none; font-size: 23px; font-weight: 650; line-height: 1.15; letter-spacing: -.3px; color: var(--ink); }
+html:not(#star) .ros-tv-event p { margin: 3px 0 0; font-size: 13px; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:not(#star) .ros-tv-status { display: grid; justify-items: end; gap: 2px; font-size: 12.5px; color: var(--secondary); white-space: nowrap; }
+html:not(#star) .ros-tv-status b { font-weight: 600; color: var(--ink); }
+html:not(#star) .ros-tv-drift { font-weight: 600; }
+html:not(#star) .ros-tv-drift.is-on-time { color: var(--ink); }
+html:not(#star) .ros-tv-drift.is-late { color: var(--tv-late); }
+html:not(#star) .ros-tv-drift.is-early { color: var(--secondary); }
+html:not(#star) .ros-tv-clock { flex: none; padding-left: 20px; border-left: 1px solid var(--rule); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.5px; color: var(--ink); }
+html:not(#star) .ros-tv-day { font-size: .8em; font-weight: 400; color: var(--secondary); }
+html:not(#star) .ros-tv-error { margin: 8px 0 0; font-size: 13px; color: var(--tv-late); }
+
+/* Table: fixed grid, hairline separators, no zebra */
+html:not(#star) .ros-screen-table-wrap { overflow: auto; }
+html:not(#star) .ros-screen-table { width: 100%; min-width: 680px; border-collapse: collapse; table-layout: fixed; text-align: left; }
+html:not(#star) .ros-screen-table col.c-num { width: 56px; }
+html:not(#star) .ros-screen-table col.c-time { width: 128px; }
+html:not(#star) .ros-screen-table col.c-dur { width: 132px; }
+html:not(#star) .ros-screen-table col.c-title { width: auto; }
+html:not(#star) .ros-screen-table col.c-owner { width: 24%; }
+html:not(#star) .ros-screen-table th { height: 36px; padding: 0 14px; border-bottom: 1px solid var(--rule); background: transparent; font: 600 11px/1.3 var(--manifest-font); letter-spacing: .04em; color: var(--secondary); white-space: nowrap; }
+html:not(#star) .ros-screen-table td { padding: 15px 14px; border-bottom: 1px solid var(--rule); background: transparent; vertical-align: top; font-size: 13.5px; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+html:not(#star) .ros-screen-table tbody tr { background: transparent; }
+html:not(#star) .ros-screen-table td small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--secondary); }
+
+html:not(#star) .ros-tv-num { font-family: var(--manifest-font); font-size: 12.5px; color: var(--secondary); white-space: nowrap; }
+html:not(#star) .ros-tv-mark { display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+html:not(#star) .ros-tv-mark svg { width: 12px; height: 12px; stroke-width: 2.5; }
+html:not(#star) .ros-tv-time b { font-weight: 600; }
+html:not(#star) .ros-tv-dur small { white-space: nowrap; }
+html:not(#star) .ros-tv-dur small.is-over { color: var(--tv-late); font-weight: 600; }
+html:not(#star) .ros-tv-title strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+html:not(#star) .ros-tv-owner { color: var(--ink); }
+
+
+/* States: done recedes, live is marked, upcoming is neutral */
+html:not(#star) .ros-screen-table tr.is-done td, html:not(#star) .ros-screen-table tr.is-done td small { color: var(--secondary); }
+html:not(#star) .ros-screen-table tr.is-done .ros-tv-title strong { font-weight: 500; }
+html:not(#star) .ros-screen-table tr.is-live td { background: var(--tv-row-live); border-bottom-color: color-mix(in srgb, var(--tv-live) 45%, transparent); }
+html:not(#star) .ros-screen-table tr:has(+ tr.is-live) td { border-bottom-color: color-mix(in srgb, var(--tv-live) 45%, transparent); }
+html:not(#star) .ros-screen-table tr.is-live .ros-tv-mark { width: 8px; height: 8px; margin: 0 9px 0 3px; border-radius: 50%; background: var(--tv-live); vertical-align: 1px; }
+html:not(#star) .ros-screen-table tr.is-live .ros-tv-num { color: var(--ink); font-weight: 600; }
+html:not(#star) .ros-screen-table tr.is-live .ros-tv-title small { font-weight: 600; color: var(--ink); }
+html:not(#star) .ros-screen-table tr.is-live .ros-tv-dur small { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+html:not(#star) .ros-screen-table tr.is-live .ros-tv-dur small.is-over { color: var(--tv-late); }
+html:not(#star) .ros-tv-flag { color: var(--secondary); }
+
+html:not(#star) .ros-screen-pages { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--secondary); }
+html:not(#star) .ros-screen-pages button { min-height: 30px; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--ink); }
+html:not(#star) .ros-screen-pages button:disabled { opacity: .3; }
+html:not(#star) .ros-screen-pages svg { width: 16px; height: 16px; }
+html:not(#star) .ros-screen-empty { padding: 40px 12px; font-size: 15px; color: var(--secondary); }
+
+/* Wall displays: scale type proportionally, keep density */
+@media (min-width: 1800px) {
+  html:not(#star) .ros-screen { padding-inline: 40px; }
+  html:not(#star) .ros-screen-table td { font-size: 15px; padding-block: 12px; }
+  html:not(#star) .ros-tv-title strong { font-size: 16px; }
+  html:not(#star) .ros-tv-clock { font-size: 32px; }
+}
+@media (max-width: 850px) {
+  html:not(#star) .ros-screen { padding: 12px 14px; }
+  html:not(#star) .ros-tv-head { flex-wrap: wrap; gap: 10px 16px; }
+  html:not(#star) .ros-tv-event { flex-basis: 100%; }
+  html:not(#star) .ros-tv-event p { white-space: normal; }
+  html:not(#star) .ros-tv-status { justify-items: start; flex: 1; }
+  html:not(#star) .ros-tv-clock { font-size: 26px; }
+}
+
+/* TV mode: the display is the page; no duplicated module title or view switcher above it. */
+html:not(#star) .ros-focused .content-heading { display: none; }
+html:not(#star) .ros-screen-table .ros-tv-unit { font-size: 11.5px; font-weight: 400; color: var(--secondary); }
+
+/* On-air tag, broadcast style: red dot + LIVE, beside the active cue's title */
+html:not(#star) .ros-tv-onair { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; padding: 2px 7px 2px 6px; border-radius: 4px; background: var(--tv-live); color: #fff; font: 700 10.5px/1.3 var(--manifest-font); letter-spacing: .08em; vertical-align: 2px; }
+html:not(#star) .ros-tv-onair i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: ros-tv-onair 1.6s ease-in-out infinite; }
+@keyframes ros-tv-onair { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { html:not(#star) .ros-tv-onair i { animation: none; } }

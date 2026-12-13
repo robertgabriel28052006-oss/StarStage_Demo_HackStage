@@ -1,0 +1,308 @@
+/* EventPicker: selector custom de evenimente integrat în sistemul de design StarStage.
+   html:not(#star) și :root[data-theme=dark]:not(#star) asigură prioritatea față de straturile CSS moștenite. */
+
+html:not(#star) .event-picker {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+html:not(#star) .event-picker-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  transition: color 160ms var(--ease-out);
+}
+
+html:not(#star) .event-picker.is-open .event-picker-icon {
+  color: var(--star);
+}
+
+html:not(#star) .event-picker-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+html:not(#star) .event-picker-label {
+  display: block;
+  color: var(--secondary);
+  font: 600 10px/1.35 var(--manifest-font);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html:not(#star) .event-picker-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), box-shadow 180ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+html:not(#star) .event-picker-button:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 24%, transparent);
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  filter: none;
+}
+
+html:not(#star) .event-picker-button:active {
+  transform: scale(.99);
+}
+
+html:not(#star) .event-picker-button:focus-visible {
+  outline: 2px solid var(--star);
+  outline-offset: 2px;
+  border-color: var(--star);
+}
+
+html:not(#star) .event-picker-button[aria-expanded="true"] {
+  color: var(--ink);
+  border-color: var(--star);
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--star-tint);
+}
+
+html:not(#star) .event-picker-selected {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+}
+
+html:not(#star) .event-picker-arrow {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--secondary);
+  transition: transform 180ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+html:not(#star) .event-picker-button[aria-expanded="true"] .event-picker-arrow {
+  transform: rotate(180deg);
+  color: var(--star);
+}
+
+/* Dropdown panel */
+html:not(#star) .event-picker-listbox {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 80;
+  display: grid;
+  gap: 2px;
+  min-width: 100%;
+  width: max(100%, 310px);
+  max-width: min(380px, calc(100vw - 32px));
+  max-height: min(320px, 60dvh);
+  margin: 0;
+  padding: 5px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 14px 36px rgba(17, 18, 21, .14), 0 2px 8px rgba(17, 18, 21, .06);
+  animation: event-picker-in 140ms var(--ease-out) both;
+}
+
+html:not(#star) .event-picker-listbox:focus {
+  outline: none;
+}
+
+html:not(#star) .event-picker-listbox:focus-visible {
+  outline: 2px solid var(--star);
+  outline-offset: 2px;
+}
+
+@keyframes event-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+html:not(#star) .event-picker-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+html:not(#star) .event-picker-option-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+html:not(#star) .event-picker-option-title {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html:not(#star) .event-picker-option-meta {
+  color: var(--secondary);
+  font: 500 11px/1.3 var(--manifest-font);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html:not(#star) .event-picker-option-check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--star);
+}
+
+/* Hover state */
+html:not(#star) .event-picker-option:hover {
+  background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+}
+
+/* Selected state */
+html:not(#star) .event-picker-option[aria-selected="true"] {
+  background: var(--star-tint);
+}
+
+html:not(#star) .event-picker-option[aria-selected="true"] .event-picker-option-title {
+  font-weight: 650;
+}
+
+/* Keyboard / active focus state */
+html:not(#star) .event-picker-option.is-active {
+  background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  border-color: color-mix(in srgb, var(--star) 45%, transparent);
+}
+
+html:not(#star) .event-picker-option[aria-selected="true"].is-active,
+html:not(#star) .event-picker-option[aria-selected="true"]:hover {
+  background: color-mix(in srgb, var(--star) 18%, var(--paper));
+  border-color: color-mix(in srgb, var(--star) 50%, transparent);
+}
+
+/* Dark theme overrides */
+:root[data-theme=dark]:not(#star) .event-picker-button {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, .11);
+  color: var(--ink);
+}
+
+:root[data-theme=dark]:not(#star) .event-picker-button:hover {
+  background: color-mix(in srgb, var(--ink) 7%, var(--surface-2));
+  border-color: rgba(255, 255, 255, .24);
+  color: var(--ink);
+}
+
+:root[data-theme=dark]:not(#star) .event-picker-button[aria-expanded="true"] {
+  background: var(--surface-2);
+  border-color: var(--star);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px var(--star-tint);
+}
+
+:root[data-theme=dark]:not(#star) .event-picker-listbox {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, .12);
+  color: var(--ink);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .62), 0 0 0 1px rgba(255, 255, 255, .04);
+}
+
+:root[data-theme=dark]:not(#star) .event-picker-option {
+  color: var(--ink);
+}
+
+:root[data-theme=dark]:not(#star) .event-picker-option:hover {
+  background: rgba(255, 255, 255, .06);
+}
+
+:root[data-theme=dark]:not(#star) .event-picker-option[aria-selected="true"] {
+  background: var(--star-tint);
+}
+
+:root[data-theme=dark]:not(#star) .event-picker-option.is-active {
+  background: rgba(255, 255, 255, .08);
+  border-color: color-mix(in srgb, var(--star) 55%, transparent);
+}
+
+:root[data-theme=dark]:not(#star) .event-picker-option[aria-selected="true"].is-active,
+:root[data-theme=dark]:not(#star) .event-picker-option[aria-selected="true"]:hover {
+  background: color-mix(in srgb, var(--star) 22%, var(--surface-2));
+  border-color: color-mix(in srgb, var(--star) 60%, transparent);
+}
+
+@media (max-width: 700px) {
+  html:not(#star) .event-picker-button {
+    width: 100%;
+  }
+
+  html:not(#star) .event-picker-listbox {
+    width: min(320px, calc(100vw - 32px));
+    min-width: 0;
+  }
+
+  html:not(#star) .world-pickers > .event-picker:last-child .event-picker-listbox {
+    left: auto;
+    right: 0;
+    width: min(290px, calc(100% + 120px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(#star) .event-picker-listbox {
+    animation: none;
+  }
+}
+
+/* MY EVENTS sits centered above the event button. */
+html:not(#star) .world-pickers .event-picker-label { text-align: center; }

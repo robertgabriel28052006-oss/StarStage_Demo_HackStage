@@ -1,0 +1,206 @@
+:root {
+  --canvas: #f9f7f3;
+  --paper: #fff;
+  --ink: #1e2022;
+  --secondary: #505359;
+  --rule: #d6d6d2;
+  --signal: #856927;
+  --gutter: clamp(16px, 3.2vw, 72px);
+}
+:root[data-theme=dark] {
+  --canvas: #101010;
+  --paper: #191b1e;
+  --ink: #f4f4f4;
+  --secondary: #bdc1c9;
+  --rule: rgba(255,255,255,.08);
+  --signal: #dabe7e;
+}
+html:root, html:root body {
+  color: var(--ink);
+  background: var(--canvas);
+  font-variant-numeric: tabular-nums;
+}
+html:root header {
+  position: relative;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  backdrop-filter: none;
+}
+html:root header .shell, html:root .app-shell:not(.ros-focused) {
+  width: 100%; max-width: none; padding-inline: var(--gutter);
+}
+html:root header .shell { height: 62px; }
+html:root .brand { color: var(--ink); }
+html:root .brand svg { color: var(--signal); fill: currentColor; }
+html:root .app-shell:not(.ros-focused) { padding-top: 0; }
+html:root .workspace-toolbar { flex-wrap: wrap; padding-block: 18px; margin: 0; border-bottom: 1px solid var(--rule); }
+html:root .world-pickers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 100%; }
+html:root .event-picker, html:root .event-picker label { min-width: 0; }
+html:root .event-picker select { width: 100%; max-width: 100%; color: var(--ink); }
+html:root .event-picker label > span, html:root .eyebrow, html:root th {
+  color: var(--secondary); font-size: 10px; font-weight: 650; letter-spacing: .095em; text-transform: uppercase;
+}
+html:root .event-picker > svg { border: 0; background: transparent; padding: 3px; width: 21px; }
+html:root nav.role-switch { border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); }
+html:root .role-switch button[aria-pressed=true] { color: var(--paper); background: var(--ink); border-radius: 1px; }
+html:root :is(.content-panel,.workspace,.panel,.artist-party-card,.contact-book,.phantom-links,.brief-grid > *, .artist-home > section) {
+  border: 0; border-radius: 0; box-shadow: none; background: transparent; min-width: 0;
+}
+html:root .content-panel { padding: 0; }
+html:root .content-heading { display: flex; flex-wrap: wrap; justify-content: space-between; padding-block: 24px; border-bottom: 1px solid var(--ink); }
+html:root .content-heading h2 {
+  color: var(--ink); font-size: clamp(26px,2.4vw,38px); font-weight: 650; letter-spacing: -.035em; line-height: 1.05;
+}
+html:root :is(.section-intro,.roster-head,.contact-book-head,.party-heading,.rider-document-heading) {
+  padding-block: 15px; border-bottom: 1px solid var(--rule);
+}
+html:root :is(.brief-grid > *, .artist-home > section,.team-artist-row,.rider-paper) {
+  border-radius: 0; border-color: var(--rule); background: var(--paper); box-shadow: none;
+}
+html:root .section-intro h3 { color: var(--ink); letter-spacing: -.025em; }
+@media (max-width: 700px) {
+  html:root .workspace-toolbar { gap: 12px; }
+  html:root .world-pickers { width: 100%; gap: 12px; }
+  html:root .world-pickers .event-picker { flex-wrap: wrap; gap: 4px; }
+  html:root .world-pickers label { flex: 1 1 75%; }
+}
+html:root :is(.finance-card,.rider-document,.team-artist-row,.lineup-row,.support-row) {
+  border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; box-shadow: none;
+}
+html:root .finance-kicker { color: var(--secondary); letter-spacing: .095em; }
+@media (max-width: 760px) {
+  .finance, .finance-card, .finance-split, .settlement { grid-template-columns: minmax(0,1fr); }
+  .finance > *, .finance-card > *, .money-fields input { min-width: 0; max-width: 100%; }
+  .finance .ledger-row { grid-template-columns: minmax(0,1fr) auto 36px; }
+  .finance-tabs { flex-wrap: wrap; }
+  .finance { overflow-x: auto; }
+}
+
+/* The masthead carries venue and show date across every operating view. */
+html:root header { color: var(--ink); background: var(--paper); border-bottom: 1px solid var(--rule); }
+html:root header .shell { display: flex; gap: clamp(10px,2vw,28px); height: auto; min-height: 60px; }
+html:root header .brand, html:root header .icon-button { color: var(--ink); }
+html:root header .icon-button:hover { background: var(--canvas); }
+html:root header .brand svg { color: var(--signal); }
+.masthead-context { display: grid; min-width: 0; padding-inline-start: 18px; border-inline-start: 1px solid var(--rule); }
+.masthead-context strong { font-size: 13px; font-weight: 550; line-height: 1.25; }
+.masthead-context time, .lineup-when, .stage-hours, .ros-table time {
+  font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums;
+}
+.masthead-context time { color: var(--secondary); font-size: 11px; }
+html:root .header-actions { flex: none; }
+html:root .workspace-toolbar { padding-block: 12px; }
+html:root .content-heading { min-height: 68px; padding-block: 16px; border-bottom-color: var(--rule); }
+
+html:root .role-switch { flex-wrap: wrap; max-width: 100%; }
+html:root :is(.stage-board,.ros-table-scroll,.stage-track) { background-color: var(--paper); border-radius: 2px; }
+html:root .lineup-row { padding: 13px 12px; }
+html:root .lineup-row { padding: 13px 12px; }
+html:root .ros-state { background: transparent; padding-inline: 0; color: var(--ink); }
+html:root .stage-set { border-radius: 2px; border-inline-start-width: 3px; }
+html:root .section-intro h3, html:root .contact-book-head h3 { font-weight: 650; }
+html:root :is(.roster-head,.rider-document-heading,.party-heading) { border-bottom: 1px solid var(--rule); }
+html { overflow-anchor: none; }
+@media (max-width: 700px) {
+  html:root header .shell { padding-block: 6px; flex-wrap: wrap; }
+  .masthead-context { order: 3; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 6px 0 0; border: 0; border-top: 1px solid var(--rule); }
+  html:root .role-switch button span { overflow: visible; text-overflow: clip; }
+}
+
+/* Manifest fields use the same label and value hierarchy as the routing tables. */
+:root { --manifest-font: ui-monospace, Consolas, monospace; }
+html:root .masthead-context {
+  display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; padding: 0; border: 0;
+}
+.manifest-field {
+  display: grid; align-content: center; gap: 2px; min-width: 0;
+  padding-inline: clamp(10px,1.3vw,24px); border-inline-start: 1px solid var(--rule);
+}
+.manifest-field small, html:root :is(.sheet-masthead,.ledger-head,.finance-kicker,.headcount span,.event-picker label > span) {
+  color: var(--secondary); font: 600 10px/1.45 var(--manifest-font);
+  letter-spacing: .075em; text-transform: uppercase;
+}
+.manifest-field time { color: var(--ink); font-size: 13px; }
+html:root .stage-hours { color: var(--secondary); font: 12px/1.5 var(--manifest-font); }
+html:root .stage-lane > b {
+  justify-self: start; width: fit-content; max-width: 100%; padding: 3px 7px;
+  border: 1px solid var(--rule); border-inline-start: 2px solid var(--signal);
+  color: var(--ink); font: 600 11px/1.4 var(--manifest-font);
+}
+html:root .stage-track {
+  background: repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px calc(100% / var(--hours))) var(--paper);
+}
+html:root .headcount, html:root .finance-stats {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(135px,100%),1fr));
+  border-block: 1px solid var(--rule); border-radius: 0; gap: 0; background: var(--paper);
+}
+html:root :is(.headcount > div,.finance-stat) {
+  min-width: 0; padding: 14px; border: 0; border-inline-start: 1px solid var(--rule);
+  border-radius: 0; box-shadow: none; background: transparent;
+}
+html:root :is(.headcount strong,.finance-stat strong,.lineup-when b) { font-family: var(--manifest-font); }
+html:root .team-table th, html:root .ros-table th { font-family: var(--manifest-font); }
+html:root :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (max-width: 700px) {
+  html:root .masthead-context { display: grid; grid-template-columns: minmax(0,1fr) auto; border-top: 1px solid var(--rule); }
+  .manifest-field { padding-block: 5px; }
+  .manifest-field:first-child { padding-inline-start: 0; border: 0; }
+}
+
+html:root header .shell {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center; gap: clamp(10px,2vw,28px); padding-block: 10px;
+}
+.header-scope { min-width: 0; }
+.header-scope .world-pickers { width: min(100%,700px); }
+.header-scope .event-picker label { flex: 1; }
+html:root header .header-actions { grid-column: 3; gap: 4px; }
+html:root header .account-select {
+  width: auto; min-height: 38px; margin: 0; padding: 5px 8px; border: 1px solid var(--rule);
+  border-radius: 3px; background-color: var(--paper); color: var(--ink); font-weight: 600;
+}
+html:root .content-heading h2 { padding-inline: 0; border: 0; }
+html:root .stage-board { --lane-label: clamp(92px,12vw,160px); gap: 0; padding: 0; }
+html:root :is(.stage-hours,.stage-lane) {
+  grid-template-columns: var(--lane-label) repeat(var(--hours),minmax(0,1fr));
+  min-width: calc(var(--lane-label) + var(--hours) * 70px); gap: 0; border-bottom: 1px solid var(--rule);
+}
+html:root .stage-hours { padding-block: 6px; }
+html:root .stage-lane > b { margin-inline: 8px; border: 0; padding: 0; }
+html:root .stage-track { grid-column: 2 / -1; height: 46px; border-radius: 0; }
+html:root .stage-track .stage-set {
+  top: 0; bottom: 0; border: 1px solid var(--rule); border-radius: 0;
+  background: color-mix(in srgb,var(--ink) 6%,var(--paper)); box-shadow: none;
+}
+html:root .stage-set strong { color: var(--ink); }
+html:root .stage-set small { color: var(--secondary); font-family: var(--manifest-font); }
+html:root .stage-set:is(:hover,:focus-visible,.is-live) { border-color: var(--signal); }
+@media (max-width: 960px) {
+  html:root header .shell { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  html:root header .header-actions { grid-area: 1 / 2; }
+  .header-scope { grid-column: 1 / -1; grid-row: 2; padding-top: 8px; border-top: 1px solid var(--rule); }
+}
+@media (max-width: 400px) {
+  html:root header .shell { gap: 4px; }
+  html:root header .brand { font-size: 17px; gap: 4px; }
+  html:root header .brand svg { width: 18px; }
+  html:root header .header-actions { gap: 0; }
+}
+@media (max-width: 480px) {
+  html:root .content-heading > .talent-picker { max-width: 100%; min-width: 0; }
+}
+@media (max-width: 480px) {
+  .rider-paper .sheet-item-title, .rider-paper .sheet-item-title span {
+    min-width: 0; white-space: normal; overflow-wrap: anywhere;
+  }
+}
+
+.breakdown .manager-call { grid-column: 1 / -1; padding-block-start: 10px; border-top: 1px solid var(--rule); }
+.breakdown .manager-call a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 6px 0; color: var(--ink); text-decoration: none;
+}
+.breakdown .manager-call a span { display: grid; gap: 2px; }
+.breakdown .manager-call a small { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.breakdown .manager-call a svg { width: 18px; color: var(--signal); }
+.breakdown .manager-call a:hover strong { text-decoration: underline; }

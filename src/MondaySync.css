@@ -1,0 +1,50 @@
+/* monday.com finance sync: monochrome with the Star accent; the board mark is drawn in ink, not monday's brand colors. */
+html:not(#star) .monday { display: grid; gap: 14px; min-width: 0; margin-bottom: 22px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); }
+html:not(#star) .monday-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; align-items: center; gap: 14px 24px; }
+html:not(#star) .monday-board { display: flex; align-items: center; gap: 12px; min-width: 0; }
+html:not(#star) .monday-board > div { display: grid; gap: 1px; min-width: 0; }
+html:not(#star) .monday-board small, html:not(#star) .monday-sync small { color: var(--secondary); font: 600 10px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .075em; text-transform: uppercase; }
+html:not(#star) .monday-board strong { color: var(--ink); font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+html:not(#star) .monday-board span:not(.monday-mark) { color: var(--secondary); font-size: 12px; }
+html:not(#star) .monday-mark { display: inline-flex; align-items: flex-end; gap: 3px; flex: none; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; }
+html:not(#star) .monday-mark i { display: block; width: 6px; height: 12px; border-radius: 3px; background: var(--ink); transform: rotate(18deg); }
+html:not(#star) .monday-mark i:last-child { height: 6px; transform: none; background: var(--star); }
+html:not(#star) .monday-sync { display: grid; justify-items: start; gap: 4px; }
+html:not(#star) .monday-state { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
+html:not(#star) .monday-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+html:not(#star) .monday-state.is-synced { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+html:not(#star) .monday-state.is-pending, html:not(#star) .monday-state.is-busy { color: var(--ink); background: var(--star-tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--star) 40%, transparent); }
+html:not(#star) .monday-state.is-pending::before, html:not(#star) .monday-state.is-busy::before { background: var(--star); }
+html:not(#star) .monday-state.is-local { color: var(--secondary); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+html:not(#star) .monday-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+html:not(#star) .monday-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 12px; }
+html:not(#star) .monday-actions svg { width: 15px; height: 15px; }
+html:not(#star) .monday-actions .is-spinning { animation: monday-spin 900ms linear infinite; }
+@keyframes monday-spin { to { transform: rotate(360deg); } }
+html:not(#star) .monday-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); margin: 0; border-top: 1px solid var(--rule); }
+html:not(#star) .monday-map > div { display: grid; gap: 2px; padding: 10px 12px 0 0; }
+html:not(#star) .monday-map dt { color: var(--ink); font-size: 12px; font-weight: 650; }
+html:not(#star) .monday-map dt::before { content: "↔ "; color: var(--star); }
+html:not(#star) .monday-map dd { margin: 0; color: var(--secondary); font-size: 12px; }
+html:not(#star) .monday-pending { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+html:not(#star) .monday-pending li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 12px; animation: star-settle 200ms var(--ease-out) both; }
+html:not(#star) .monday-pending li:last-child { border-bottom: 0; }
+html:not(#star) .monday-pending b { color: var(--secondary); font: 600 10px/1.8 ui-monospace, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; }
+html:not(#star) .monday-pending span { color: var(--ink); font-variant-numeric: tabular-nums; }
+html:not(#star) .monday-note { margin: 0; color: var(--secondary); font-size: 12px; animation: star-settle 200ms var(--ease-out) both; }
+/* Finance-owned artist budget envelope, read by Lineup & Buget. */
+html:not(#star) .finance-envelope { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); margin: 4px 0 18px; border-block: 1px solid var(--rule); background: var(--paper); }
+html:not(#star) .finance-envelope > div { display: grid; gap: 4px; min-width: 0; padding: 14px 16px; border-inline-start: 1px solid var(--rule); }
+html:not(#star) .finance-envelope > div:first-child { border-inline-start: 2px solid var(--star); }
+html:not(#star) .finance-envelope small { color: var(--secondary); font: 600 10px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .075em; text-transform: uppercase; }
+html:not(#star) .finance-envelope strong { color: var(--ink); font: 600 20px/1.2 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; transition: color 200ms var(--ease-out); }
+html:not(#star) .finance-envelope span { color: var(--secondary); font-size: 12px; }
+html:not(#star) .finance-envelope .is-over strong { color: #b4233c; }
+html[data-theme=dark]:not(#star) .finance-envelope .is-over strong { color: #f0a3b0; }
+
+@media (max-width: 960px) {
+  html:not(#star) .monday-head { grid-template-columns: minmax(0, 1fr); }
+  html:not(#star) .monday-actions { justify-content: flex-start; }
+  html:not(#star) .monday-pending li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { html:not(#star) .monday-actions .is-spinning { animation: none; } }

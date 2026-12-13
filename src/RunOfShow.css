@@ -1,0 +1,242 @@
+.ros { color:#575757; }
+/* Run of Show editor: live console on top, planning bar, dense cue table. Colors come from the shared tokens, so both themes follow. */
+.ros { --ros-late: #a4483f; --ros-line: var(--rule, #e3e3e3); color: var(--ink, #363636); }
+:root[data-theme=dark] .ros { --ros-late: #e08b7f; }
+.ros time { font-variant-numeric: tabular-nums; }
+
+/* Live execution */
+.ros-console { display:grid; grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr) auto; align-items:center; gap:22px; padding:12px 12px 12px 18px; margin-bottom:12px; border:1px solid var(--ros-line); border-radius:12px; background:var(--paper, #fff); transition:border-color .2s var(--ease-out, ease), background-color .2s var(--ease-out, ease); }
+.ros-console.is-live { border-color:var(--star); background:linear-gradient(var(--star-tint), var(--star-tint)), var(--paper, #fff); }
+.ros-console-now, .ros-console-next { display:grid; gap:2px; min-width:0; }
+.ros-console-label { font-size:11px; color:var(--secondary); }
+.ros-console.is-live .ros-console-now .ros-console-label { color:var(--star); font-weight:650; }
+.ros-console strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:15px; font-weight:600; color:var(--ink); }
+.ros-console-now strong { font-size:17px; letter-spacing:-.2px; }
+.ros-console-number { margin-right:8px; font-family:var(--manifest-font); font-size:.8em; font-weight:500; color:var(--secondary); }
+.ros-console small { font-size:12px; color:var(--secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ros-console-timer { display:grid; justify-items:center; padding:0 18px; border-inline:1px solid var(--ros-line); }
+.ros-console-timer strong { font-size:24px; font-weight:550; font-variant-numeric:tabular-nums; letter-spacing:-.5px; }
+.ros-console-timer.is-over strong, .ros-console-timer.is-over small { color:var(--ros-late); }
+.ros-console-actions { display:flex; align-items:center; gap:8px; }
+.ros-console-actions button { min-height:40px; font-size:13px; white-space:nowrap; }
+.ros .ros-go { min-width:132px; justify-content:center; font-weight:650; background:var(--ink); border-color:var(--ink); color:var(--paper, #fff); }
+.ros .ros-go:hover { background:var(--star); border-color:var(--star); color:#111215; }
+.ros-icon { width:40px; padding:0; justify-content:center; }
+.ros-shift { display:flex; gap:2px; padding:2px; border:1px solid var(--ros-line); border-radius:10px; }
+.ros .ros-shift button { min-height:34px; padding:0 10px; border:0; background:transparent; font-weight:600; color:var(--secondary); font-variant-numeric:tabular-nums; }
+.ros .ros-shift button:hover { background:var(--star-tint); color:var(--ink); }
+
+/* Planning */
+.ros-plan { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:10px; }
+.ros-plan-title { min-width:0; }
+.ros-plan-title h3 { margin:0; font-size:15px; font-weight:600; letter-spacing:-.1px; color:var(--ink); text-transform:none; }
+.ros-plan-title p { display:flex; flex-wrap:wrap; gap:4px 14px; margin:2px 0 0; font-size:12px; color:var(--secondary); }
+.ros-plan-actions { display:flex; gap:6px; flex:none; }
+.ros-plan-actions button { min-height:36px; font-size:13px; }
+.ros-warning { display:flex; align-items:center; gap:8px; margin:0 0 10px; padding:8px 12px; border:1px solid color-mix(in srgb, var(--ros-late) 35%, transparent); border-radius:10px; font-size:12px; color:var(--ros-late); }
+.ros-warning svg { width:14px; height:14px; flex:none; }
+
+/* Rundown table: production grid. 13px type, 44-52px rows, hairline separators, sticky header,
+   text-only status. LIVE = discreet red (same as the TV display) with a full-row tint; NEXT = StarStage gold; QUEUED neutral; DONE subdued. */
+.ros { --ros-live: #c8323c; --ros-live-row: color-mix(in srgb, var(--ros-live) 6%, var(--paper, #fff)); --ros-next: color-mix(in srgb, var(--star) 78%, var(--ink)); --ros-sep: color-mix(in srgb, var(--ink) 9%, transparent); --ros-head-sep: color-mix(in srgb, var(--ink) 16%, transparent); }
+:root[data-theme=dark] .ros { --ros-live: #ef5a63; --ros-live-row: color-mix(in srgb, var(--ros-live) 11%, var(--paper, #151515)); --ros-next: var(--star); --ros-sep: color-mix(in srgb, var(--ink) 11%, transparent); --ros-head-sep: color-mix(in srgb, var(--ink) 20%, transparent); }
+
+.ros-table-scroll { width:100%; overflow:auto; max-height:72dvh; border:1px solid var(--ros-line); scrollbar-width:thin; overscroll-behavior:contain; }
+.ros-table { min-width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; text-align:left; font-size:13px; line-height:1.4; }
+.ros-table caption, .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* Header: sticky, monospace caps, one stronger rule under it, faint column dividers that carry the resize handle. */
+.ros-table th { position:sticky; top:0; z-index:3; height:34px; padding:0 10px; background:var(--canvas, #f3f3f3); border-bottom:1px solid var(--ros-head-sep); color:var(--secondary); font:600 10.5px/1 var(--manifest-font); letter-spacing:.07em; text-transform:uppercase; white-space:nowrap; vertical-align:middle; }
+.ros-table th + th { box-shadow:inset 1px 0 0 var(--ros-sep); }
+.ros-th-label { display:block; overflow:hidden; text-overflow:ellipsis; }
+.ros-resize { position:absolute; top:0; right:-4px; z-index:1; width:8px; height:100%; cursor:col-resize; touch-action:none; outline:none; }
+.ros-resize::after { content:""; position:absolute; top:8px; bottom:8px; left:3.5px; width:1px; background:transparent; transition:background-color 180ms var(--ease-out, ease); }
+.ros-resize:hover::after, .ros-resize:focus-visible::after, body.is-resizing .ros-resize:active::after { background:var(--star); width:2px; left:3px; }
+body.is-resizing { cursor:col-resize; user-select:none; }
+
+/* Body cells */
+.ros-table td { height:48px; padding:7px 10px; vertical-align:middle; border-bottom:1px solid var(--ros-sep); background:var(--paper, #fff); overflow:hidden; transition:background-color 200ms var(--ease-out, ease), color 200ms var(--ease-out, ease); }
+.ros-table tbody tr:last-child td { border-bottom:0; }
+.ros-row:hover td { background:color-mix(in srgb, var(--ink) 2.5%, var(--paper, #fff)); }
+.ros-table small { display:block; margin:1px 0 0; font-size:11px; line-height:1.3; color:var(--secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* Status: LIVE filled, NEXT outlined gold, DONE checked and quiet, QUEUED plain text. */
+.ros-op { display:inline-flex; align-items:center; gap:5px; font:700 10.5px/1 var(--manifest-font); letter-spacing:.06em; white-space:nowrap; color:var(--secondary); }
+.ros-op.is-live { padding:4px 7px 4px 6px; border-radius:3px; background:var(--ros-live); color:var(--paper, #fff); }
+.ros-op.is-live::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; animation:ros-pulse 1.6s var(--ease-out, ease) infinite; }
+.ros-op.is-next { padding:3px 6px; border:1px solid color-mix(in srgb, var(--star) 60%, transparent); border-radius:3px; background:color-mix(in srgb, var(--star) 14%, transparent); color:var(--ros-next); }
+.ros-op.is-queued { font-weight:500; }
+.ros-op.is-done { font-weight:500; color:color-mix(in srgb, var(--secondary) 80%, transparent); }
+.ros-op.is-done::before { content:"✓"; font-size:11px; }
+@keyframes ros-pulse { 50% { opacity:.35; } }
+@media (prefers-reduced-motion: reduce) { .ros-op.is-live::before { animation:none; } }
+
+.ros-cue-cell { white-space:nowrap; }
+.ros .ros-expand { display:inline-flex; vertical-align:middle; width:20px; height:20px; min-height:0; margin:0 2px 0 -6px; padding:0; align-items:center; justify-content:center; border:0; background:transparent; color:var(--secondary); border-radius:4px; }
+.ros .ros-expand:hover { background:color-mix(in srgb, var(--ink) 6%, transparent); color:var(--ink); }
+.ros .ros-expand svg { width:13px; height:13px; transition:transform 200ms var(--ease-out, ease); }
+.ros .ros-expand[aria-expanded=true] svg { transform:rotate(90deg); }
+.ros-number { display:inline-flex; align-items:center; vertical-align:middle; font:600 12px/1 var(--manifest-font); font-variant-numeric:tabular-nums; color:var(--ink); }
+.ros-cue-color { width:6px; height:6px; margin-right:6px; border-radius:1px; }
+
+.ros-time { font-variant-numeric:tabular-nums; }
+.ros-start { display:flex; align-items:baseline; gap:6px; white-space:nowrap; font-weight:600; color:var(--ink); }
+.ros-day { font-size:10.5px; font-weight:500; color:var(--secondary); }
+.ros-fixed { font:600 9.5px/1 var(--manifest-font); letter-spacing:.06em; text-decoration:none; color:var(--secondary); padding:2px 3px; border:1px solid var(--ros-sep); border-radius:2px; cursor:help; }
+.ros-time .ros-delay, .ros-delay, .ros-time .ros-conflict { color:var(--ros-late); font-weight:600; }
+.ros-time .ros-gap { color:var(--secondary); }
+.ros-duration { font-variant-numeric:tabular-nums; color:var(--secondary); }
+.ros-segment strong { display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink); }
+.ros-title .ros-inline { font-weight:600; color:var(--ink); }
+.ros-owner .ros-inline.is-unassigned { color:var(--ros-late); }
+
+/* Inline editing: the value is the control. Hover reveals it; focus shows a gold ring. */
+html:not(#star) .ros-table .ros-inline { display:block; width:100%; min-height:0; margin:-3px -5px; padding:3px 5px; box-sizing:content-box; max-width:100%; border:0; border-radius:3px; background:transparent; color:inherit; font:inherit; font-weight:inherit; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:text; box-shadow:none; transform:none; }
+html:not(#star) .ros-table button.ros-inline:hover { background:color-mix(in srgb, var(--ink) 5%, transparent); }
+html:not(#star) .ros-table .ros-inline:focus-visible { outline:2px solid color-mix(in srgb, var(--star) 70%, transparent); outline-offset:0; }
+html:not(#star) .ros-table .ros-inline.is-static { cursor:default; }
+.ros-placeholder { color:color-mix(in srgb, var(--secondary) 80%, transparent); font-weight:400; }
+html:not(#star) .ros-table .ros-inline-field { display:block; width:100%; margin:-4px -6px; padding:3px 5px; box-sizing:content-box; border:1px solid var(--star); border-radius:3px; background:var(--paper, #fff); color:var(--ink); font:inherit; line-height:1.4; resize:vertical; box-shadow:0 0 0 3px color-mix(in srgb, var(--star) 22%, transparent); }
+/* Notes clamp to two lines; an expanded row shows them whole. */
+html:not(#star) .ros-table .ros-notes .ros-inline { white-space:pre-wrap; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; color:color-mix(in srgb, var(--ink) 82%, transparent); font-size:12.5px; }
+html:not(#star) .ros-table .is-open .ros-notes .ros-inline { -webkit-line-clamp:unset; line-clamp:none; display:block; }
+.ros-table tr.is-open td { vertical-align:top; }
+
+/* Responsible: name above, role as a quiet select under it. */
+html:not(#star) .ros-table select.ros-role { display:block; width:auto; field-sizing:content; max-width:100%; min-height:0; height:auto; margin:2px 0 0 -5px; padding:1px 18px 1px 4px; border:1px solid transparent; border-radius:3px; background-color:transparent; font-size:11px; line-height:1.3; color:var(--secondary); box-shadow:none; }
+html:not(#star) .ros-table select.ros-role:hover { border-color:var(--field-line, var(--ros-sep)); }
+html:not(#star) .ros-table select.ros-role:focus-visible { border-color:var(--field-line-focus, var(--ink)); box-shadow:0 0 0 3px var(--field-ring, transparent); }
+
+/* Status rows */
+.ros-row.is-live td { background:var(--ros-live-row); box-shadow:inset 0 1px 0 color-mix(in srgb, var(--ros-live) 32%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ros-live) 32%, transparent); }
+.ros-row.is-live:hover td { background:var(--ros-live-row); }
+.ros-row.is-live .ros-number { color:var(--ros-live); }
+.ros-row.is-next .ros-number { color:var(--ros-next); }
+.ros-row.is-done td, .ros-row.is-done .ros-start, .ros-row.is-done .ros-segment strong, .ros-row.is-done .ros-title .ros-inline, .ros-row.is-done .ros-number { color:color-mix(in srgb, var(--ink) 52%, transparent); }
+.ros-row.is-done .ros-start, .ros-row.is-done .ros-title .ros-inline { font-weight:500; }
+.ros-row.is-done .ros-cue-color { opacity:.4; }
+.ros-row.is-delayed .ros-start time, .ros-row.is-clash .ros-start time { color:var(--ros-late); }
+.ros-table tr.ros-highlight:not(.is-live) td { background:color-mix(in srgb, var(--star) 12%, var(--paper, #fff)); }
+
+/* Row actions: quiet until the row is hovered or focused. */
+.ros-table td.ros-actions-cell { padding:4px 6px; white-space:nowrap; }
+.ros-row-actions { display:flex; justify-content:flex-end; gap:1px; opacity:.3; transition:opacity 180ms var(--ease-out, ease); }
+.ros-row:hover .ros-row-actions, .ros-row:focus-within .ros-row-actions { opacity:1; }
+.ros .ros-row-actions button { width:28px; min-height:28px; padding:0; justify-content:center; border:0; background:transparent; color:var(--secondary); border-radius:4px; }
+.ros .ros-row-actions button:hover:not(:disabled) { background:var(--star-tint); color:var(--ink); }
+.ros-row-actions svg { width:13px; height:13px; }
+.ros .ros-highlight-toggle[aria-pressed=true] { color:var(--star); }
+@media (hover: none) { .ros-row-actions { opacity:1; } }
+
+/* Expanded detail row */
+.ros-table tr.ros-detail td { height:auto; padding:10px 14px 12px 96px; background:var(--canvas, #f7f7f7); }
+.ros-detail dl { display:flex; flex-wrap:wrap; gap:8px 28px; margin:0; }
+.ros-detail dl > div { display:grid; gap:2px; max-width:60ch; }
+.ros-detail dt { font:600 9.5px/1.3 var(--manifest-font); letter-spacing:.07em; text-transform:uppercase; color:var(--secondary); }
+.ros-detail dd { margin:0; font-size:12px; white-space:pre-wrap; font-variant-numeric:tabular-nums; }
+
+/* LIVE console follows the table: red, not gold. */
+.ros-console.is-live { border-color:color-mix(in srgb, var(--ros-live) 45%, transparent); background:var(--ros-live-row); }
+.ros-console.is-live .ros-console-now .ros-console-label { color:var(--ros-live); font-family:var(--manifest-font); letter-spacing:.08em; }
+.ros-warning.is-conflict { border-color:color-mix(in srgb, var(--ros-late) 55%, transparent); background:color-mix(in srgb, var(--ros-late) 6%, transparent); }
+
+.ros-helper { font-size:11px; color:#9d9d9d; line-height:1.7; margin:12px 0 0; }
+.ros button:disabled,.ros-dialog button:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+dialog.ros-dialog { width:min(660px,94vw); max-height:88dvh; padding:26px; }
+.ros-form { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.ros-form label { font-size:12px; }
+.ros-form input,.ros-form select,.ros-form textarea { width:100%; margin-top:5px; padding:10px; font-size:14px; }
+.ros-form .ros-color { display:flex; align-items:center; justify-content:space-between; gap:12px; align-self:end; min-height:42px; }
+.ros-form .ros-check { display:flex; align-items:center; gap:10px; align-self:end; min-height:42px; font-size:13px; color:var(--ink); cursor:pointer; }
+.ros-form .ros-check input[type=checkbox] { flex:none; width:18px; height:18px; margin:0; padding:0; }
+.ros-form .ros-color input[type=color] { flex:none; width:44px; height:30px; margin:0; padding:2px; border:1px solid var(--ros-line); border-radius:6px; background:transparent; cursor:pointer; }
+.ros-form input[readonly] { opacity:.55; }
+.ros-form h3 { margin:5px 0 0; font-size:12px; text-transform:none; letter-spacing:0; }
+.ros-span { grid-column:1/-1; }
+.ros-form-actions { display:flex; gap:8px; flex-wrap:wrap; padding-top:5px; }
+.ros-form-error { color:#a45568; font-size:12px; }
+.ros-column-setting { display:flex; align-items:center; gap:9px; }
+.ros-column-setting input[type=checkbox] { width:18px; height:18px; margin:0; flex:none; }
+.ros-column-setting input { margin:0; }
+.ros-column-setting button { flex:none; }
+.ros-form .ros-helper { margin:0; align-self:center; }
+@media(max-width:1100px) { .ros-console { grid-template-columns:minmax(0,1fr) auto; } .ros-console-next { grid-column:1; } .ros-console-actions { grid-column:1/-1; justify-content:flex-end; } }
+@media(max-width:850px) { .ros-plan { align-items:flex-start; flex-direction:column; } .ros-plan-actions { width:100%; flex-wrap:wrap; } .ros .ros-plan-actions > button { flex:1 1 auto; white-space:nowrap; } .ros-table-scroll { max-height:65dvh; } .ros .ros-row-actions button { width:40px; min-height:40px; } }
+@media(max-width:500px) { .ros-console { grid-template-columns:1fr; gap:12px; padding:14px; } .ros-console-timer { justify-items:start; padding:0; border:0; } .ros-console-actions { flex-wrap:wrap; } .ros-console-actions .ros-go { flex:1; } .ros-form { grid-template-columns:1fr; } .ros-span { grid-column:auto; } .ros-form input,.ros-form textarea,.ros-form select { font-size:16px; } .ros-form-actions button { flex:1; } }
+/* TV screen: event title centered, clock on the right */
+@media (min-width:901px) {
+}
+
+/* Next: a small centered card, hairline border, three lines */
+.ros-console .ros-next-card { justify-items:center; align-content:center; gap:3px; min-width:150px; padding:8px 18px; border:1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius:8px; text-align:center; }
+.ros-next-label { font-size:11px; color:var(--secondary); }
+.ros-console .ros-next-name { max-width:100%; font-size:15px; font-weight:550; color:var(--ink); }
+.ros-next-time { font-size:13px; font-weight:500; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+.ros-next-day { font-weight:400; color:var(--secondary); }
+.ros-next-card.is-late .ros-next-time, .ros-next-delay { color:var(--ros-late); }
+
+/* Wide screens: Urmează sits last, in the top-right corner right after GO; tighter card. */
+@media(min-width:1101px) {
+  .ros-console { grid-template-columns:minmax(0,1fr) auto auto auto; gap:18px; }
+  .ros-console .ros-console-next { order:4; }
+  .ros-console-actions { justify-content:flex-end; }
+}
+.ros-console .ros-next-card { gap:1px; min-width:168px; padding:5px 20px; border-radius:6px; }
+.ros-next-label { font-size:10px; line-height:1.3; }
+.ros-console .ros-next-name { font-size:14px; line-height:1.25; }
+.ros-next-time { font-size:12px; line-height:1.3; }
+
+/* Reference pass: sans header, boxed cue numbers, monospace clock, planned time struck under a shifted start. */
+.ros-table th { font:600 11px/1 inherit; font-family:inherit; letter-spacing:.04em; color:color-mix(in srgb, var(--ink) 62%, transparent); }
+html:root .ros-table th { font-family:inherit; }
+.ros-number { padding:4px 6px; border:1px solid var(--ros-sep); border-radius:3px; background:var(--canvas, #f5f5f5); font-size:11.5px; }
+.ros-row.is-live .ros-number { background:var(--ink); border-color:var(--ink); color:var(--paper, #fff); }
+.ros-row.is-next .ros-number { border-color:color-mix(in srgb, var(--star) 45%, transparent); }
+.ros-cue-color { margin-right:6px; }
+.ros-start time, .ros-planned, .ros-duration .ros-inline { font-family:var(--manifest-font); font-variant-numeric:tabular-nums; }
+.ros-start time { font-size:12.5px; }
+.ros-duration .ros-inline { font-size:12px; }
+.ros-time .ros-planned { color:var(--secondary); font-size:10.5px; }
+.ros-row.is-delayed .ros-start time { color:var(--ros-late); }
+.ros-row.is-next td { background:color-mix(in srgb, var(--star) 5%, var(--paper, #fff)); }
+.ros-row.is-done .ros-title .ros-inline { text-decoration:line-through; text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent); }
+html:not(#star) .ros .ros-expand { background:transparent; border:0; box-shadow:none; }
+html:not(#star) .ros .ros-expand:hover { background:color-mix(in srgb, var(--ink) 7%, transparent); }
+/* The last column absorbs spare width, so every sized column keeps exactly the width it was given. */
+.ros-table td.ros-actions-cell { min-width:136px; }
+.ros-table td.ros-fill { padding:0; }
+
+/* Scale-up (user feedback "too small"): 14px body, 58px rows, larger header, status, clock and notes. */
+.ros-table { font-size:14px; line-height:1.45; }
+.ros-table th { height:44px; padding:0 12px; font-size:12px; }
+.ros-table td { height:58px; padding:9px 12px; }
+.ros-table small { font-size:12px; }
+.ros-op { font-size:11.5px; }
+.ros-op.is-live { padding:5px 9px 5px 8px; }
+.ros-op.is-next { padding:4px 8px; }
+.ros-op.is-live::before { width:7px; height:7px; }
+.ros-number { padding:5px 8px; font-size:13px; }
+.ros-start time { font-size:14px; }
+.ros-fixed { font-size:10px; padding:2px 4px; }
+.ros-time .ros-planned { font-size:12px; }
+.ros-duration .ros-inline { font-size:13.5px; }
+html:not(#star) .ros-table .ros-notes .ros-inline { font-size:13.5px; }
+html:not(#star) .ros-table select.ros-role { font-size:12.5px; }
+.ros .ros-expand { width:24px; height:24px; }
+.ros .ros-expand svg { width:15px; height:15px; }
+.ros .ros-row-actions button { width:30px; min-height:32px; }
+.ros-row-actions svg { width:15px; height:15px; }
+.ros-table tr.ros-detail td { padding:12px 16px 14px 110px; }
+.ros-detail dt { font-size:10.5px; }
+.ros-detail dd { font-size:13.5px; }
+
+/* Urmează must read at a glance from the desk: name 20px, time 16px. Still three centered lines, hairline border. */
+.ros-console .ros-next-card { gap:3px; min-width:220px; padding:10px 26px; border-color:color-mix(in srgb, var(--star) 55%, transparent); }
+.ros-next-label { font-size:12px; font-weight:600; letter-spacing:.02em; color:var(--ros-next, var(--secondary)); }
+.ros-console .ros-next-name { font-size:20px; font-weight:650; line-height:1.2; letter-spacing:-.2px; }
+.ros-next-time { font-size:16px; font-weight:600; line-height:1.25; font-family:var(--manifest-font); }:root[data-theme=dark]:not(#star) .ros .ros-expand { background:transparent; border:0; box-shadow:none; }
+:root[data-theme=dark]:not(#star) .ros .ros-expand:hover { background:color-mix(in srgb, var(--ink) 9%, transparent); }
+/* Desktop: never a horizontal scrollbar; the table is held to its box. */
+.ros-table-scroll.is-fit { overflow-x:hidden; }
+.ros-table th { user-select:none; }
+html:not(#star) .ros-table .ros-title .ros-inline { white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; }

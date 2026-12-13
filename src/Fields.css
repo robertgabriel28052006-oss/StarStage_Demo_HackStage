@@ -1,0 +1,29 @@
+/* Select fields and dropdown triggers: visible at rest, clearer on hover, unmistakable on keyboard focus.
+   Loaded last; built on --ink so Light and Dark follow automatically. One border width (1px), one radius per control. */
+html:root:not(#star) {
+  --field-line: color-mix(in srgb, var(--ink) 24%, transparent);
+  --field-line-hover: color-mix(in srgb, var(--ink) 42%, transparent);
+  --field-line-focus: color-mix(in srgb, var(--ink) 70%, transparent);
+  --field-ring: color-mix(in srgb, var(--star) 32%, transparent);
+}
+html[data-theme=dark]:root:not(#star) {
+  --field-line: color-mix(in srgb, var(--ink) 26%, transparent);
+  --field-line-hover: color-mix(in srgb, var(--ink) 46%, transparent);
+  --field-ring: color-mix(in srgb, var(--star) 40%, transparent);
+}
+
+html:root:not(#star) :is(select, .event-picker-button):not(:where(.event-picker select)) {
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  transition: border-color 200ms var(--ease-out, ease), box-shadow 200ms var(--ease-out, ease), background-color 200ms var(--ease-out, ease);
+}
+html:root:not(#star) :is(select, .event-picker-button):not(:where(.event-picker select, :disabled)):hover {
+  border-color: var(--field-line-hover);
+}
+html:root:not(#star) .event-picker-button[aria-expanded="true"] { border-color: var(--field-line-focus); }
+html:root:not(#star) :is(select, .event-picker-button):not(:where(.event-picker select)):focus-visible {
+  outline: none;
+  border-color: var(--field-line-focus);
+  box-shadow: 0 0 0 3px var(--field-ring);
+}
+html:root:not(#star) select:disabled { opacity: .55; cursor: not-allowed; }

@@ -1,0 +1,60 @@
+/* Team page: compact workforce view. Scoped under .team-page and prefixed to win over the shared layers. */
+html:not(#star) .team-page { display:grid; gap:0; }
+
+/* Event-wide totals: one slim strip with its scope written on it */
+html:not(#star) .team-stats { display:flex; align-items:stretch; margin:14px 0 4px; border-block:1px solid var(--rule); }
+html:not(#star) .team-stats-scope { display:grid; align-content:center; gap:1px; flex:none; margin:0; padding:6px 16px 6px 0; font-size:12px; font-weight:600; color:var(--ink); }
+html:not(#star) .team-stats-scope span { font-size:11px; font-weight:400; color:var(--secondary); }
+html:not(#star) .team-page .headcount { flex:1; margin:0; border:0; grid-template-columns:repeat(5, minmax(0, 1fr)); background:transparent; }
+html:not(#star) .team-page .headcount > div { display:flex; align-items:baseline; gap:8px; padding:9px 14px; border-radius:0; background:transparent; }
+html:not(#star) .team-page .headcount strong { font-size:18px; line-height:1.1; }
+html:not(#star) .team-page .headcount span { font-size:9.5px; }
+
+/* Section heads: title plus an info tip, no paragraph */
+html:not(#star) .team-page .roster-head { display:flex; align-items:center; gap:6px; margin:0; padding:16px 0 8px; border:0; }
+html:not(#star) .team-page .roster-head h3 { margin:0; font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+html:not(#star) .team-page .roster-head > button { margin-left:auto; min-height:32px; padding:0 12px; font-size:12.5px; }
+html:not(#star) .team-page .team-list { gap:10px; }
+html:not(#star) .team-page .team-artist-row { min-height:0; padding:10px 14px; }
+html:not(#star) .team-page .team-artist-name strong { font-size:14px; }
+
+/* Event teams: rows, not cards. Coordinator call is one tap away. */
+html:not(#star) .team-page .roster-event { margin-top:18px; padding-top:0; border-top:0; }
+html:not(#star) .event-teams { margin:0; padding:0; list-style:none; border-block:1px solid var(--rule); }
+html:not(#star) .event-team { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, auto) 32px; align-items:center; gap:4px 18px; min-height:48px; padding:6px 4px 6px 14px; background:var(--paper); }
+html:not(#star) .event-team + .event-team { border-top:1px solid var(--rule); }
+html:not(#star) .event-team-name { display:flex; align-items:baseline; gap:12px; min-width:0; }
+html:not(#star) .event-team-name strong { flex:none; font-size:13.5px; font-weight:600; color:var(--ink); }
+html:not(#star) .event-team-name small { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; color:var(--secondary); }
+html:not(#star) .event-team-contact { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 10px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:13px; white-space:nowrap; }
+html:not(#star) a.event-team-contact:hover, html:not(#star) a.event-team-contact:focus-visible { background:var(--star-tint); }
+html:not(#star) .event-team-contact svg { width:14px; height:14px; color:var(--star); }
+html:not(#star) .event-team-contact b { font-weight:600; }
+html:not(#star) .event-team-contact span, html:not(#star) .event-team-contact small { color:var(--secondary); font-variant-numeric:tabular-nums; }
+/* Edit stays out of the way until the row is pointed at or focused */
+html:not(#star) .event-team > button.flat { width:32px; min-width:0; min-height:32px; padding:0; justify-content:center; opacity:0; transition:opacity .15s var(--ease-out, ease); }
+html:not(#star) .event-team:hover > button.flat, html:not(#star) .event-team:focus-within > button.flat { opacity:1; }
+html:not(#star) .event-team > button.flat svg { width:14px; height:14px; }
+@media (hover:none) { html:not(#star) .event-team > button.flat { opacity:1; } }
+
+/* Artist selector in the page heading */
+html:not(#star) .artist-picker { gap:2px; }
+html:not(#star) .artist-picker label { position:relative; display:flex; align-items:center; }
+html:not(#star) .artist-picker label svg { position:absolute; left:10px; width:14px; height:14px; color:var(--star); pointer-events:none; }
+html:not(#star) .artist-picker select { min-width:180px; min-height:38px; margin:0; padding:0 30px 0 31px; font-size:14px; font-weight:600; color:var(--ink); }
+
+@media (max-width:900px) {
+  html:not(#star) .team-stats { flex-direction:column; }
+  html:not(#star) .team-stats-scope { display:flex; gap:8px; padding:8px 0 4px; }
+  html:not(#star) .team-page .headcount { grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); }
+  html:not(#star) .team-page .headcount > div { display:grid; gap:2px; padding:8px 10px; }
+}
+@media (max-width:700px) {
+  html:not(#star) .event-team { grid-template-columns:minmax(0, 1fr) 32px; padding-block:8px; }
+  html:not(#star) .event-team-name { flex-direction:column; gap:1px; }
+  html:not(#star) .event-team-contact { grid-column:1; grid-row:2; justify-self:start; padding:0; min-height:32px; }
+  html:not(#star) .event-team > button.flat { grid-row:1; grid-column:2; }
+  html:not(#star) .artist-picker { width:100%; }
+  html:not(#star) .artist-picker label { flex:1; }
+  html:not(#star) .artist-picker select { width:100%; min-height:42px; font-size:16px; }
+}

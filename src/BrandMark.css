@@ -1,0 +1,28 @@
+/* StarStage logo mark. Planner.css styles every .brand span as text; these rules outrank it. */
+html:not(#star) .brand-mark {
+  display: inline-grid;
+  flex: none;
+  width: var(--brand-mark-size, 34px);
+  height: var(--brand-mark-size, 34px);
+}
+html:not(#star) .brand-mark img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+html:not(#star) .brand-mark-light { visibility: hidden; }
+:root[data-theme=dark]:not(#star) .brand-mark-ink { visibility: hidden; }
+:root[data-theme=dark]:not(#star) .brand-mark-light { visibility: visible; }
+
+/* Masthead: mark + "StarStage Platform". */
+html:not(#star) header a.brand { gap: 10px; }
+html:not(#star) header .brand-mark { --brand-mark-size: 40px; }
+@media (max-width: 700px) { html:not(#star) header .brand-mark { --brand-mark-size: 32px; } }
+html:not(#star) header a.brand .brand-sub { margin-inline-start: 3px; }
+html:not(#star) footer .brand-mark { --brand-mark-size: 16px; }
+@media (max-width: 400px) {
+  html:not(#star) header .brand-mark { --brand-mark-size: 30px; }
+  html:not(#star) header a.brand .brand-sub { display: none; }
+}

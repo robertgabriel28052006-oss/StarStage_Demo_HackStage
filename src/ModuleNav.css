@@ -1,0 +1,115 @@
+/* Module navigation: the floating island from StarStage v1 (frosted glass card centred above the
+   content, the active module as a raised white pill), in this app's font and palette.
+   html:not(#star) outranks the older generic nav/button rules in Planner.css, App.css and the dark layers. */
+
+html:not(#star) .module-nav-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 26px 0 27px;
+}
+html:not(#star) .module-nav {
+  display: block;
+  max-width: 100%;
+  padding: 7px;
+  border: 1px solid #ffffffef;
+  border-radius: 23px;
+  background: linear-gradient(130deg, #ffffffb8, #f1f1f1ad);
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  box-shadow: 0 8px 26px #70707013, inset 0 1px 0 #fff, inset 0 -1px 0 #d6d6d644;
+}
+html:not(#star) .module-nav ul {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+html:not(#star) .module-nav ul::-webkit-scrollbar { display: none; }
+html:not(#star) .module-nav li { flex: none; }
+
+/* Pills */
+html:not(#star) .module-nav button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  color: var(--secondary);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 120ms var(--ease-out);
+}
+html:not(#star) .module-nav button svg {
+  display: block; /* Planner.css hides every nav svg below 1190 px */
+  flex: none;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+  color: currentColor;
+  transition: color 200ms var(--ease-out);
+}
+/* Planner.css hides every nav span. */
+html:not(#star) .module-nav button span { display: inline; }
+html:not(#star) .module-nav button:hover { color: var(--ink); background: #ffffffa6; border-color: transparent; }
+html:not(#star) .module-nav button:active { transform: scale(.97); }
+html:not(#star) .module-nav button:focus-visible { outline: 2px solid var(--star); outline-offset: -2px; }
+
+/* Active module: the raised white pill, gold icon. */
+html:not(#star) .module-nav button[aria-current=page],
+html:not(#star) .module-nav button[aria-current=page]:hover {
+  color: var(--ink);
+  border-color: #e8e8e8;
+  background: #fff;
+  box-shadow: 0 1px 2px #32323212, 0 4px 12px #3232320f;
+  font-weight: 600;
+}
+html:not(#star) .module-nav button[aria-current=page] svg { color: var(--star); }
+
+/* Dark theme: the same island in smoked glass. */
+:root[data-theme=dark]:not(#star) .module-nav {
+  border-color: var(--rule);
+  background: linear-gradient(130deg, rgba(30, 31, 36, .92), rgba(19, 21, 26, .92));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+}
+:root[data-theme=dark]:not(#star) .module-nav button { font-weight: 500; }
+:root[data-theme=dark]:not(#star) .module-nav button:hover { color: var(--ink); background: rgba(255, 255, 255, .04); }
+:root[data-theme=dark]:not(#star) .module-nav button[aria-current=page],
+:root[data-theme=dark]:not(#star) .module-nav button[aria-current=page]:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .08);
+  background: #2a2c33;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html:not(#star) .module-nav { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (max-width: 1100px) {
+  html:not(#star) .module-nav button { padding-inline: 11px; font-size: 11px; }
+}
+/* Phone: full-width island, icons only; the active pill also shows its label (as in v1). */
+@media (max-width: 700px) {
+  html:not(#star) .module-nav-wrap { margin: 16px 0 21px; }
+  html:not(#star) .module-nav { width: 100%; padding: 5px; border-radius: 20px; }
+  html:not(#star) .module-nav button { min-width: 48px; min-height: 48px; padding: 9px 13px; }
+  html:not(#star) .module-nav button span { display: none; }
+  html:not(#star) .module-nav button[aria-current=page] span { display: inline; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+  html:not(#star) .module-nav button svg { width: 18px; height: 18px; }
+}

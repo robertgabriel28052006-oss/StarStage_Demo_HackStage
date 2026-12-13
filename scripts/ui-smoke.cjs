@@ -1,0 +1,101 @@
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+(async () => {
+  fs.mkdirSync('artifacts', { recursive: true });
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(process.env.APP_URL || 'http://localhost:5173/');
+  await page.locator('.lineup').waitFor();
+  await page.screenshot({ path: 'artifacts/desktop.png', fullPage: true });
+  assert.equal(await page.getByRole('combobox', { name: 'Cont activ' }).getByRole('option').count(), 4);
+  assert.equal(await page.getByRole('button', { name: 'Artist', exact: true }).count(), 0);
+
+  await page.getByRole('button', { name: 'Deschide cererile echipei', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Cerere personalizată' }).fill('Verificare monitor scenă');
+  await page.getByRole('button', { name: 'Trimite cererea', exact: true }).click();
+  const request = page.locator('#requests .line').filter({ has: page.locator('strong', { hasText: 'Verificare monitor scenă' }) }).first();
+  await request.getByRole('button', { name: 'Aprobă', exact: true }).click();
+  await request.getByRole('button', { name: 'Preia', exact: true }).click();
+  await request.getByRole('button', { name: 'Livrat', exact: true }).click();
+  assert.match(await request.innerText(), /Livrată/);
+
+  const nav = page.getByRole('navigation', { name: 'Module eveniment' });
+  const roles = page.getByRole('combobox', { name: 'Cont activ' });
+  await roles.selectOption({ label: 'Manager' });
+  await nav.getByRole('button', { name: 'Team', exact: true }).click();
+  await page.getByRole('button', { name: 'Membru', exact: true }).first().click();
+  await page.getByLabel('Nume complet *', { exact: true }).fill('Ana Test Producție');
+  await page.getByLabel('Grup echipă *', { exact: true }).fill('Producție');
+  await page.getByLabel('Rol *', { exact: true }).fill('Coordonator');
+  await page.getByRole('button', { name: 'Salvează modificările' }).click();
+  await page.locator('.team-person').filter({ hasText: 'Ana Test Producție' }).waitFor();
+  await roles.selectOption({ label: 'Organizator' });
+  await nav.getByRole('button', { name: 'Acces', exact: true }).click();
+  const accreditation = page.locator('.acc-row').filter({ hasText: 'Ana Test Producție' }).first();
+  await accreditation.getByRole('button', { name: 'Aprobă', exact: true }).click();
+  await page.getByRole('dialog').locator('.qr').waitFor();
+  await page.getByRole('button', { name: 'Simulează scanarea la intrare' }).click();
+  assert.match(await page.getByRole('dialog').innerText(), /Check-in făcut/);
+  await page.getByRole('button', { name: 'Revocă accesul' }).click();
+  assert.equal(await page.getByRole('dialog').locator('.qr').count(), 0);
+  await page.getByRole('dialog').getByRole('button', { name: 'Închide', exact: true }).click();
+
+  await nav.getByRole('button', { name: 'Run of Show', exact: true }).click();
+  await page.getByRole('button', { name: 'Calendar logistic', exact: true }).click();
+  await page.getByRole('button', { name: 'Activitate', exact: true }).click();
+  assert.equal(await page.getByText('Visible to artist').count(), 0);
+  await page.getByLabel('Activitate *', { exact: true }).fill('Briefing producție');
+  await page.getByRole('button', { name: 'Salvează modificările' }).click();
+  await page.reload();
+  const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem('stagepass.ro.workspace.v1')));
+  assert(persisted[0].acts[0].calls.some((c) => c.name === 'Briefing producție'));
+  assert.equal(persisted[0].acts[0].crew.find((p) => p.name === 'Ana Test Producție').status, 'Revoked');
+
+  assert.equal(await nav.getByRole('button', { name: 'Invitați', exact: true }).count(), 0);
+  await page.getByRole('combobox', { name: 'Cont activ' }).selectOption({ label: 'Manager' });
+  await nav.getByRole('button', { name: 'Invitați', exact: true }).click();
+  assert.equal(await page.locator('.artist-party-card').count(), 1);
+  await page.getByLabel('Artist', { exact: true }).selectOption('Matei Radu');
+  const secondArtist = page.getByRole('region', { name: 'Liste pentru Matei Radu', exact: true });
+  await secondArtist.getByRole('button', { name: 'Invitat', exact: true }).click();
+  await page.getByLabel('Nume complet *', { exact: true }).fill('Invitat test Matei');
+  await page.getByRole('button', { name: 'Salvează modificările' }).click();
+  await secondArtist.locator('.grow').filter({ hasText: 'Invitat test Matei' }).waitFor();
+  const guestData = await page.evaluate(() => JSON.parse(localStorage.getItem('stagepass.ro.workspace.v1')));
+  assert(guestData[0].acts[1].guest.some((p) => p.name === 'Invitat test Matei'));
+  assert(!guestData[0].acts[0].guest.some((p) => p.name === 'Invitat test Matei'));
+  await secondArtist.locator('button.status-label:visible').first().click();
+  assert.match(await page.getByRole('dialog').innerText(), /Matei Radu/);
+  assert.equal(await page.getByRole('dialog').locator('.badge').first().evaluate((el) => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
+  await page.getByRole('dialog').getByRole('button', { name: 'Închide', exact: true }).click();
+  await page.screenshot({ path: 'artifacts/artist-guests.png', fullPage: true });
+
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await page.locator('.lineup').waitFor();
+    await page.screenshot({ path: `artifacts/mobile-${width}.png`, fullPage: true });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Overflow at ${width}px`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Deschide cererile echipei', exact: true }).click();
+  await page.locator('#requests:popover-open').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Închide cererile', exact: true }).first().click();
+  await page.getByRole('combobox', { name: 'Cont activ' }).selectOption({ label: 'Echipă' });
+  await page.locator('.calendar').waitFor();
+  await page.getByRole('button', { name: 'Acreditarea mea', exact: true }).click();
+  assert.equal(await page.getByRole('button', { name: 'Adaugă artist în program' }).count(), 0);
+  await page.getByRole('combobox', { name: 'Cont activ' }).selectOption({ label: 'Manager' });
+  assert.equal(await nav.getByRole('button', { name: 'Acces', exact: true }).count(), 0);
+  await page.getByRole('button', { name: 'Ghid de utilizare', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Ghid StarStage' }).waitFor();
+  assert.deepEqual(errors, []);
+  await browser.close();
+  console.log('PASS: request lifecycle, roster, QR approval/scan/revocation, agenda persistence, roles, help, mobile layouts; no runtime errors.');
+})().catch((error) => { console.error(error); process.exit(1); });

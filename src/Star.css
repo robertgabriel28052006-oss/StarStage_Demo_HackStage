@@ -1,0 +1,247 @@
+/* Star palette: monochrome surfaces with a sparing champagne-gold signature.
+   html:not(#star) outranks the older theme layers and the lazily loaded module styles. */
+:root {
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-soft: cubic-bezier(.22,1,.36,1);
+  --star: #a88432;
+  --star-on-ink: #d6b768;
+  --star-tint: rgba(168,132,50,.1);
+  --canvas: #fafafa;
+  --paper: #fff;
+  --ink: #111215;
+  --secondary: #5d5f66;
+  --rule: rgba(17,18,21,.08);
+  --signal: var(--star);
+  --surface: #fff;
+  --surface-2: #fafafa;
+  --line: rgba(17,18,21,.08);
+  --stroke: rgba(17,18,21,.08);
+  --muted: #5d5f66;
+  --tint: #3a3c42;
+}
+:root[data-theme=dark] {
+  --star: #d6b768;
+  --star-on-ink: #a88432;
+  --star-tint: rgba(214,183,104,.12);
+  --canvas: #0c0d10;
+  --paper: #13151a;
+  --ink: #f5f5f7;
+  --secondary: #a1a3aa;
+  --rule: rgba(255,255,255,.07);
+  --surface: #13151a;
+  --surface-2: #181a20;
+  --line: rgba(255,255,255,.07);
+  --stroke: rgba(255,255,255,.07);
+  --muted: #a1a3aa;
+  --tint: #d9dadd;
+}
+
+html:not(#star), html:not(#star) body { color: var(--ink); background: var(--canvas); }
+html:not(#star) :is(header, dialog, dialog > .row.head, dialog .modal-actions, #requests) { background: var(--paper); border-color: var(--rule); }
+html:not(#star) :is(h1, h2, h3) { color: var(--ink); }
+html:not(#star) :focus-visible { outline: 2px solid var(--star); outline-offset: 2px; }
+html:not(#star) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select):focus-visible {
+  outline: none; border-color: var(--star); box-shadow: 0 0 0 3px var(--star-tint);
+}
+
+/* Both themes share the flat, full-width architecture: no card shell. */
+html:not(#star) .content-panel { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+
+html:not(#star) .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Signature: brand mark, live dot. The module navigation lives in Sidebar.css. */
+html:not(#star) .brand svg { color: var(--star); fill: currentColor; background: transparent; }
+html:not(#star) :is(.lit, .ros-current .ros-live-dot) { background: var(--star); box-shadow: 0 0 0 3px var(--star-tint); }
+html:not(#star) .stage-set:is(:hover, :focus-visible, .is-live) { border-color: var(--star); }
+
+/* Segmented controls and filters: ink selection, no color. */
+html:not(#star) :is(.role-switch, .agenda-views, .finance-tabs, .modes) button[aria-pressed=true],
+html:not(#star) :is(.role-switch, .agenda-views, .finance-tabs, .modes) button[aria-pressed=true]:hover {
+  color: var(--paper); background: var(--ink); border-color: var(--ink); box-shadow: none;
+}
+html:not(#star) .filters button[aria-pressed=true] { color: var(--ink); background: var(--star-tint); }
+
+/* Primary CTA: solid ink, gold icon as the highlight. */
+html:not(#star) .primary, html:not(#star) .primary:hover {
+  color: var(--paper); background: var(--ink); border-color: var(--ink); box-shadow: none;
+}
+html:not(#star) .primary svg { color: var(--star-on-ink); }
+
+/* Status badges stay monochrome; pending carries the gold tint. */
+html:not(#star) .badge { color: var(--secondary); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+html:not(#star) .badge.ok { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+html:not(#star) .badge.amber { color: var(--ink); background: var(--star-tint); }
+html:not(#star) .badge.red { color: #b4233c; background: rgba(180,35,60,.08); }
+html[data-theme=dark]:not(#star) .badge.red { color: #f0a3b0; background: rgba(240,163,176,.1); }
+html:not(#star) .team-status.ok { color: var(--ink); }
+html:not(#star) .team-status.amber { color: var(--star); }
+
+/* Motion: one curve, short durations. */
+html:not(#star) :is(button, a, select, input, textarea, summary) {
+  transition: color 150ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out),
+    box-shadow 200ms var(--ease-out), opacity 150ms var(--ease-out), filter 150ms var(--ease-out), transform 160ms var(--ease-out);
+}
+@media (hover: hover) {
+  html:not(#star) :is(button, a.primary):not(:disabled):not(.block):not(.empty):hover { filter: brightness(.97); }
+  html[data-theme=dark]:not(#star) :is(button, a.primary):not(:disabled):not(.block):not(.empty):hover { filter: brightness(1.12); }
+}
+html:not(#star) button:not(:disabled):not(.block):not(.empty):active,
+html:not(#star) a.primary:active { transform: scale(.985); }
+html:not(#star) :is(.sub, .workspace) { animation: none; }
+html:not(#star) .sub { animation: star-settle 200ms var(--ease-out) both; }
+@keyframes star-settle { from { opacity: 0; transform: translateY(4px); } }
+
+/* Riders: checkbox fill and strike-through ease in together. */
+html:not(#star) .rider-paper input[type=checkbox] {
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent); background-color: var(--paper);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 160ms var(--ease-out);
+}
+html:not(#star) .rider-paper input[type=checkbox]:is(:checked, :indeterminate) { background-color: var(--ink); border-color: var(--ink); }
+html[data-theme=dark]:not(#star) .rider-paper input[type=checkbox]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8 3 3 6-6' fill='none' stroke='%230c0d10' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html[data-theme=dark]:not(#star) .rider-paper input[type=checkbox]:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%230c0d10' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+html:not(#star) .sheet-item-title span {
+  text-decoration-line: line-through; text-decoration-color: transparent;
+  transition: color 180ms var(--ease-out), text-decoration-color 180ms var(--ease-out);
+}
+html:not(#star) .sheet-entry.is-ready .sheet-item-title span { color: var(--secondary); text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+
+/* Team: each artist's crew is a section; the organizer opens it like an accordion. */
+html:not(#star) .team-section { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+html:not(#star) .team-section + .team-section { border-top: 0; }
+html:not(#star) .team-artist-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
+  width: 100%; min-height: 64px; margin: 0; padding: 14px; border: 0; border-radius: 0;
+  background: var(--paper); box-shadow: none; color: var(--ink); text-align: left; white-space: normal;
+}
+html:not(#star) .team-artist-meta { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: 6px 18px; min-width: 0; }
+html:not(#star) .team-quota { color: var(--ink); font: 600 11px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; }
+html:not(#star) .team-accreditation { color: var(--secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+html:not(#star) .team-toggle { cursor: pointer; font: inherit; }
+html:not(#star) .team-toggle:hover { background: color-mix(in srgb, var(--ink) 3%, var(--paper)); color: var(--ink); filter: none; }
+html:not(#star) .team-toggle:active { transform: none; }
+html:not(#star) .team-toggle:disabled { opacity: 1; cursor: default; }
+html:not(#star) .team-chevron { width: 18px; height: 18px; color: var(--secondary); transition: transform 200ms var(--ease-out), color 200ms var(--ease-out); }
+html:not(#star) .team-section.is-open .team-chevron { transform: rotate(180deg); color: var(--star); }
+html:not(#star) .team-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms var(--ease-out); }
+html:not(#star) .team-section.is-open .team-collapse { grid-template-rows: 1fr; }
+html:not(#star) .team-collapse > div { min-height: 0; overflow: hidden; }
+html:not(#star) .team-collapse .team-table thead th { padding-top: 12px; border-top: 1px solid var(--rule); }
+html:not(#star) .team-collapse .team-table :is(td, tbody td:first-child, tbody td:last-child) { border-left: 0; border-right: 0; border-radius: 0; background: var(--paper); border-bottom-color: var(--rule); }
+html:not(#star) .team-collapse .team-table tbody tr:last-child td { border-bottom: 0; }
+/* Riders: the extraction target sits beside "Extrage cerințe"; the review dialog can retarget everything at once. */
+html:not(#star) .rider-target {
+  flex: none; width: auto; max-width: 220px; min-height: 36px; margin: 0; padding: 0 28px 0 10px;
+  border: 1px solid var(--rule); border-radius: 8px; background-color: var(--paper); color: var(--ink); font-size: 12px; font-weight: 550;
+}
+html:not(#star) .rider-import-mapping .rider-import-all > span { display: grid; gap: 2px; }
+html:not(#star) .rider-import-mapping .rider-import-all small { white-space: normal; }
+html:not(#star) .rider-import-mapping .rider-import-all { margin-top: 18px; border-color: color-mix(in srgb, var(--star) 45%, transparent); box-shadow: 0 0 0 3px var(--star-tint); }
+@media (max-width: 700px) {
+  html:not(#star) .rider-target { flex: 1 1 100%; max-width: none; }
+}
+/* Page heading: title left, controls anchored right; the heading never changes height between views. */
+html:not(#star) .content-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; min-height: 68px; }
+html:not(#star) .heading-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto; min-height: 40px; }
+html:not(#star) .heading-actions:empty { display: none; }
+html:not(#star) .agenda-views { flex: none; }
+
+/* Riders: organizer filter pills, stacked artist riders; manager upload feedback. */
+html:not(#star) .rider-board { display: grid; gap: 28px; min-width: 0; }
+html:not(#star) .rider-filter { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+html:not(#star) .rider-filter button { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 600; }
+html:not(#star) .rider-filter button small { color: inherit; opacity: .75; font: 600 11px/1 ui-monospace, Consolas, monospace; }
+html:not(#star) .rider-filter button[aria-pressed=true] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+html:not(#star) .rider-filter button[aria-pressed=true] small { color: var(--star-on-ink); opacity: 1; }
+html:not(#star) .rider-board > .rider-sheet-workspace { animation: star-settle 200ms var(--ease-out) both; }
+html:not(#star) :is(.rider-synth-note, .rider-documents-empty) { margin: 12px 0 0; color: var(--secondary); font-size: 13px; animation: star-settle 200ms var(--ease-out) both; }
+html:not(#star) .rider-synth-note { padding: 10px 12px; border-inline-start: 2px solid var(--star); background: var(--star-tint); color: var(--ink); }
+html:not(#star) .rider-documents-empty { padding: 18px 4px; border-bottom: 1px solid var(--rule); }
+html:not(#star) .rider-choice { display: grid; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); }
+html:not(#star) .rider-choice p { margin: 0; color: var(--ink); font-size: 13px; }
+html:not(#star) .rider-choice div { display: flex; flex-wrap: wrap; gap: 6px; }
+html:not(#star) .rider-choice button { min-height: 32px; font-size: 12px; }
+html:not(#star) .rider-document .is-spinning { animation: monday-spin 900ms linear infinite; }
+
+@keyframes monday-spin { to { transform: rotate(360deg); } }
+
+/* Contacts read Team/Role → Name → Call, in two labelled groups. */
+html:not(#star) .contact-who { gap: 2px; }
+html:not(#star) .contact-who small { color: var(--secondary); font: 600 10px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; white-space: normal; overflow: visible; }
+html:not(#star) .contact-who b { color: var(--ink); }
+html:not(#star) .contact-book-sub { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+html:not(#star) .contact-book-sub { flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; }
+html:not(#star) .contact-book-sub h3 { color: var(--ink); font-size: 13px; }
+html:not(#star) .contact-book-sub span { color: var(--secondary); font-size: 12px; }
+html:not(#star) .contact-who em { color: var(--secondary); font-size: 12px; font-style: normal; line-height: 1.35; }
+html:not(#star) .contact-call svg { color: var(--star); }
+
+/* Overview: lineup acts without a slot stay listed, quietly, and never draw a timeline block. */
+html:not(#star) .lineup-list { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--paper); }
+html:not(#star) .lineup-row { background: transparent; border-top: 1px solid var(--rule); padding: 13px 12px; }
+html:not(#star) .lineup-row:first-child { border-top: 0; }
+html:not(#star) .lineup-when { display: grid; gap: 2px; justify-items: start; }
+html:not(#star) .lineup-when small { padding: 0; border: 0; background: transparent; color: var(--secondary); font: 500 12px/1.4 var(--manifest-font); }
+html:not(#star) .lineup-over { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; color: var(--star); font-size: 11px; font-weight: 600; }
+html:not(#star) .lineup-over svg { flex: none; width: 12px; height: 12px; }
+html:not(#star) .ros-state.is-scheduled { color: var(--secondary); font-weight: 450; font-size: 12px; }
+html:not(#star) .ros-state.is-scheduled::before { width: 5px; height: 5px; opacity: .45; }
+html:not(#star) .lineup-row.is-unslotted :is(strong, b) { color: var(--secondary); }
+html:not(#star) .ros-state.is-unslotted { color: var(--secondary); font-style: normal; }
+html:not(#star) span.lineup-contact.muted { color: var(--secondary); font-size: 12px; }
+/* Stage timeline: one sub-row per overlapping slot, legible short blocks, champagne conflict cue. */
+html:not(#star) .stage-board { --row-h: 44px; --row-gap: 4px; }
+html:not(#star) :is(.stage-hours, .stage-lane) { min-width: calc(var(--lane-label) + var(--hours) * 132px); }
+html:not(#star) .stage-lane { align-items: stretch; }
+html:not(#star) .stage-lane > b { display: grid; align-content: center; gap: 3px; }
+html:not(#star) .stage-lane > b small { color: var(--secondary); font: 600 10px/1.3 ui-monospace, Consolas, monospace; letter-spacing: .05em; text-transform: uppercase; }
+html:not(#star) .stage-lane.has-conflict > b small { color: var(--star); }
+html:not(#star) .stage-track {
+  height: calc(var(--rows, 1) * var(--row-h) + (var(--rows, 1) - 1) * var(--row-gap) + 8px);
+  transition: height 220ms var(--ease-out);
+}
+html:not(#star) .stage-track .stage-set {
+  top: calc(4px + var(--row, 0) * (var(--row-h) + var(--row-gap))); bottom: auto; height: var(--row-h);
+  display: grid; align-content: center; gap: 2px; min-width: 0; padding: 4px 8px; overflow: hidden;
+  transition: top 220ms var(--ease-out), left 220ms var(--ease-out), width 220ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+html:not(#star) .stage-set strong { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; font-size: 12px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:not(#star) .stage-set strong svg { flex: none; width: 12px; height: 12px; color: var(--star); }
+html:not(#star) .stage-set small { font: 500 11px/1.2 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+html:not(#star) .stage-track .stage-set.is-conflict {
+  border-color: var(--star); border-inline-start-width: 3px;
+  background: color-mix(in srgb, var(--star) 10%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--star) 30%, transparent);
+}
+html:not(#star) :is(.lineup-conflicts, .lineup-clash) {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  background: var(--star-tint); color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--star) 35%, transparent); animation: star-settle 200ms var(--ease-out) both;
+}
+html:not(#star) :is(.lineup-conflicts, .lineup-clash) svg { flex: none; width: 13px; height: 13px; color: var(--star); }
+html:not(#star) .lineup-clash { font-size: 11px; }
+html:not(#star) :is(.lineup-conflicts, .lineup-clash) { white-space: normal; max-width: 100%; }
+html:not(#star) .lineup-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+html:not(#star) .lineup-row.has-conflict { box-shadow: inset 2px 0 0 var(--star); }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(#star) *, html:not(#star) *::before, html:not(#star) *::after { animation: none !important; transition: none !important; }
+  html:not(#star) button:active, html:not(#star) a.primary:active { transform: none; }
+}
+
+/* Riders (organizer): search by artist or requirement, above the artist filter. */
+html:not(#star) .rider-search { display:flex; align-items:center; gap:10px; min-height:46px; margin:18px 0 12px; padding:0 8px 0 14px; border:1px solid var(--field-line, var(--rule)); border-radius:8px; background:var(--paper); transition:border-color 200ms var(--ease-out, ease), box-shadow 200ms var(--ease-out, ease); }
+html:not(#star) .rider-search:hover { border-color:var(--field-line-hover, var(--rule)); }
+html:not(#star) .rider-search:focus-within { border-color:var(--field-line-focus, var(--ink)); box-shadow:0 0 0 3px var(--field-ring, transparent); }
+html:not(#star) .rider-search > svg { flex:none; width:17px; height:17px; color:var(--secondary); }
+html:not(#star) .rider-search input { flex:1; min-width:0; min-height:44px; margin:0; padding:0; border:0; background:transparent; box-shadow:none; outline:none; font-size:15px; color:var(--ink); }
+html:not(#star) .rider-search input::-webkit-search-cancel-button { display:none; }
+html:not(#star) .rider-search small { flex:none; font-size:12.5px; color:var(--secondary); font-variant-numeric:tabular-nums; }
+html:not(#star) .rider-search button { flex:none; width:32px; min-height:32px; padding:0; justify-content:center; border:0; background:transparent; color:var(--secondary); }
+html:not(#star) .rider-search button:hover { background:var(--star-tint); color:var(--ink); }
+html:not(#star) .rider-search button svg { width:15px; height:15px; }
+html:not(#star) .rider-search-empty { margin:18px 0; font-size:14px; color:var(--secondary); }
+:is(html, :root[data-theme=dark]):not(#star) .rider-search.rider-search input:is(*, :hover, :focus, :focus-visible) { border:0; outline:none; box-shadow:none; background:transparent; }
