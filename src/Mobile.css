@@ -30,19 +30,21 @@
   /* Overview rows stay horizontal on phones: identity, schedule, then one call action. */
   html:not(#star) .lineup-row {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "artist status" "when when" "contact contact";
+    grid-template-areas: "artist status" "when clash" "contact contact";
     align-items: center;
     gap: 8px 12px;
     width: 100%;
     min-width: 0;
   }
   html:not(#star) .lineup-artist { grid-area: artist; display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-  html:not(#star) .lineup-artist strong { min-width: 0; overflow-wrap: anywhere; }
+  html:not(#star) .lineup-artist strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   html:not(#star) .lineup-artist small { flex: none; }
   html:not(#star) .lineup-when { grid-area: when; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
   html:not(#star) .lineup-when b, html:not(#star) .lineup-when small { display: inline; }
   html:not(#star) .lineup-over { margin-top: 0; white-space: normal; }
-  html:not(#star) .lineup-status { grid-area: status; justify-self: end; min-width: 0; }
+  html:not(#star) .lineup-status { display: contents; }
+  html:not(#star) .lineup-status .ros-state { grid-area: status; justify-self: end; min-width: 0; }
+  html:not(#star) .lineup-status .lineup-clash { grid-area: clash; min-width: 0; justify-self: start; }
   html:not(#star) .lineup-contact { grid-area: contact; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 8px; background: var(--star-tint); transition: background-color 200ms var(--ease-out, ease); }
   html:not(#star) .lineup-contact:hover, html:not(#star) .lineup-contact:active { background: color-mix(in srgb, var(--star-tint) 75%, var(--star) 25%); }
   html:not(#star) .lineup-contact.muted[aria-label="Fără contact de manager"] { display: none; }
