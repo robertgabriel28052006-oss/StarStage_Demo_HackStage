@@ -6,11 +6,15 @@
   html:not(#star) .calendar .planner .breakdown { order: -1; display: grid; gap: 8px; }
   html:not(#star) .calendar .breakdown h3 { margin: 0; }
   html:not(#star) .calendar .breakdown .preview { min-height: 52px; }
-  html:not(#star) .breakdown .manager-call a {
-    min-height: 56px; padding: 10px 14px; border: 1px solid var(--field-line, var(--rule)); border-radius: 8px;
+  html:not(#star) .breakdown .mobile-call-card { width: 100%; min-width: 0; border-top: 0; }
+  html:not(#star) .breakdown .mobile-call-card a {
+    min-width: 0; min-height: 56px; padding: 10px 0; border: 0; border-radius: 0;
     transition: border-color 200ms var(--ease-out, ease), background-color 200ms var(--ease-out, ease);
   }
-  html:not(#star) .breakdown .manager-call a:active { background: var(--star-tint); border-color: var(--star); }
+  html:not(#star) .breakdown .mobile-call-card a span { min-width: 0; overflow-wrap: anywhere; }
+  html:not(#star) .breakdown .mobile-call-card a strong,
+  html:not(#star) .breakdown .mobile-call-card a small { white-space: normal; }
+  html:not(#star) .breakdown .mobile-call-card a:active { background: var(--star-tint); }
 
   /* Day and List are the phone views; 3-day and week grids do not fit 390px. */
   html:not(#star) .calendar .modes button:is([data-view="3 days"], [data-view="Week"]) { display: none; }

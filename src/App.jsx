@@ -492,7 +492,7 @@ function Inspector({ row, event, staff, editCall, delay, close }) {
   );
 }
 function ArtistManagerCall({ manager }) {
-  return <section className="manager-call" aria-label="Manager">
+  return <section className="manager-call mobile-call-card" aria-label="Manager">
     <h3>Manager</h3>
     {manager?.phone ? <a href={tel(manager.phone)} aria-label={"Sună " + manager.name + " la " + manager.phone}>
       <span><strong>{manager.name}</strong><small>{manager.phone}</small></span><Phone aria-hidden="true" />
