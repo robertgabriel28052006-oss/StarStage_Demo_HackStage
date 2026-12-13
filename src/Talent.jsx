@@ -66,7 +66,7 @@ export default function Talent({ event, onApply }) {
     apply(`Lineup · ${row.name} eliminat`, (ev) => { ev.talent.lineup = ev.talent.lineup.filter((r) => r.id !== row.id); });
   }
   const status = (row) => {
-    if (!row.slot) return <span className="talent-badge is-plain">Neprogramat</span>;
+    if (!row.slot) return <span className="talent-badge">Neprogramat</span>;
     const { over, clash } = issues[row.id];
     return <span className="talent-status">
       <span>{row.slot.stage} · {clock(row.slot.at)}–{clock(row.slot.at + row.slot.length)}</span>
