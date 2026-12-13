@@ -595,15 +595,18 @@ function Calendar({ event, a, role, person, editCall, delay, moveCall, swapCalls
     ) || rows.find(({ c }) => c.category === "Cazare");
   function grab(e, x, c) {
     if (!staff || e.button !== 0) return;
+    e.preventDefault();
     const el = e.currentTarget,
       scroller = canvas.current,
       tracks = [...scroller.querySelectorAll(".track")],
       origin = tracks.indexOf(el.parentElement);
     if (origin < 0) return;
+    el.setPointerCapture(e.pointerId);
     const rects = tracks.map((t) => t.getBoundingClientRect()),
       perMin = rects[origin].height / (hours.length * 60),
       sx = e.clientX,
       sy = e.clientY,
+      pointerId = e.pointerId,
       d = { px: sx, py: sy, top: scroller.scrollTop, at: c.at, moved: false, frame: 0, speed: 0 };
     dragging.current = false;
     const place = () => {
@@ -638,7 +641,7 @@ function Calendar({ event, a, role, person, editCall, delay, moveCall, swapCalls
       d.py = ev.clientY;
       const box = scroller.getBoundingClientRect(),
         edge = 56;
-      d.speed = ev.clientY < box.top + edge ? -Math.ceil((box.top + edge - ev.clientY) / 4) : ev.clientY > box.bottom - edge ? Math.ceil((ev.clientY - box.bottom + edge) / 4) : 0;
+      d.speed = Math.max(-18, Math.min(18, ev.clientY < box.top + edge ? -Math.ceil((box.top + edge - ev.clientY) / 4) : ev.clientY > box.bottom - edge ? Math.ceil((ev.clientY - box.bottom + edge) / 4) : 0));
       if (d.speed && !d.frame) d.frame = requestAnimationFrame(scroll);
       place();
     };
@@ -648,6 +651,7 @@ function Calendar({ event, a, role, person, editCall, delay, moveCall, swapCalls
       window.removeEventListener("pointercancel", stop);
       window.removeEventListener("keydown", cancel);
       cancelAnimationFrame(d.frame);
+      if (el.hasPointerCapture(pointerId)) el.releasePointerCapture(pointerId);
       document.body.classList.remove("is-dragging");
       el.classList.remove("is-dragging");
       el.style.transform = "";
